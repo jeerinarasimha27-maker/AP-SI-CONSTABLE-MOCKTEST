@@ -40,6 +40,7 @@ import {
   EXAM_TEST_TYPE_LIST,
   EXAM_TEST_TYPE_SHORT,
 } from '../data/blueprintPaper';
+import { AP_CONSTABLE_MT10_SECTION_BLUEPRINT } from '../data/buildApConstablePaper';
 
 export type PaperTestTypeFilter = 'all' | ExamTestType;
 
@@ -132,26 +133,28 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
     return result;
   }, [examPapers]);
 
-  const fullSiPaper = useMemo(
+  const fullBuiltInPaper = useMemo(
     () =>
-      category === 'ap-si'
-        ? examPapers.find((p) => p.questions.length >= 200 && !p.isBlueprintSample) ?? null
-        : null,
-    [category, examPapers],
+      examPapers.find((p) => p.questions.length >= 200 && !p.isBlueprintSample) ?? null,
+    [examPapers],
   );
 
-  const realSiSections = useMemo(() => {
-    if (!fullSiPaper) return [];
+  const realSections = useMemo(() => {
+    if (!fullBuiltInPaper) return [];
     const countsMap = new Map<string, number>();
-    for (const q of fullSiPaper.questions) {
+    for (const q of fullBuiltInPaper.questions) {
       countsMap.set(q.section, (countsMap.get(q.section) ?? 0) + 1);
     }
-    return AP_SI_SECTION_BLUEPRINT.map((sec) => ({
+    const blueprint =
+      category === 'ap-constable'
+        ? AP_CONSTABLE_MT10_SECTION_BLUEPRINT
+        : AP_SI_SECTION_BLUEPRINT;
+    return blueprint.map((sec) => ({
       section: sec.section,
       range: sec.range,
       count: countsMap.get(sec.section) ?? sec.count,
     }));
-  }, [fullSiPaper]);
+  }, [fullBuiltInPaper, category]);
 
   const filteredPapers = useMemo(() => {
     let list = examPapers;
@@ -177,7 +180,8 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
       (a) =>
         paperIds.has(a.paperId) ||
         a.paperTitle.toLowerCase().includes(category === 'ap-constable' ? 'constable' : 'ap si') ||
-        (category === 'ap-si' && a.paperId.startsWith('sectional-ap-si')),
+        (category === 'ap-si' && a.paperId.startsWith('sectional-ap-si')) ||
+        (category === 'ap-constable' && a.paperId.startsWith('sectional-ap-constable')),
     );
   }, [attempts, examPapers, category]);
 
@@ -241,7 +245,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
               <span>{EXAM_CATEGORY_LABELS[category]} Prelims</span>
               <span aria-hidden="true">·</span>
               <span>
-                {category === 'ap-si' ? '8 Sections' : '7 Sections'} · 200 Qs · 180 min · +1 / 0
+                {category === 'ap-si' ? '8 Sections' : '9 Sections'} · 200 Qs · 180 min · +1 / 0
               </span>
             </div>
             <h1 className="mt-1 text-[clamp(1.6rem,3vw,2.25rem)] font-bold tracking-tight text-slate-900 leading-tight">
@@ -256,19 +260,17 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          {category === 'ap-si' && (
+          <button
+            type="button"
+            onClick={onOpenBooklet}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
+          >
+            View PDF Booklet
+          </button>
+          {fullBuiltInPaper && (
             <button
               type="button"
-              onClick={onOpenBooklet}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-            >
-              View PDF Booklet
-            </button>
-          )}
-          {fullSiPaper && (
-            <button
-              type="button"
-              onClick={() => onStartExam(fullSiPaper)}
+              onClick={() => onStartExam(fullBuiltInPaper)}
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
@@ -285,7 +287,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
               )
             }
             className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
-              fullSiPaper
+              fullBuiltInPaper
                 ? 'text-blue-700 bg-blue-50 hover:bg-blue-100'
                 : 'text-white bg-blue-700 hover:bg-blue-800'
             }`}
@@ -376,11 +378,10 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
               const Icon = TEST_TYPE_ICONS[item.id];
               const active = selectedTestType === item.id;
               const badgeCount =
-                category === 'ap-si' &&
                 item.id === 'sectional' &&
                 counts.sectional === 0 &&
-                fullSiPaper
-                  ? realSiSections.length
+                fullBuiltInPaper
+                  ? realSections.length
                   : counts[item.id];
 
               return (
@@ -504,28 +505,30 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
             </div>
           )}
 
-          {/* Built-in Real AP SI Sectional Tests from Mock Test - 7 */}
-          {category === 'ap-si' &&
-            (selectedTestType === 'sectional' || selectedTestType === 'all') &&
-            fullSiPaper &&
-            realSiSections.length > 0 && (
+          {/* Built-in Subject Sectional Tests */}
+          {(selectedTestType === 'sectional' || selectedTestType === 'all') &&
+            fullBuiltInPaper &&
+            realSections.length > 0 && (
               <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
                 <div className="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-semibold text-slate-900">
-                      AP SI Prelims Mock Test - 7 — Subject Sectional Tests
+                      {category === 'ap-constable'
+                        ? 'AP Constable Prelims MT - 10 — Subject Sectional Tests'
+                        : 'AP SI Prelims Mock Test - 7 — Subject Sectional Tests'}
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Click Start to write any subject immediately with the real questions from Set B-1.
+                      Click Start to write any subject immediately with the real questions from Set{' '}
+                      {fullBuiltInPaper.setCode ?? 'Paper'}.
                     </p>
                   </div>
                   <span className="font-mono tabular-nums text-xs text-slate-500 whitespace-nowrap">
-                    {realSiSections.length} sections
+                    {realSections.length} sections
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 divide-slate-100">
-                  {realSiSections
+                  {realSections
                     .filter((sec) => selectedSubject === 'ALL' || sec.section === selectedSubject)
                     .map((sec) => (
                       <div
@@ -542,7 +545,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                         </div>
                         <button
                           type="button"
-                          onClick={() => onStartSectionalTest(fullSiPaper, sec.section)}
+                          onClick={() => onStartSectionalTest(fullBuiltInPaper, sec.section)}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
                         >
                           <Play className="w-3 h-3" aria-hidden="true" />
@@ -556,7 +559,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
 
           {/* Saved Papers for This Exam */}
           {filteredPapers.length === 0 ? (
-            !(category === 'ap-si' && selectedTestType === 'sectional' && fullSiPaper) && (
+            !(selectedTestType === 'sectional' && fullBuiltInPaper) && (
               <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 sm:p-10 text-center">
                 <div className="w-10 h-10 rounded-lg bg-slate-100 text-slate-600 mx-auto flex items-center justify-center">
                   {selectedTestType === 'chapter' ? (

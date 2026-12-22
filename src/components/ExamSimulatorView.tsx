@@ -626,7 +626,10 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
 
                 {currentQuestion.hasDiagram && (
                   <div>
-                    <QuestionDiagram questionNumber={currentQuestion.questionNumber} />
+                    <QuestionDiagram
+                      questionId={currentQuestion.id}
+                      questionNumber={currentQuestion.questionNumber}
+                    />
                   </div>
                 )}
 

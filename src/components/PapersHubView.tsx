@@ -83,16 +83,15 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
     return result;
   }, [papers]);
 
-  const realSiSectionCount = useMemo(() => {
-    const siFull = papers.find(
-      (p) => getPaperCategory(p) === 'ap-si' && p.questions.length >= 20,
-    );
-    if (!siFull) return 0;
-    const unique = new Set<string>();
-    for (const q of siFull.questions) {
-      unique.add(q.section);
+  const realSectionCountByCategory = useMemo(() => {
+    const counts: Record<ExamCategory, number> = { 'ap-si': 0, 'ap-constable': 0 };
+    for (const cat of ['ap-si', 'ap-constable'] as ExamCategory[]) {
+      const full = papers.find((p) => getPaperCategory(p) === cat && p.questions.length >= 20);
+      if (full) {
+        counts[cat] = new Set(full.questions.map((q) => q.section)).size;
+      }
     }
-    return unique.size;
+    return counts;
   }, [papers]);
 
   const activeSessionCategory: ExamCategory | null = useMemo(() => {
@@ -131,9 +130,9 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
     {
       id: 'ap-constable',
       title: EXAM_CATEGORY_LABELS['ap-constable'],
-      subtitle: '7 Sections · 200 Qs · 180 min · +1 / 0',
+      subtitle: '9 Sections · 200 Qs · 180 min · +1 / 0',
       description:
-        'Open the dedicated AP Police Constable page to organize full mocks, sectional tests, chapter drills, and PYQs.',
+        'Open the dedicated AP Police Constable page with MT-10 full mock (200 Qs), 9 subject sectional tests, chapter drills, and PYQs.',
       ctaLabel: 'Open AP Constable Tests',
       icon: Shield,
       accentBg: 'bg-slate-100',
@@ -227,7 +226,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
         {examBoxes.map((box) => {
           const Icon = box.icon;
           const catStats = countsByCategory[box.id];
-          const isSi = box.id === 'ap-si';
+          const realSectionCount = realSectionCountByCategory[box.id];
 
           return (
             <div
@@ -278,11 +277,11 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
                     const SubIcon = TEST_TYPE_ICONS[t];
                     const savedCount = catStats.byType[t];
                     const displayCount =
-                      isSi && t === 'sectional' && savedCount === 0 && realSiSectionCount > 0
-                        ? realSiSectionCount
+                      t === 'sectional' && savedCount === 0 && realSectionCount > 0
+                        ? realSectionCount
                         : savedCount;
                     const helperLabel =
-                      isSi && t === 'sectional' && savedCount === 0 && realSiSectionCount > 0
+                      t === 'sectional' && savedCount === 0 && realSectionCount > 0
                         ? 'ready'
                         : savedCount === 1
                           ? 'paper'

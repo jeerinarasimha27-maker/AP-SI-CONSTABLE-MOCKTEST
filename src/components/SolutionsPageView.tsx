@@ -321,7 +321,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
 
               {q.hasDiagram && (
                 <div>
-                  <QuestionDiagram questionNumber={q.questionNumber} />
+                  <QuestionDiagram questionId={q.id} questionNumber={q.questionNumber} />
                 </div>
               )}
 

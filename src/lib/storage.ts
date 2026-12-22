@@ -1,5 +1,9 @@
 import type { ActiveSession, CompletedAttempt, ExamCategory, ExamPaper, ExamTestType } from '../types/exam';
 import { AP_SI_FULL_PAPER, AP_SI_FULL_PAPER_ID } from '../data/buildApSiPaper';
+import {
+  AP_CONSTABLE_FULL_PAPER,
+  AP_CONSTABLE_FULL_PAPER_ID,
+} from '../data/buildApConstablePaper';
 
 const PAPERS_KEY = 'exambench_papers_v1';
 const ATTEMPTS_KEY = 'exambench_attempts_v1';
@@ -17,16 +21,33 @@ function safeParse<T>(raw: string | null, fallback: T): T {
 export function loadPapers(): ExamPaper[] {
   const stored = safeParse<ExamPaper[]>(localStorage.getItem(PAPERS_KEY), []);
   if (stored.length === 0) {
-    return [AP_SI_FULL_PAPER];
+    return [AP_SI_FULL_PAPER, AP_CONSTABLE_FULL_PAPER];
   }
-  const withoutOldDemo = stored.filter((p) => !p.isBlueprintSample);
-  const hasFullPaper = withoutOldDemo.some((p) => p.id === AP_SI_FULL_PAPER_ID);
-  if (!hasFullPaper) {
-    const merged = [AP_SI_FULL_PAPER, ...withoutOldDemo];
-    localStorage.setItem(PAPERS_KEY, JSON.stringify(merged));
-    return merged;
+  let list = stored.filter((p) => !p.isBlueprintSample);
+  let changed = false;
+
+  const hasSi = list.some((p) => p.id === AP_SI_FULL_PAPER_ID);
+  if (!hasSi) {
+    list = [AP_SI_FULL_PAPER, ...list];
+    changed = true;
+  } else {
+    list = list.map((p) => (p.id === AP_SI_FULL_PAPER_ID ? AP_SI_FULL_PAPER : p));
   }
-  return withoutOldDemo.map((p) => (p.id === AP_SI_FULL_PAPER_ID ? AP_SI_FULL_PAPER : p));
+
+  const hasConstable = list.some((p) => p.id === AP_CONSTABLE_FULL_PAPER_ID);
+  if (!hasConstable) {
+    list = [list[0], AP_CONSTABLE_FULL_PAPER, ...list.slice(1)];
+    changed = true;
+  } else {
+    list = list.map((p) =>
+      p.id === AP_CONSTABLE_FULL_PAPER_ID ? AP_CONSTABLE_FULL_PAPER : p,
+    );
+  }
+
+  if (changed) {
+    localStorage.setItem(PAPERS_KEY, JSON.stringify(list));
+  }
+  return list;
 }
 
 export function savePapers(papers: ExamPaper[]): void {
