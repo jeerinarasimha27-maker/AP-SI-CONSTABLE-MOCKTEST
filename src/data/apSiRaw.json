@@ -1,0 +1,2219 @@
+{
+  "directions": [
+    {
+      "from": 75,
+      "to": 76,
+      "p": 21,
+      "text": "Directions (75 -76): Read the following information carefully and answer the questions given below.\nEight persons A, B, C, D, E, F, G and H are sitting in a straight line facing north. All have different\nages (in years) 7, 10, 13, 18, 28, 30, 36, and 42 but not necessarily in the same order.\nG is sitting second to left of the one who is 18 years old. Two persons are sitting between G and B.\nPerson having age 13 is sitting immediate right of B. D is immediate neighbor of B. G is as much\nyounger than D as he is older than H. None of G, H, and D are sitting immediate to one another. C\nis sitting third to right of the one who is 7 years old. A is sitting second to right of the one who is 36\nyears old. At least three persons are sitting between G and A. F is sitting third to right of the one\nwho is 10 years older than him. A is not the oldest."
+    },
+    {
+      "from": 84,
+      "to": 85,
+      "p": 24,
+      "text": "Directions (84- 85): Read the following information carefully and answer the questions given beside.\nFew persons were seated in several rows of a theatre facing towards the screen which was in\nNorth direction. The information about only few of them was known. Only one person was seated\nin one row. The seats were numbered in the ascending order such that the bottom most seat was 1,\nthe seat just above that was numbered 2 and so on.\nThe total number of seats was thrice as that of Anu's seat number. Era was to the immediately\nabove Dia. Dia's seat number was six times as that of Bani's seat number. Chang was seated on\nseat number 10. Fiza was seated on a prime numbered seat somewhere above Era and was not\nneighbouring Chang. Not more than 15 persons were seated in the theatre."
+    },
+    {
+      "from": 98,
+      "to": 100,
+      "p": 31,
+      "text": "Directions (98-100) : Study the following information carefully to answer these questions: Spectra Ltd.\nCo. wants to recruit computer operators for its branch offices in various places. Following criteria\nare laid down for selection:\n(A) Be a graduate with at least 60% marks.\n(B) Have passed a PG Degree/Diploma in computer applications with at least 65% marks.\n(C) Have cleared the computer skill test with at least 55% marks.\n(D) Be not less than 24 years and not more than 30 years of age as on 01.09.2007.\nHowever, if a candidate satisfies all these conditions except --\nI. at (B) above, but has secured at least 70% marks in computer skill test, the case is to be referred\nto the GM-Administration of the company.\nII. at (D) above, but has a working experience of at least two years in Information Technology, the\ncase is to be referred to the GM-Personnel of the company.\nIn each of the following questions, details of one candidate are given as regards his/her candidature.\nYou have to read the information provided and decide his/her status based on the conditions given\nabove and the information provided. You are not to assume anything other than the information\nprovided in each of the following questions. All these cases are given to you as on 01.09.2007."
+    }
+  ],
+  "questions": [
+    {
+      "num": 1,
+      "p": 3,
+      "text": "In a residential block, q% of the residents are men and the remaining are women. Among the men,\n78% are employed, while 58% of the women are employed. If the overall employed percentage becomes\n72%, then unemployed population comes down by 20%. Find the value of q.",
+      "options": [
+        "32%",
+        "38%",
+        "42%",
+        "35%"
+      ]
+    },
+    {
+      "num": 2,
+      "p": 3,
+      "text": "The sum of the present ages of a father and his son is 75 years. Fifteen years ago, father’s age was\neight times the age of the son. After 7 years, son’s age will be:",
+      "options": [
+        "29 years",
+        "20 years",
+        "23 years",
+        "27 years 2 ( 3 1 )"
+      ]
+    },
+    {
+      "num": 3,
+      "p": 3,
+      "text": "If 2 x + = 5, then the value of ( x + 3 +2) will be:\nx ( x )\n2 ( 3 1 )\nx ( x )\n71 81 81 81",
+      "options": [
+        "",
+        "",
+        "",
+        "8 11 7 8"
+      ]
+    },
+    {
+      "num": 4,
+      "p": 3,
+      "text": "The average weight of 11 players increased by 2 kg when a player weighing 90 kg joined the group.\nFind the earlier average weight of group of 10 players.",
+      "options": [
+        "58 kg",
+        "72 kg",
+        "68 kg",
+        "66 kg"
+      ]
+    },
+    {
+      "num": 5,
+      "p": 3,
+      "text": "The average of five consecutive odd numbers is m. If the next three odd numbers are also included,\nthen what is the increase in the average?",
+      "options": [
+        "3",
+        "0",
+        "17",
+        "8"
+      ]
+    },
+    {
+      "num": 6,
+      "p": 3,
+      "text": "A boat takes 20 hours to travels downstream in river A and it takes 21 hours to travel same distance in\ndownstream in river B. If speed of current in river A is 50% more than river B and speed of boat is 18\nkm/h, then find the speed of current in river A.",
+      "options": [
+        "3 km/h",
+        "1.5 km/h",
+        "2 km/h",
+        "2.5 km/h"
+      ]
+    },
+    {
+      "num": 7,
+      "p": 4,
+      "text": "A sum of Rs. 12,000 is invested for 2 years at a certain rate of interest, compounded annually. Had it\nbeen invested at a rate 2% higher, it would have earned Rs.504 more. The original rate of interest is:",
+      "options": [
+        "6%",
+        "4%",
+        "8%",
+        "5%"
+      ]
+    },
+    {
+      "num": 8,
+      "p": 4,
+      "text": "Find the perpendicular distance of point (2, 3) from line 3x + 4y + 7 = 0.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "4 3 2 x + y 4"
+      ]
+    },
+    {
+      "num": 9,
+      "p": 4,
+      "text": "If x is the largest and y is the lowest value among 6, 2 and 3 4 , then the value of 3 2 will be:\nx - y\n3 2\nx + y\n4 3\nx - y\n3 2 1",
+      "options": [
+        "3",
+        "",
+        "",
+        "2 3 3"
+      ]
+    },
+    {
+      "num": 10,
+      "p": 4,
+      "text": "If the points A (1, 2), B (4, 3), C (1, 0) and D (k, -1) are the vertices of a parallelogram then, the value\nof k is:",
+      "options": [
+        "-1",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "num": 11,
+      "p": 4,
+      "text": "The co-ordinates of a point, which internally divides the line segment joining the point (-1, 9) and (11,\n1) in the ratio of 3:1 are as follows:\n( 13 )",
+      "options": [
+        "(5,5)",
+        "( , 4)",
+        "(2,7)",
+        "(8,3) ( 2 )"
+      ]
+    },
+    {
+      "num": 12,
+      "p": 5,
+      "text": "In triangle ABC, point M is on side AB and point N is on side AC such that BMNC becomes a trapezium.\nThe ratio of side MN and side BC is 7:9. Find the ratio of the area of triangle AMN and the area of\ntrapezium BMNC.",
+      "options": [
+        "7 : 9",
+        "32 : 49",
+        "49 : 32",
+        "49 : 81"
+      ]
+    },
+    {
+      "num": 13,
+      "p": 5,
+      "text": "From a point P, a tangent is drawn to a circle of radius 12 cm whose centre is 37 cm away from P.\nFind the length of the tangent segment.",
+      "options": [
+        "33cm",
+        "25cm",
+        "35cm",
+        "13cm"
+      ]
+    },
+    {
+      "num": 14,
+      "p": 5,
+      "text": "The horizontal distance between two towers is 40 3 . The angle of depression of the top of the first\no\ntower when seen from the top of the second tower is 30 . If the height of the second tower is 130m,\nfind the height of the first tower.\no",
+      "options": [
+        "85 m",
+        "90 m",
+        "80 m",
+        "95 m"
+      ]
+    },
+    {
+      "num": 15,
+      "p": 5,
+      "text": "In how much time a monkey will touch the top of a pillar whose height is 60 feet if he jumps 3 feet in\na second and immediately slips 2 feet?",
+      "options": [
+        "58 seconds",
+        "50 seconds",
+        "57 seconds",
+        "60 seconds"
+      ]
+    },
+    {
+      "num": 16,
+      "p": 5,
+      "text": "A man borrows Rs.1,00,000 from a bank at simple interest at 10% per annum and pays back the loan\nin five years. If the installment paid at the end of the first, second, third and fourth year to repay the\nloan is Rs. 10,000, Rs.20,000, Rs.30,000 and Rs. 40,000 respectively, then what amount should be\npaid at the end of the fifth year to repay the loan?",
+      "options": [
+        "Rs.38250",
+        "Rs.39490",
+        "Rs.36450",
+        "Rs.30000 3 6"
+      ]
+    },
+    {
+      "num": 17,
+      "p": 6,
+      "text": "If the LCM of x × y and y × x is l, then the LCM of 4 × x × y and y 3 × 4× x6 is:\n3 6 3 6\n3 2 2 2",
+      "options": [
+        "4l",
+        "8l",
+        "l",
+        "2l"
+      ]
+    },
+    {
+      "num": 18,
+      "p": 6,
+      "text": "What is the value of k for which the equation 16x – 12y + 9 = 0 and 12x + ky – 11 = 0 has no solution?",
+      "options": [
+        "–16",
+        "16",
+        "–9",
+        "9"
+      ]
+    },
+    {
+      "num": 19,
+      "p": 6,
+      "text": "Two equal glasses of same type are respectively 1/3 and 1/4 full of milk. They are then filled up with\nwater and the contents are mixed in a pot. What is the ratio of milk and water in the pot?",
+      "options": [
+        "7 : 17",
+        "9 : 21",
+        "1 : 3",
+        "11 : 23"
+      ]
+    },
+    {
+      "num": 20,
+      "p": 6,
+      "text": "In a beverage made of milk, water and juice, the quantity of water is eight times the quantity of milk.\nIf one-fourth of the mixture is taken out and the same quantity of pure milk is added, the quantity of\nwater becomes equal to the total quantity of milk and juice together. What was the percentage of juice\nin the original mixture?",
+      "options": [
+        "20%",
+        "25%",
+        "30%",
+        "35%"
+      ]
+    },
+    {
+      "num": 21,
+      "p": 6,
+      "text": "A circular racing track has been developed in a field. If the difference between the outer circumference\nand the inner circumference of the racing track is 33m, then find the width of the track (in m) (Use π\n= 22/7 )\n1 3 3 1",
+      "options": [
+        "5",
+        "4",
+        "5",
+        "5 5 4 4 4"
+      ]
+    },
+    {
+      "num": 22,
+      "p": 7,
+      "text": "A car manufacturing company is sponsoring a basketball match by painting its logo on the basketball\n2\nat the rate of Rs.3/cm . There are two identical basketballs of diameter 14cm which are to be painted.\nWhat will be the total cost of painting the balls for the company? (π = 22/7)",
+      "options": [
+        "Rs.1848",
+        "Rs.4928",
+        "Rs.3696",
+        "Rs.3586"
+      ]
+    },
+    {
+      "num": 23,
+      "p": 7,
+      "text": "A tent is in the shape of a cylinder and a cone has been established above it, the radius and height of the\ncylindrical part are 10 meters and 25 meters respectively. The conical portion has a radius of 10 meters\nand the slant height is 15 meters. Calculate the amount of canvas required for the construction of this\ntent, taking an additional canvas of 20 percent for sealing, etc.( π = 3)\n2 2 2 2",
+      "options": [
+        "3784 m",
+        "4737 m",
+        "2730 m",
+        "2340 m"
+      ]
+    },
+    {
+      "num": 24,
+      "p": 7,
+      "text": "A solid sphere and a solid hemisphere have the same total surface area. Find the ratio of their volumes?\n(π = 22/7)",
+      "options": [
+        "4 3 : 3",
+        "3 3 : 4",
+        "3: 3 4",
+        "1:12 4"
+      ]
+    },
+    {
+      "num": 25,
+      "p": 7,
+      "text": "A solid metallic cuboic of dimension 18cm × 36cm × 72 cm is melted and recast into 8 cubes of the\nsame volume. What is the ratio of the total surface area of the cuboid to the sum of the lateral surface\narea of all 8 cubes?",
+      "options": [
+        "2 : 3",
+        "7 : 8",
+        "4 : 7",
+        "7 : 12"
+      ]
+    },
+    {
+      "num": 26,
+      "p": 7,
+      "text": "A right circular cylinder of radius 7cm and height 21cm, is cut into four parts. One cut is made parallel\nto the base of cylinder and another cut along the axis of cylinder from top to bottom base. What is %\nincrease in total surface area of cylinder? (π = 22/7)",
+      "options": [
+        "75%",
+        "81.81%",
+        "72.72%",
+        "77.77% 7 8 9 10"
+      ]
+    },
+    {
+      "num": 27,
+      "p": 8,
+      "text": "How many factors of 2 ×3 ×5 ×7 which are perfectly square?\n7 8 9 10",
+      "options": [
+        "500",
+        "400",
+        "450",
+        "600 2 2 2 2"
+      ]
+    },
+    {
+      "num": 28,
+      "p": 8,
+      "text": "If two natural numbers a and b are such that a – b = 17, a > b, then a possible value of a +b –ab will be:\n2 2 2 2",
+      "options": [
+        "53",
+        "37",
+        "73",
+        "217"
+      ]
+    },
+    {
+      "num": 29,
+      "p": 8,
+      "text": "Pipe A and B together can fill a tank in 16 hours. A is twice as efficient as B. If A fills the empty tank for\n20 hours, then C can fill the rest in 8 hours. The efficient of C is what percent of the efficient of B?",
+      "options": [
+        "120",
+        "100",
+        "66.67",
+        "75"
+      ]
+    },
+    {
+      "num": 30,
+      "p": 8,
+      "text": "Aditi and Mohit started a business in partnership by investing Rs.15,000 and Rs.25,000, respectively.\nAfter one year, Aditi withdrew Rs.6,000 and Mohit withdrew Rs.10,000 from their investments. At the\nend of 3 years, Mohit first took 20% of the total profit, and the remaining profit was divided between\nthem in the ratio of their time-weighted investments. What percentage of the total profit did Aditi receive?",
+      "options": [
+        "30",
+        "37.50",
+        "40",
+        "33.33"
+      ]
+    },
+    {
+      "num": 31,
+      "p": 8,
+      "text": "B invest Rs.4,000 more than that of A in a business. After 8 months B left the business and that time C\njoined A with thrice of investment as compare to A. If at the end of the year profit share of B is 2/5th\nof total profit, then find the investment of C?",
+      "options": [
+        "Rs.17,200",
+        "Rs.8,000",
+        "Rs.12,000",
+        "Rs.6,500"
+      ]
+    },
+    {
+      "num": 32,
+      "p": 9,
+      "text": "If due to 10% decrease in the price of sugar, Ram can buy 5 kg more sugar in Rs.100, then the actual\nprice of the sugar (in Rs.) per kg is:\n2 2",
+      "options": [
+        "Rs.2.5 per kg",
+        "Rs. 2 per kg",
+        "Rs.3 per kg",
+        "Rs. 3 per kg 9 9"
+      ]
+    },
+    {
+      "num": 33,
+      "p": 9,
+      "text": "A trader mixes two kinds of wheat costing Rs.40 per kg and Rs.60 per kg in the ratio of 3 : 2 and sells\nhalf of the mixture at a 25% profit, one-fourth at a 10% loss and the remaining at no profit or no loss.\nThe overall profit percentage of the trader is",
+      "options": [
+        "10%",
+        "8%",
+        "9%",
+        "12%"
+      ]
+    },
+    {
+      "num": 34,
+      "p": 9,
+      "text": "On a product, selling at a 30% profit gives Rs.18 less profit than selling it after a 10% reduction on the\nlabelled price. If selling it at the labelled price itself gives a profit of Rs.180, by what percent is the\nlabelled price above the cost price?",
+      "options": [
+        "50%",
+        "45%",
+        "40%",
+        "60% 4 3 2 2"
+      ]
+    },
+    {
+      "num": 35,
+      "p": 9,
+      "text": "If the polynomial 6x +8x +17x +21x+7 is divided by another polynomial 3x +4x+1, then remainder\ncomes out to be ax+b, find a and b.\n4 3 2 2",
+      "options": [
+        "a = 1, b = 3",
+        "a = 3, b = 1",
+        "a = 1, b = 1",
+        "a = 1, b = 2"
+      ]
+    },
+    {
+      "num": 36,
+      "p": 10,
+      "text": "In a single throw of two dice, the probability of getting 6 as a product of two numbers obtained is:\n4 2 1 5",
+      "options": [
+        "",
+        "",
+        "",
+        "9 9 9 9"
+      ]
+    },
+    {
+      "num": 37,
+      "p": 10,
+      "text": "If the ratio of the 11th term of an AP is its 18th term is 2 : 3. Find the ratio of the sum of its first five\nterms to the sum of its first 10 terms.",
+      "options": [
+        "1 : 2",
+        "5 : 4",
+        "6 : 17",
+        "17 : 6"
+      ]
+    },
+    {
+      "num": 38,
+      "p": 10,
+      "text": "Income of A and B are in the ratio of 2 : 3. Ratio of amount of bill paid by them is in the ratio of 1 : 2\nrespectively. Both spends 10% of their incomes in purchasing groceries. Difference between their\nremaining amount is Rs.8,000. If bill amount paid by A is 25% of his income, then find the amount paid\nby B on bill.",
+      "options": [
+        "Rs.18,500",
+        "Rs.12,500",
+        "Rs.20,500",
+        "Rs.20,000"
+      ]
+    },
+    {
+      "num": 39,
+      "p": 10,
+      "text": "Some friends decided to go on picnic and the amount fixed for expenditure was kept Rs.768. Due to\nnon-arrival of four friends, the friends who participated in picnic had to pay an additional amount of\nRs.16 per friend. How many friends participated in picnic?",
+      "options": [
+        "12",
+        "10",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "num": 40,
+      "p": 10,
+      "text": "In a 1500 m race, if vehicle P gives vehicle Q a start of 200 m, then vehicle P wins the race by 8 sec.\nAlternatively, if vehicle P gives vehicle Q a start of 400 m, the race ends in a dead heat. How long does\nvehicle P take to run 1500 m?",
+      "options": [
+        "44 sec",
+        "45 sec",
+        "40 sec",
+        "60 sec"
+      ]
+    },
+    {
+      "num": 41,
+      "p": 11,
+      "text": "Simple interest earned on sum (x+500) after 6 years will be 44% more than simple interest on sum x\nafter 5 years at same rate of interest. Find the value of x?",
+      "options": [
+        "Rs 3,200",
+        "Rs 3,600",
+        "Rs 2,500",
+        "Rs 2,150"
+      ]
+    },
+    {
+      "num": 42,
+      "p": 11,
+      "text": "Find the value :\n1 1 1 1 1\n+ + + + = ?\n1 × 4 4 × 7 7 × 10 10 × 13 13 ×16\n1 1 1 1 1\n1 × 4 4 × 7 7 × 10 10 × 13 13 × 16\n3 5 7 9",
+      "options": [
+        "",
+        "",
+        "",
+        "16 16 16 16"
+      ]
+    },
+    {
+      "num": 43,
+      "p": 11,
+      "text": "The median of observation 10, 12, 13, 16, (X+1), (X+3), 32, 36, 40, 45 arranged in ascending order\nis 22. Find the value of X.",
+      "options": [
+        "22",
+        "20",
+        "24",
+        "25 -1 x -1 7 x 2"
+      ]
+    },
+    {
+      "num": 44,
+      "p": 11,
+      "text": "If (0.064) × (0.4) = (0.4) × (0.0256) , then the value of is:\nx- 1\n-1\nx -1\n7 x 2\nx- 1\n1 1",
+      "options": [
+        "-",
+        "2",
+        "–3",
+        "- 2 3"
+      ]
+    },
+    {
+      "num": 45,
+      "p": 11,
+      "text": "In a journey of three unequal laps, a car covers a distance of 200 km in 4 hrs in the first lap, while\nanother 162 km at the speed of 15 m/s in the second lap. It covered the remaining distance of the final\nlap in 4 hrs such that the average speed of the car for entire journey was 50 km/h. What was the speed\nof the car in the third lap of the journey?",
+      "options": [
+        "47 km/h",
+        "52 km/h",
+        "42 km/h",
+        "45 km/h"
+      ]
+    },
+    {
+      "num": 46,
+      "p": 12,
+      "text": "Ram starts from point A at 8 a.m. and reaches point B at 2 p.m. on the same day. On the same day, Raju\nstarts from point B at 8 a.m. and reaches point A at 6 p.m. on the same day. Both points A and B are\nseparated by only a straight line track. At what time they both meet?",
+      "options": [
+        "11:45 a.m.",
+        "9:42 a.m.",
+        "10:42 a.m.",
+        "12:42 p.m."
+      ]
+    },
+    {
+      "num": 47,
+      "p": 12,
+      "text": "A train 480 m long crosses a platform half of its length in 36 sec. In what time it will cross a platform,\nwhich is twice of its length with 75% of earlier speed.",
+      "options": [
+        "1 min 36 sec",
+        "1 min 18 sec",
+        "1 min 45 sec",
+        "1 min 55 sec"
+      ]
+    },
+    {
+      "num": 48,
+      "p": 12,
+      "text": "Find the value of the given expression:\n2\ncos A sin A\n+ + 2sin A -cos A\n1 - tan A sin A -cos A",
+      "options": [
+        "3cosA",
+        "cosA",
+        "3sinA",
+        "sinA"
+      ]
+    },
+    {
+      "num": 49,
+      "p": 12,
+      "text": "45 workers can build a wall in 16 days. After working for 4 days, 9 workers leave. In how many total\ndays will the wall be completed?",
+      "options": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ]
+    },
+    {
+      "num": 50,
+      "p": 12,
+      "text": "A, B and C can do a certain piece of work in 15, 20 and 24 days respectively. A and B started the work\ntogether but after 'x- 6' days, A left the job and C joined. 'x -7' days before completion of the work B\nalso left. If the whole work is completed in 'x' days, then find the value of 'x'.",
+      "options": [
+        "12",
+        "10",
+        "8",
+        "20"
+      ]
+    },
+    {
+      "num": 51,
+      "p": 13,
+      "text": "In a certain code language, HISTORY is coded as JLUWQUA, then we can code AMICABLE as?",
+      "options": [
+        "CPKFBENH",
+        "CMNFBENH",
+        "CPKFCENH",
+        "CQKFGNGH"
+      ]
+    },
+    {
+      "num": 52,
+      "p": 13,
+      "text": "In a particular language, ‘money buy capital’ is coded as ‘mo jo po’, ‘cost capital currency’ is coded\nas ‘lo to mo’ and ‘sold cost buy’ is coded ‘as to po ko’. Which word is coded as ‘lo’?",
+      "options": [
+        "Money",
+        "Sold",
+        "Currency",
+        "Buy"
+      ]
+    },
+    {
+      "num": 53,
+      "p": 13,
+      "text": "In a class of 123 students Deepak’s rank from the top was 27. Sita’s rank was 73rd from the\nbottom. How many students had ranks between their ranks?",
+      "options": [
+        "22",
+        "23",
+        "25",
+        "21"
+      ]
+    },
+    {
+      "num": 54,
+      "p": 13,
+      "text": "Read the given statement and conclusions carefully. Decide which of the given conclusions is/are\ntrue based on the statement.\nStatement:\nW ≥ T = B < C > X ≥ O = P\nConclusions:\nI: B ≤ W\nII: P < C",
+      "options": [
+        "Only conclusion I is true",
+        "Only conclusion II is true",
+        "Both conclusion I and conclusion II are true",
+        "Neither conclusion I nor conclusion Il is true W ≥ T = B < C > X ≥ O = P I: B ≤ W II: P < C"
+      ]
+    },
+    {
+      "num": 55,
+      "p": 14,
+      "text": "Select the option that is related to the third number in the same way as the second number is related\nto the first number.\n24 : 206 :: 19 : ?",
+      "options": [
+        "161",
+        "204",
+        "188",
+        "256"
+      ]
+    },
+    {
+      "num": 56,
+      "p": 14,
+      "text": "In the question given below, three statements are given followed by three conclusions. You have to\ntake the given statements to be true even if they seem to be at variance from commonly known\nfacts. Read the conclusions and decide which of the given conclusions logically follow from the\ngiven statements disregarding the commonly known facts.\nStatements:\nSome cups are bottles\nAll glass are containers\nSome bottles are containers\nConclusions:\nI. Some cups are glass\nII. Some cups are containers\nIII. No cup is glass",
+      "options": [
+        "Either I or III follows",
+        "Both I and II follow",
+        "Only III follow",
+        "None follows"
+      ]
+    },
+    {
+      "num": 57,
+      "p": 15,
+      "text": "In the question given below, select the option which can replace the question mark (?) in the given\nseries.\n18, 36, 24, 48, ?, 72, 60",
+      "options": [
+        "96",
+        "62",
+        "72",
+        "36"
+      ]
+    },
+    {
+      "num": 58,
+      "p": 15,
+      "text": "M + N means M is daughter of N\nM × N means M is father of N\nM - N means M is sister of N\nM ÷ N means M is mother of N\nIf A ÷ R × T - Y + U, then which of the following statements is correct?",
+      "options": [
+        "R and A are sisters",
+        "A is the Mother-in-law of U",
+        "R is the mother of Y",
+        "U is the Aunt of R"
+      ]
+    },
+    {
+      "num": 59,
+      "p": 15,
+      "text": "Seven students, A, B, C, D, E, F and G attend classes of seven subjects on different days of the\nweek starting from Monday. G attends English class on Tuesday. A attends mathematics class two\ndays after G. Neither F nor D attends class on Friday. E attends class on Sunday. Only two students\nattend classes between A and B. F attends Science class but not on Wednesday. Who attends class\non Friday?",
+      "options": [
+        "D",
+        "F",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "num": 60,
+      "p": 15,
+      "text": "What will come in the place of question mark?",
+      "options": [
+        "43",
+        "23",
+        "33",
+        "13"
+      ]
+    },
+    {
+      "num": 61,
+      "p": 16,
+      "text": "Some persons stand in a garden at certain distance from one another. E is 18m north of S. M is 15m\nwest of E. K is 15m east of U. T is 12m south of U. S is 25m east of T. M is 12m north of R. V is\n20m west of R. Three of the following four pairs are alike in a certain manner and one is different.\nChoose the one which is different.",
+      "options": [
+        "E, R",
+        "T, E",
+        "M, V",
+        "K, T"
+      ]
+    },
+    {
+      "num": 62,
+      "p": 16,
+      "text": "Find the number of triangles in the given figure?",
+      "options": [
+        "Ten",
+        "Twelve",
+        "Fourteen",
+        "Nine"
+      ]
+    },
+    {
+      "num": 63,
+      "p": 16,
+      "text": "If the time on the clock is 12pm, then by how many degrees will the hour hand turn by 04:10pm?",
+      "options": [
+        "125°",
+        "154.5°",
+        "132°",
+        "180°"
+      ]
+    },
+    {
+      "num": 64,
+      "p": 16,
+      "text": "In each question below is given a statement followed by two assumptions numbered I and II. You\nhave to consider the statement and the following assumptions and decide which of the assumptions\nis implicit in the statement.\nStatement:\nVictory is always possible for the person who refuses to stop fighting.\nAssumptions:\nI. Defeat begins when the effort towards success stops.\nII. The possibility of success of a person increases if he keeps trying.",
+      "options": [
+        "Only assumption I is implicit",
+        "Only assumption II is implicit",
+        "Both assumptions are not implicit",
+        "Both assumptions are implicit"
+      ]
+    },
+    {
+      "num": 65,
+      "p": 17,
+      "text": "Six persons Anuj, Dimpi, Hrutu, Indi, Sanu and Vina sit around the corners of a hexagonal table\nfacing the centre. Indi sits second to the left of Vina. Three persons sit between Dimpi and Indi.\nAnuj does not sit adjacent to Dimpi. Hrutu sits second to the right of Anuj.\nWhat is the direction of Vina with respect to Hrutu?",
+      "options": [
+        "Third to the right",
+        "Immediate left",
+        "Second to the right",
+        "Third to the left"
+      ]
+    },
+    {
+      "num": 66,
+      "p": 17,
+      "text": "Select the option which has the set of letters which can sequentially replace the blanks of the given\nletter series to complete the series.\n8__& ? $ 6 8 # & ? $__8 # & ?__68#__?$68 #__? $68# &__$6",
+      "options": [
+        "$8# ? 6 &",
+        "# 6$&&?",
+        "?68#& $",
+        "?# ? 6 & #"
+      ]
+    },
+    {
+      "num": 67,
+      "p": 18,
+      "text": "Study the following figure and answer the questions given below:\n(Figure shows the number of followers of different cricket players.)\nNumber of followers for which cricketer is maximum?",
+      "options": [
+        "AB de Villers",
+        "Dhoni",
+        "Virat",
+        "Both Dhoni and AB de Villiers"
+      ]
+    },
+    {
+      "num": 68,
+      "p": 18,
+      "text": "Arrange the following in a logical and meaningful order.\nA) Allegiance B) Allocation C) Allegation\nD) Allographs E) Alliterate",
+      "options": [
+        "C, A, E, B, D",
+        "A, E, C, D, B",
+        "C, A, B, E, D",
+        "B, D, C, A, E"
+      ]
+    },
+    {
+      "num": 69,
+      "p": 18,
+      "text": "If \"-\" shows \"+\", \"+\" shows \"×\", \"×\" shows \"÷\", \"÷\" shows \"-\" then 16 + 2 - 5 ÷ 3 is equal to",
+      "options": [
+        "36",
+        "14",
+        "52",
+        "34"
+      ]
+    },
+    {
+      "num": 70,
+      "p": 18,
+      "text": "In the question below are given some statements followed by two conclusions numbered I and II.\nYou have to take the given statements to be true even if they seem to be at variance from commonly\nknown facts.\nRead all the conclusions and then decide which of the given conclusions logically follows from the\ngiven statements disregarding commonly known facts.\nStatements:\nSome studs are flats.\nSome flats are owls.\nNo owl is purse.\nConclusions:\nI. Some studs are purses.\nII. No stud is purse.",
+      "options": [
+        "If only conclusion I follows.",
+        "If only conclusion II follows.",
+        "If either I or II follows.",
+        "If neither I nor II follows."
+      ]
+    },
+    {
+      "num": 71,
+      "p": 19,
+      "text": "In the following question, a statement is given followed by two conclusions I and II. You must\nconsider the statements to be true even if they seem to be at variance with commonly known facts\nand decide which conclusion follows the given statement.\nStatement: There are serious ecological risks associated with deforestation, which is the loss of\nforested areas for industrial, agricultural, and urban development. Loss of biodiversity, soil erosion,\nand climate change are caused by this phenomenon. It is essential that we take immediate action to\nlessen its negative effects and protect our natural resources for coming generations.\nConclusions:\nI: Deforestation refers to the decrease in forest areas across the world that are lost for other uses\nsuch as agricultural croplands, urbanization, or mining activities.\nII: The prolonged dry period in the natural climate cycle that can occur anywhere in the world is\ncalled Flood.",
+      "options": [
+        "Both I and II",
+        "Only I",
+        "Only II",
+        "Neither I nor II"
+      ]
+    },
+    {
+      "num": 72,
+      "p": 20,
+      "text": "Select the option in which the numbers are related in the same way as are the numbers in the given\nsets. (NOTE: Operations should be performed on the whole numbers, without breaking down the\nnumbers into its constituent digits E.g.13 - Operations on 13 such as adding/deleting/multiplying etc.\nto 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations\non 1 and 3 is not allowed)\n(144, 72, 48)\n(90, 45, 30)",
+      "options": [
+        "(120, 50, 35)",
+        "(84, 42, 28)",
+        "(96, 49, 33)",
+        "(162, 73, 49)"
+      ]
+    },
+    {
+      "num": 73,
+      "p": 20,
+      "text": "A series is given with one term missing. Select the correct alternative from the given options that\nwill complete the series.\nPRTV, QSUW, RTVX, ?",
+      "options": [
+        "SUWY",
+        "TVXZ",
+        "TVZB",
+        "SVXA"
+      ]
+    },
+    {
+      "num": 74,
+      "p": 20,
+      "text": "Each of M, N, O, P, Q, R and S has an appointment on different days of a week starting from\nMonday to Sunday of the same week. Only two persons have appointments after O. Two persons\nhave appointments between N and O. S has an appointment before N. Only one person has an\nappointment between Q and P. R has an appointment immediately after P. On which day does M\nhave an appointment?",
+      "options": [
+        "Monday",
+        "Thursday",
+        "Wednesday",
+        "Sunday"
+      ]
+    },
+    {
+      "num": 75,
+      "p": 21,
+      "text": "Three of the following Four are alike and thus form a group. Which is the one that does not belong\nto the group?",
+      "options": [
+        "A",
+        "E",
+        "G",
+        "D"
+      ]
+    },
+    {
+      "num": 76,
+      "p": 22,
+      "text": "What is the position of the one whose age is 28 uears with respect to the one who is the oldest\namong all?",
+      "options": [
+        "Second to the left",
+        "Third to the left",
+        "Second to the right",
+        "Immediate left"
+      ]
+    },
+    {
+      "num": 77,
+      "p": 22,
+      "text": "Kindly study the following information carefully and answer the question that follows:\n'B + A' means 'A is son of B'\n'B × A' means 'A is father of B'\n'A % B' means 'A is son-in-law of B'\n'B - A' means 'A is wife of B'\n'A * B' means 'B is brother of A'\n'A # B' means 'B is the only sister of A'\nWhich two symbols will come in place of question marks in the following equation to show that E is\nwife of X?\nX % P - C ? D ? E",
+      "options": [
+        "× and +",
+        "+ and -",
+        "+ and #",
+        "Either A or C X % P - C ? D ? E"
+      ]
+    },
+    {
+      "num": 78,
+      "p": 22,
+      "text": "Some boys are sitting in three rows and the distance between each row is 4 m. All of them are\nfacing north such that Damu is in“the middle row, Kanu is 6 m to the right of Damu but in the same\nrow. Neer is just behind Kanu while Golu is in the North of Damu.\nKanu is in which direction with respect to Golu?",
+      "options": [
+        "Southeast",
+        "North",
+        "East",
+        "Northwest"
+      ]
+    },
+    {
+      "num": 79,
+      "p": 23,
+      "text": "In a certain code language ‘OENI’ is coded as ‘79’ and ‘WASR’ is coded as ‘61’. What is the code\nfor ‘QJTD’ in the given code language?",
+      "options": [
+        "78",
+        "62",
+        "66",
+        "71"
+      ]
+    },
+    {
+      "num": 80,
+      "p": 23,
+      "text": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and\nending on Sunday of the same week. T has the exam on Tuesday. Only two people have exams\nbetween R and T. P has the exam immediately after S but not on Sunday. Q has the exam before\nV but not on Monday.\nHow many peoples have exams betweeen U and P?",
+      "options": [
+        "Four",
+        "Three",
+        "Two",
+        "One"
+      ]
+    },
+    {
+      "num": 81,
+      "p": 23,
+      "text": "L, M, N, D, E and F live on six different floors of the same building. The lowermost floor in the\nbuilding is numbered 1, the floor above it is numbered 2 and so on till the topmost floor is numbered\n6. L lives on an even numbered floor, but not on floor number 4. Only two people live between L and\nE. D lives on an odd numbered floor, but not on the lowermost floor. Only two people live between\nD and N. F lives immediately below D. Who lives immediately above M?",
+      "options": [
+        "E",
+        "F",
+        "D",
+        "N"
+      ]
+    },
+    {
+      "num": 82,
+      "p": 24,
+      "text": "Seven boys - A, B, C, D, E, F and G are sitting around a circular table facing the centre, but not\nnecessarily in the same order. Only three people sit between D and C when counted from the left\nof D. Only three people sit between G and B when counted from the right of B. E sits to the\nimmediate right of G. F is an immediate neighbour of both B and C. Match each boy in Column I to\nhis neighbour to the immediate left in Column II and select the correct answer from the given\noptions.\nColumn I Column II\nA) B 1. B\nB) E 2. C\nC) A 3. G\nD) F 4. D",
+      "options": [
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-1, C-4, D-2",
+        "A-2, B-1, C-4, D-3",
+        "A-1, B-3, C-4, D-2"
+      ]
+    },
+    {
+      "num": 83,
+      "p": 24,
+      "text": "Refer to the following number and symbol series and answer the question. Counting to be done\nfrom left to right only. (All numbers are single-digit numbers.)\n(Left) 8 * 7 ? 5 £ +  1 2 6 $ = @ & 3 ~ 4 # 9 % (Right)\nHow many such symbols are there, each of which is immediately preceded by an even number but\nnot immediately followed by an odd number?",
+      "options": [
+        "Three",
+        "One",
+        "Four",
+        "Two"
+      ]
+    },
+    {
+      "num": 84,
+      "p": 25,
+      "text": "How many rows are vacant?",
+      "options": [
+        "7",
+        "5",
+        "9",
+        "8"
+      ]
+    },
+    {
+      "num": 85,
+      "p": 25,
+      "text": "Which of the following statements is/are incorrect?\nI. Row number 1 is vacant.\nII. Anu is in a prime numbered row.\nIII. Dia is seated in between Era and Anu.",
+      "options": [
+        "only I and III",
+        "only II and III",
+        "only I and II",
+        "only I"
+      ]
+    },
+    {
+      "num": 86,
+      "p": 25,
+      "text": "Statements:\nI. All oranges are apples.\nII. No apple is a banana.\nIII. No banana is a kiwi.\nConclusions:\nI) No orange is a banana.\nII) No apple is a kiwi.",
+      "options": [
+        "Only conclusion (I) follows.",
+        "Neither conclusion (I) nor (II) follows.",
+        "Both conclusions (I) and (II) follow.",
+        "Only conclusion (II) follows."
+      ]
+    },
+    {
+      "num": 87,
+      "p": 26,
+      "text": "There are two couples in a family. K has two children. M is wife of O. Who is brother of B. F is\ndaughter of K. U is sister of S, who is son of O. T is son of B, who is a male.\nHow is M is related to B?",
+      "options": [
+        "Sister",
+        "Sister in law",
+        "Brother",
+        "Cannot be determined"
+      ]
+    },
+    {
+      "num": 88,
+      "p": 26,
+      "text": "Rahul walks 8m to the west from point A and reaches at Ice cream parlour, from there he turns left\nand walks for 4 m to reach theatre. Then he takes a right turn and walks a distance of 5m to reach\nmall. From there he again takes a right turn and walks for 12 m to reach Restaurant and stopped\nthere.\nFind how far and in which direction is the restaurant from the theatre?",
+      "options": [
+        "12m, South-east",
+        "13m, North-west",
+        "13m, South-west",
+        "15m, North-east"
+      ]
+    },
+    {
+      "num": 89,
+      "p": 27,
+      "text": "12 is related to 66 following a certain logic. Following the same logic, 24 is related to 276. To which\nof the following is 10 related, following the same logic?\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers\ninto their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc.\nto 13, can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations\non 1 and 3 is not allowed.)",
+      "options": [
+        "45",
+        "90",
+        "110",
+        "55"
+      ]
+    },
+    {
+      "num": 90,
+      "p": 27,
+      "text": "Based on the English alphabetical order, three of the following four letter cluster pairs are alike in a\ncertain way and thus form a group. Which is the one that does not belong to that group?\n(Note: The odd man out is not based on the number of consonants/vowels or their position in the\nletter cluster)",
+      "options": [
+        "UW-XZ",
+        "GI-JL",
+        "RT-VX",
+        "AC-DF"
+      ]
+    },
+    {
+      "num": 91,
+      "p": 27,
+      "text": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide\nwhether the data provided in the statements are sufficient to answer the question. Read both the\nstatements and decide the appropriate answer.\nFive people – Pallavi, Shreya, Monika, Ritu, and Alka – are sitting in a straight line facing north.\nWho is sitting at the extreme left end?\nI) Shreya sits immediately to the right of Pallavi.\nII) Monika sits immediately to the right of Shreya, and Ritu is not at any end.",
+      "options": [
+        "Both statements I and II together are NOT sufficient to answer the question.",
+        "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+        "Data in Statement II alone is sufficient to answer the question while data in statement I is not.",
+        "Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question."
+      ]
+    },
+    {
+      "num": 92,
+      "p": 28,
+      "text": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide\nwhether the data provided in the statements are sufficient to answer the question. Read both the\nstatements and decide the appropriate answer.\nKunal, Mohit, Rohan, Sandeep, and Tarun – each have different age. Who is the oldest?\nI) Mohit is older than Kunal but younger than Sandeep.\nII) Tarun is younger than Sandeep but older than Mohit.",
+      "options": [
+        "Both statements I and II together are NOT sufficient to answer the question.",
+        "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+        "Data in Statement II alone is sufficient to answer the question while data in statement I is not.",
+        "Both statements I and II together (and not statement 1 alone or statement II alone) are sufficient to answer the question."
+      ]
+    },
+    {
+      "num": 93,
+      "p": 29,
+      "text": "A, B, C, D, E and F are sitting around a circular table, facing the centre. Who sits to the immediate\nright of C?\nI) D sits to the immediate left of F. C is the immediate neighbour of A and E.\nII) B sits second to the left of F. C sits second to the right of F.",
+      "options": [
+        "Both statements I and II together are NOT sufficient to answer the question.",
+        "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+        "Data in Statement II alone is sufficient to answer the question while data in statement I is not.",
+        "Both statements I and II together (and not statement 1 alone or statement II alone) are sufficient to answer the question."
+      ]
+    },
+    {
+      "num": 94,
+      "p": 29,
+      "text": "Among 5 trees, L, M, N, T and V each having a different height, which tree is the tallest?\nStatements:\nI) M is shorter than T but taller than L.\nII) L is taller than V but shorter than N.",
+      "options": [
+        "Both statements I and II together are NOT sufficient to answer the question.",
+        "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+        "Data in Statement II alone is sufficient to answer the question while data in statement I is not.",
+        "Both statements I and II together (and not statement 1 alone or statement II alone) are sufficient to answer the question."
+      ]
+    },
+    {
+      "num": 95,
+      "p": 30,
+      "text": "Statement:\nThe city administration should ban the use of firecrackers within 200 metres of hospitals and during\nnight hours (10 pm to 6 am).\nConclusions:\nI. This can reduce noise and smoke around patients and also reduces late-night disturbance for\nnearby residents.\nII. If such a ban is imposed, people will stop celebrating festivals altogether.\nWhich of the following is correct?",
+      "options": [
+        "Only Argument I is strong",
+        "Neither Argument I nor Argument II is strong",
+        "Only Argument II is strong",
+        "Both Argument I and Argument II are strong"
+      ]
+    },
+    {
+      "num": 96,
+      "p": 31,
+      "text": "If Meera is facing East and makes a single turn of 225° to her left, which direction is she facing\nnow?",
+      "options": [
+        "South-West",
+        "South-East",
+        "West",
+        "North-West"
+      ]
+    },
+    {
+      "num": 97,
+      "p": 31,
+      "text": "If in the word 'THERMOSTABILITY', the letters are arranged in the alphabetical order from the\nleft, which is the 5th letter from the right end of the new word?",
+      "options": [
+        "S",
+        "T",
+        "E",
+        "A"
+      ]
+    },
+    {
+      "num": 98,
+      "p": 32,
+      "text": "Amita Sharma passed BCA examination in 2002 at the age of 22 years with 80% marks. After\nworking for two years she enrolled for post graduation in computer Applications. She has secured\n55% marks in Computer Skill Test.",
+      "options": [
+        "the candidate is to be selected.",
+        "the case is to be referred to the GM-Administration (or) referred to the GM-Personnel.",
+        "the data provided are inadequate to take a decision.",
+        "the candidate is not to be selected."
+      ]
+    },
+    {
+      "num": 99,
+      "p": 32,
+      "text": "Rajat Batra has passed BCA as well as MCA with 73% marks. He has cleared the Computer Skill\nTest with 79% marks. His date of birth is 5th Aughst 1986.",
+      "options": [
+        "the candidate is to be selected.",
+        "the case is to be referred to the GM-Administration (or) referred to the GM-Personnel.",
+        "the data provided are inadequate to take a decision.",
+        "the candidate is not to be selected."
+      ]
+    },
+    {
+      "num": 100,
+      "p": 33,
+      "text": "Vishal Kumar has passed B.A. with 68% marks and PG Diploma in Computer Applications with\n70% marks. He has secured 70% marks in computer Skill Test. His date of birth is 08.02.1982.",
+      "options": [
+        "the candidate is to be selected.",
+        "the case is to be referred to the GM-Administration (or) referred to the GM-Personnel.",
+        "the data provided are inadequate to take a decision.",
+        "the candidate is not to be selected."
+      ]
+    },
+    {
+      "num": 101,
+      "p": 33,
+      "text": "A musician observes changes in the sound produced when he plucks the string of his sitar and\nreleases it. Which of the following is incorrect?",
+      "options": [
+        "If the string is pulled harder, the amplitude of sound increases, thereby increasing the intensity of sound.",
+        "Decreasing the length of the string increases the frequency, which increases the pitch.",
+        "Quality (Timbre) of sound depends only on its frequency and amplitude.",
+        "Thin strings produce sound with a higher pitch than thick strings."
+      ]
+    },
+    {
+      "num": 102,
+      "p": 33,
+      "text": "The work done by a force acting on an object is zero when the displacement of that object is:",
+      "options": [
+        "In the direction opposite to the force.",
+        "In the same direction as the force.",
+        "In a direction perpendicular to the force.",
+        "None of the above."
+      ]
+    },
+    {
+      "num": 103,
+      "p": 34,
+      "text": "A ball of mass ‘M’ is thrown upward from point ‘A’, reaches its maximum height at point ‘B’, and\nreturns to point ‘A’. Which of the following is correct?",
+      "options": [
+        "Kinetic Energy at A = Potential Energy at B",
+        "Kinetic Energy at A = Potential Energy at A",
+        "Kinetic Energy at B = Potential Energy at B",
+        "Kinetic Energy at B = Kinetic Energy at A"
+      ]
+    },
+    {
+      "num": 104,
+      "p": 34,
+      "text": "Consider the following statements regarding the nature of Nuclear Forces:\nA) Nuclear forces are weaker than electromagnetic and gravitational forces.\nB) Coulomb forces are of two types attractive and repulsive.\nC) Protons and neutrons together are called ‘nucleons’.\nWhich of the above are correct?",
+      "options": [
+        "A only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 105,
+      "p": 34,
+      "text": "Identify the vector quantities from the following list and select the correct option.\nA) Displacement B) Force C) Temperature\nD) Acceleration E) Momentum F) Distance\nOptions:",
+      "options": [
+        "A, B, C, D only",
+        "A, B, D, E only",
+        "B, C, F only",
+        "All of the above"
+      ]
+    },
+    {
+      "num": 106,
+      "p": 35,
+      "text": "Match the methods of Heat Transfer with their examples:\nList-I (Method) List-II (Example/Application)\nA) Heat Conduction 1. Heat reaching Earth from the Sun\nB) Heat Convection 2. A spoon in a hot cup of coffee getting heated\nC) Heat Radiation 3. Reducing heat loss in a thermos flask\nD) Silver coating 4. Formation of sea breezes and land breezes\nChoose the correct code:\n1. A-2, B-4, C-1, D-3 2. A-1, B-2, C-3, D-4\n3. A-2, B-1, C-4, D-3 4. A-4, B-3, C-2, D-1",
+      "options": []
+    },
+    {
+      "num": 107,
+      "p": 35,
+      "text": "In cold countries, ‘Ethylene Glycol’ is added to car radiators to prevent water from freezing.\nWhat is the role of Ethylene Glycol here?",
+      "options": [
+        "To decrease the boiling point of the solvent.",
+        "To decrease the freezing point of the solvent.",
+        "To increase the viscosity of the solution.",
+        "None of the above."
+      ]
+    },
+    {
+      "num": 108,
+      "p": 35,
+      "text": "Match the following:\nList-I (Description) List-II (Element)\nA) Lightest element found in nature 1) Osmium (Os)\nB) Heaviest element found in nature 2) Lithium (Li)\nC) Most dense metal 3) Hydrogen (H)\nD) Hardest element (Non-metal) 4) Uranium (U)\nE) Lightest metal 5) Carbon (Diamond)",
+      "options": [
+        "A-2, B-4, C-5, D-3, E-1",
+        "A-1, B-4, C-3, D-5, E-2",
+        "A-3, B-1, C-4, D-2, E-5",
+        "A-3, B-4, C-1, D-5, E-2"
+      ]
+    },
+    {
+      "num": 109,
+      "p": 36,
+      "text": "Identify the incorrect pair among the following regarding chemical names.",
+      "options": [
+        "Philosopher's Wool - Zinc Oxide",
+        "Milk of Magnesia - Magnesium Carbonate",
+        "Chile Saltpeter - Sodium Nitrate",
+        "Bengal Saltpeter - Potassium Nitrate"
+      ]
+    },
+    {
+      "num": 110,
+      "p": 36,
+      "text": "What are the correct conditions required to liquefy gases?",
+      "options": [
+        "Decreasing pressure and increasing temperature.",
+        "Increasing pressure and decreasing temperature.",
+        "Decreasing pressure and decreasing temperature.",
+        "Increasing pressure and increasing temperature."
+      ]
+    },
+    {
+      "num": 111,
+      "p": 36,
+      "text": "Consider the following statements regarding nuclear reactors and nuclear energy:\nA) The reaction that takes place in a nuclear reactor is controlled nuclear fission.\nB) The radioactive element thorium is extracted from monazite sand.\nC) Thorium reserves in India are primarily found in the coastal regions of Kerala.\nWhich of the above statements are correct?",
+      "options": [
+        "A and B only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 112,
+      "p": 37,
+      "text": "Match the Chemical Reactions:\nA) Combination Reaction 1. 2H + O → 2H O\n2 2 2\nB) Decomposition Reaction 2. CaCO → CaO + CO\n3 2\nC) Displacement Reaction 3. Zn + CuSO → ZnSO + Cu\n4 4\nD) Double Decomposition Reaction 4. AgNO + NaCl → AgCl + NaNO\n3 3\n2 2 2\n3 2\n4 4\n3 3",
+      "options": [
+        "A-3, B-1, C-2, D-4",
+        "A-2, B-1, C-3, D-4",
+        "A-1, B-2, C-3, D-4",
+        "A-4, B-3, C-2, D-1"
+      ]
+    },
+    {
+      "num": 113,
+      "p": 37,
+      "text": "What is ‘Autochory’?",
+      "options": [
+        "Dispersal of seeds through the wind.",
+        "Dispersal of seeds by animals eating these.",
+        "Dispersal of seeds by fruits bursting or exploding.",
+        "Humans planting the seeds."
+      ]
+    },
+    {
+      "num": 114,
+      "p": 37,
+      "text": "Match the following dental diseases:\nA) Pyorrhea 1. Decay of enamel on the tooth.\nB) Gingivitis 2. Teeth turning golden or yellow.\nC) Fluorosis 3. Swelling of gums between two teeth.\nD) Tooth decay 4. Pus production between teeth and gums.",
+      "options": [
+        "A-1, B-2, C-3, D-4",
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-4, C-1, D-2",
+        "A-4, B-3, C-1, D-2"
+      ]
+    },
+    {
+      "num": 115,
+      "p": 38,
+      "text": "Identify the correct statements from the following:\nA) Hydrochloric acid is a highly concentrated and kills microorganisms that enter through food.\nB) The process where solid food in the stomach turns into a semi-liquid state due to muscular\ncontractions is called Chyme.\nC) Chemicals that neutralize acids produced in the stomach are called Antacids.\nD) Stomach ulcers are caused not only by acids but also by a bacteria called Helicobacter pylori.",
+      "options": [
+        "A, B only",
+        "A, B, C only",
+        "B, C, D only",
+        "All of the above"
+      ]
+    },
+    {
+      "num": 116,
+      "p": 38,
+      "text": "Match the vestigial organs in the following animals:\nA) Human 1. Hindlimb bones\nB) Snakes 2. Legs\nC) Sheep, Goat 3. Wool/hair\nD) Blue Whale 4. Appendix",
+      "options": [
+        "A-1, B-2, C-3, D-4",
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-4, C-1, D-2",
+        "A-4, B-2, C-3, D-1"
+      ]
+    },
+    {
+      "num": 117,
+      "p": 39,
+      "text": "Gibberellins are used in the agricultural sector for:",
+      "options": [
+        "Increasing apical dominance.",
+        "Obtaining seedless fruits in grapes.",
+        "Eradicating weeds.",
+        "To promote seed dormancy."
+      ]
+    },
+    {
+      "num": 118,
+      "p": 39,
+      "text": "Identify the incorrect statement among the following regarding gymnosperms.",
+      "options": [
+        "These are the tallest-growing plants in the world.",
+        "Heterospory is observed in these plants.",
+        "The endosperm in these plants is triploid.",
+        "The ovule of Cycas, a plant belonging to the gymnosperms, is the largest in the plant kingdom."
+      ]
+    },
+    {
+      "num": 119,
+      "p": 39,
+      "text": "Consider the following statements regarding Bt Cotton technology:\nA) It was developed using a virus named Bacillus thuringiensis.\nB) It naturally possesses the ability to protect itself against pests (specifically bollworms).\nC) It is the only genetically modified crop approved for commercial cultivation in India.\nWhich of the above statements are correct?",
+      "options": [
+        "A and B only",
+        "B and C only",
+        "A and C only",
+        "All of the above"
+      ]
+    },
+    {
+      "num": 120,
+      "p": 39,
+      "text": "Identify the correct statements among those given below.\nA) Organisms that release enzymes onto decaying animal and plant-based food materials—thereby\nconverting complex food into simpler forms for absorption—are called Saprotrophs.\nB) The direct intake of complex food materials (whether liquid or solid) into the body is called\nHolozoic nutrition.\nC) Organisms that consume liquid blood as food are called Sanguivorous.\nD) Organisms that consume members of their own species as food are called Carnivorous.",
+      "options": [
+        "A, C only",
+        "B, C and D only",
+        "A, B and C only",
+        "All of the above"
+      ]
+    },
+    {
+      "num": 121,
+      "p": 40,
+      "text": "Indian Standard Time (IST) is the time zone followed throughout the country. It is the actual time of\nwhich of the following place?",
+      "options": [
+        "Nagpur",
+        "Bhagalpur",
+        "Mirzapur",
+        "Patna"
+      ]
+    },
+    {
+      "num": 122,
+      "p": 40,
+      "text": "Which statements about the Northern Plains are correct?\nA) Formed by the Indus, Ganga, and Brahmaputra rivers\nB) Prone to floods during the monsoon\nC) Made up mainly of basaltic lava\nWhich of the statements given above are correct?",
+      "options": [
+        "A and B only",
+        "A and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 123,
+      "p": 40,
+      "text": "Match the following:\nState Name of Shifting Cultivation\nA) Western Ghat 1. Penda\nB) Meghalaya 2. Kumari\nC) Madhya Pradesh 3. Podu\nD) Orissa 4. Jhum",
+      "options": [
+        "A - 2, B - 3, C - 4, D - 1",
+        "A - 2, B - 4, C - 1, D - 3",
+        "A - 3, B - 2, C - 4, D - 1",
+        "A - 2, B - 1, C - 4, D - 3"
+      ]
+    },
+    {
+      "num": 124,
+      "p": 41,
+      "text": "According to Koeppen’s Scheme, which type of climate is denoted by ‘Cwg’ in India?",
+      "options": [
+        "Monsoon with dry winter",
+        "Semi-arid steppe climate",
+        "Polar type",
+        "Monsoon with dry summer"
+      ]
+    },
+    {
+      "num": 125,
+      "p": 41,
+      "text": "The correct sequence of given Himalayan ranges from North to South is _____.",
+      "options": [
+        "Pir Panjal – Ladakh – Karakoram – Zaskar",
+        "Pir Panjal – Karakoram – Ladakh – Zaskar",
+        "Karakoram – Ladakh – Zaskar – Pir Panjal",
+        "Zaskar – Karakoram – Ladakh – Pir Panjal"
+      ]
+    },
+    {
+      "num": 126,
+      "p": 41,
+      "text": "Match List - I with List - II\nList - I (Tributary) List - II (River)\nA) Lohit 1.Brahmaputra\nB) Koyna 2.Krishna\nC) Gilgit 3.Indus\nD) Spiti 4.Sutlej",
+      "options": [
+        "A - 4, B - 3, C - 2, D - 1",
+        "A - 1, B - 3, C - 2, D - 4",
+        "A - 1, B - 2, C - 4, D - 3",
+        "A - 1, B - 2, C - 3, D - 4"
+      ]
+    },
+    {
+      "num": 127,
+      "p": 42,
+      "text": "Arrange the following biosphere reserves from west to east and select the correct answer using code\ngiven below.\nA) Dehang – Dehang B) Kanchanganga C) Manas D) Nandadevi",
+      "options": [
+        "A, B, C, D",
+        "D, B, C, A",
+        "D, B, A, C",
+        "A, C, B, D"
+      ]
+    },
+    {
+      "num": 128,
+      "p": 42,
+      "text": "The ‘National Waterway -1’ (NW-1) in India connects.",
+      "options": [
+        "Allahabad to Haldia along the Ganga river",
+        "Sadiya to Dhubri along the Brahmputra",
+        "Kollam to Kottapuram along the West Coast Canal",
+        "Kakinada to Puducherry along East Coast"
+      ]
+    },
+    {
+      "num": 129,
+      "p": 42,
+      "text": "What is the annual growth rate of India’s population according to the 2011 census?",
+      "options": [
+        "2.64%",
+        "0.64%",
+        "1.64%",
+        "3.64%"
+      ]
+    },
+    {
+      "num": 130,
+      "p": 42,
+      "text": "On which date the longest day and the shortest night of the year occur in the Northern Hemisphere?",
+      "options": [
+        "21 June",
+        "21 March",
+        "22 December",
+        "23 September"
+      ]
+    },
+    {
+      "num": 131,
+      "p": 43,
+      "text": "India's demographic phases as per its growth rate can be categorised into four phases as\nA) Steady growth B) Rapid growth\nC) Stagnant population D) High growth\nSelect the correct answer :",
+      "options": [
+        "A, B, C and D",
+        "B, D, A and C",
+        "C, A, B and D",
+        "D, B, A and C"
+      ]
+    },
+    {
+      "num": 132,
+      "p": 43,
+      "text": "Which of the following statements are correct regarding 'Doabs' of Punjab?\nA) Jalandhar Doab between the Beas and the Sutlej.\nB) Bari Doab between the Beas and the Ravi\nC) Sindh Doab between the Ravi and the Jhelum\nD) Chhaj Doab between the Beas and the Ravi\nChoose the most appropriate answer from the options given below.",
+      "options": [
+        "A and B only",
+        "A and C only",
+        "C and D only",
+        "B and D only"
+      ]
+    },
+    {
+      "num": 133,
+      "p": 43,
+      "text": "Consider the following statements regarding the Eastern Coastal Plains of India.\nA) They extend from West Bengal to Tamil Nadu.\nB) Major rivers like Godavari, Krishna, and Mahanadi form deltas here.\nC) The coastline is wider than the Western Coastal Plains.\nWhich of the statements are correct?",
+      "options": [
+        "A and B only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 134,
+      "p": 44,
+      "text": "With reference to western disturbances, consider the following statements.\nA) The Western Disturbance originate over the east Mediterranean sea and travel westtward.\nB) The moisture content of the Western Disturbance gets augmented from the Caspian Sea in the north\nand Persian Gulf in the south.\nC) The Western disturbance is regarded as highly beneficial for Rabi crops in North India.\nWhich of the above statement is/are correct?",
+      "options": [
+        "A and B only",
+        "A and C only",
+        "B and C only",
+        "A, B and C only"
+      ]
+    },
+    {
+      "num": 135,
+      "p": 44,
+      "text": "Read the following Assertion (A) and Reason (R) carefully and choose the correct option.\nAssertion (A): The Chotanagpur Plateau is considered an eastern extension of the Central Highlands.\nReason (R): The Chotanagpur Plateau is drained primarily by the Chambal and Betwa rivers.",
+      "options": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ]
+    },
+    {
+      "num": 136,
+      "p": 45,
+      "text": "With reference to Article 17 of the Constitution of India, consider the following statements:\nA) Article 17 abolishes ‘untouchability’ and forbids its practice in any form, making it an absolute\nright.\nB) The term ‘untouchability’ has been clearly defined in the Constitution as well as in the Protection\nof Civil Rights Act, 1955.\nC) A person convicted of an offence of ‘untouchability’ is disqualified for election to the Parliament\nor a State Legislature.\nWhich of the statements given above are correct?",
+      "options": [
+        "A and B only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 137,
+      "p": 45,
+      "text": "Which of the following statements based on the Union List entries is/are correct?\nA) The Parliament has exclusive power to legislate on lotteries conducted by both the Central and\nState governments.\nB) Matters related to the incorporation and regulation of cooperative societies are included in the\nUnion List.\nC) The Reserve Bank of India, foreign exchange, and currency are all under the legislative domain\nof the Union.\nD) Parliament can make laws regarding corporations whose activities are not limited to one State,\nexcluding universities.",
+      "options": [
+        "A, C and D only",
+        "B and C only",
+        "A and D only",
+        "All of the above"
+      ]
+    },
+    {
+      "num": 138,
+      "p": 46,
+      "text": "With regard to a Constitution Amendment Bill, which one of the following statements is not correct?",
+      "options": [
+        "The Speaker of the Lok Sabha can call a joint sitting of both the Houses to pass the Bill",
+        "Each House needs to pass the Bill separately by a prescribed special majority",
+        "The Bill can be introduced in either House of Parliament",
+        "The Bill can be sponsored by a Private Member"
+      ]
+    },
+    {
+      "num": 139,
+      "p": 46,
+      "text": "Which of the following most accurately describes the legal character of the right to property under\nArticle 300A of the Indian Constitution?",
+      "options": [
+        "It is a fundamental right that guarantees compensation for all property acquisitions.",
+        "It allows the State to deprive a person of property by any law, even without due process.",
+        "It is a constitutional legal right that permits deprivation only by authority of law.",
+        "It permits citizens to claim property protection under Article 32 before the Supreme Court."
+      ]
+    },
+    {
+      "num": 140,
+      "p": 46,
+      "text": "Which of the following Amendments of the Constitution of India declared that the Parliament has\nthe power to abridge or take away any of the Fundamental Rights under Article 368 and such an\nAct, will NOT be a law under the meaning of Article 13?",
+      "options": [
+        "Twentieth Amendment",
+        "Twenty-eighth Amendment",
+        "Twenty-fourth Amendment",
+        "Twenty-third Amendment"
+      ]
+    },
+    {
+      "num": 141,
+      "p": 47,
+      "text": "GV Mavalankar was the Chairman of the ______ of the Constituent Assembly of India.",
+      "options": [
+        "Ad hoc Committee on the National Flag",
+        "Committee on the Functions",
+        "Advisory Committee on Fundamental Rights, Minorities and Tribal and Excluded Areas",
+        "Order of Business Committee"
+      ]
+    },
+    {
+      "num": 142,
+      "p": 47,
+      "text": "Consider the following statements:\nA) Article 246A grants exclusive power to Parliament to make laws on GST.\nB) States have no legislative power over intra-state GST.\nC) GST Council is a constitutional body under Article 279A.\nWhich of the above statements is/are correct?",
+      "options": [
+        "B only",
+        "A only",
+        "C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 143,
+      "p": 47,
+      "text": "Which Article of the Indian Constitution mentions about the salaries and allowances of the Chairman\nand Deputy Chairman of the Rajya Sabha and the Speaker and Deputy Speaker of the Lok Sabha?",
+      "options": [
+        "Article 92",
+        "Article 97",
+        "Article 94",
+        "Article 93"
+      ]
+    },
+    {
+      "num": 144,
+      "p": 47,
+      "text": "Consider the following Directive Principles of State Policy (DPSPs)\nA) To secure opportunities for healthy development of children.\nB) To prevent concentration of wealth and means of production.\nC) To promote equal justice and to provide free legal aid to the poor.\nD) To make provision for just and humane conditions of work and maternity relief.\nHow many of the above given DPSPs were added later through various amendments to the\nConstitution?",
+      "options": [
+        "One only",
+        "Two only",
+        "Three only",
+        "All four"
+      ]
+    },
+    {
+      "num": 145,
+      "p": 48,
+      "text": "Which of the following officially determines the constitutional validity of any legislation?",
+      "options": [
+        "The Parliament of India through a special resolution",
+        "The Supreme Court of India through judicial review",
+        "The President of India through constitutional discretion",
+        "The Union Cabinet through executive interpretation"
+      ]
+    },
+    {
+      "num": 146,
+      "p": 48,
+      "text": "Consider the following statements:\nA) The Constitution declares only the Supreme Court as a ‘Court of Record’ and no such status is\naccorded to High Courts.\nB) Supreme Court Records are of evidentiary value and cannot be questioned when produced\nbefore any court.\nWhich of the statements given above is/ are correct?",
+      "options": [
+        "A only",
+        "B only",
+        "Both A and B",
+        "Neither A nor B"
+      ]
+    },
+    {
+      "num": 147,
+      "p": 49,
+      "text": "Consider the following statements:\nA) By Pitt’s India Act, the members of the Governor General’s Council were reduced to three.\nB) Pitt’s India Act abolished the monopoly of the Company’s Indian Trade.\nC) By Pitt’s India Act, through a supplementary act, the Governor-General was empowered to hold\nthe office of commander-in-chief in special cases.\nWhich of the above statements is correct?",
+      "options": [
+        "A and B only",
+        "C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 148,
+      "p": 49,
+      "text": "Which among the following statements about judicial review in India are correct?\nA) Judicial review means that the courts of law have the power of testing the validity of legislative\nas well as other governmental action with reference to the provisions of the Constitution.\nB) Under Article 23 of the Indian Constitution, the compulsion of judicial review was described in\nthe Fundamental Rights in Part III.\nC) The power of judicial review is significantly vested upon the High Courts and the Supreme\nCourt of India.",
+      "options": [
+        "A and B only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 149,
+      "p": 49,
+      "text": "Match the folloiwng\nList-I (Articles) List-II (Explanations)\nA) Article 75 (1A) 1. A person who is not qualified to become a Member of a House cannot\nbe appointed a minister\nB) Article 75 (2) 2. Ministers shall hold office during the pleasure of the President\nC) Article 75 (3) 3. The Council of Ministers shall be collectively responsible to the House\nof People\nD) Article 75 (5) 4. Total number of ministers shall not exceed 15% of the total number of\nmembers of the House of People",
+      "options": [
+        "A-3, B-4,C-2, D-1",
+        "A-4, B-2, C-3, D-1",
+        "A-2, B-3, C-1 D-4",
+        "A-3 B-1, C-2, D-4"
+      ]
+    },
+    {
+      "num": 150,
+      "p": 50,
+      "text": "With reference to the Joint Sitting of Parliament under Article 108 of the Constitution, consider the\nfollowing statements:\nA) A joint sitting may be convened when one House passes an ordinary Bill and the other House\nrejects it.\nB) There is no constitutional provision for a joint sitting in case of a Constitution Amendment Bill.\nC) The Speaker of the Lok Sabha presides over a joint sitting, but the power to summon such sitting\nvests in the President.\nD) The concept of joint sitting in India has been influenced by the British parliamentary system.\nWhich of the statements given above are correct?",
+      "options": [
+        "A and B only",
+        "A, B and C only",
+        "B and D only",
+        "A, C and D only"
+      ]
+    },
+    {
+      "num": 151,
+      "p": 50,
+      "text": "Which animal figure is NOT found on the so called ‘Pashupati’ seal discovered at Mohenjodaro?",
+      "options": [
+        "Elephant",
+        "Lion",
+        "Tiger",
+        "Rhino"
+      ]
+    },
+    {
+      "num": 152,
+      "p": 51,
+      "text": "Which of the following terms is used for identification of time in the Rigvedic period?",
+      "options": [
+        "Gotra",
+        "Gaveshana",
+        "Gavishti",
+        "Godhuli"
+      ]
+    },
+    {
+      "num": 153,
+      "p": 51,
+      "text": "Consider the following types of pottery:\nA) Black and Red Ware B) Black Slipped Ware\nC) Painted Grey Ware D) Red Ware\nE) Northern Black Polished Ware\nWhich of the above types of pottery were associated with the Later Vedic people?",
+      "options": [
+        "B, C and D only",
+        "B, C and E only",
+        "A, B, C and D",
+        "A, B, C, D and E"
+      ]
+    },
+    {
+      "num": 154,
+      "p": 51,
+      "text": "Consider the following facts/ doctrines related to Jainism and identify the correct statements:\nA) Vardhamana Mahavir attained omniscience (kaivaly), through which he conquered misery and\nhappiness.\nB) Jainism taught five doctrines including do not commit violence, do not tell a lie, do not steal, do not\nobserve continence and do possess hoard.\nC) The doctrine of Anekantavad holds that reality is simple and has single aspect.\nD) Parshva, Mahavira’s predecessor, had asked his followers to cover the upper and lower portions of\ntheir bodies.\nChoose the correct answer from the options given below:",
+      "options": [
+        "B and D only",
+        "A and D only",
+        "A, B and C only",
+        "A, B and D only"
+      ]
+    },
+    {
+      "num": 155,
+      "p": 52,
+      "text": "Consider the following statements:\nStatement I: Muhammad bin Tughlaq was the first Sultan of Delhi to introduce token currency.\nStatement II : There was an abundance of silver currency in the word during the fourteenth century.\nWhich one of the following is correct in respect to the above statements?",
+      "options": [
+        "Both Statement I and Statement II are correct",
+        "Both Statement I and Statement II are incorrect",
+        "Statement I is correct but Statement II is incorrect",
+        "Statement I is incorrect but Statement II is correct"
+      ]
+    },
+    {
+      "num": 156,
+      "p": 52,
+      "text": "Qutub Minar in Delhi is the tallest brick minaret in the world. Which of these kings DID NOT contribute\nto its construction?",
+      "options": [
+        "Firoz Shah Tughluq",
+        "Qutubuddin Aibak",
+        "Alauddin Khilji",
+        "Iltutmish"
+      ]
+    },
+    {
+      "num": 157,
+      "p": 52,
+      "text": "Which of the following statements about Babur, the founder of the mughal rule in India is not true?",
+      "options": [
+        "Zahiruddin Babur was born in Kabul on 14th February, 1483.",
+        "At the early age of 12 years, Babur took over the rule of Fargana.",
+        "During his career, Babur won over Samarkand three times and he lost hold of it everytime.",
+        "Babur learnt the use of Tulugama from Ujabegas"
+      ]
+    },
+    {
+      "num": 158,
+      "p": 52,
+      "text": "Which of the following statements about the British East India Company are true?\nA) It was formed in 1599 by a group of merchants known as The Merchant Adventurers.\nB) It was granted a charter by Queen Elizabeth in 1600 giving monopoly of eastern trade for an\nindefinite period.\nC) It decided to open a factory at Surat in 1608.\nD) Company’s monopoly of trade was abolished by James I in 1609.\nChoose the correct answer from the options given below :",
+      "options": [
+        "A and D only",
+        "A, B and D only",
+        "A and C only",
+        "A and B only"
+      ]
+    },
+    {
+      "num": 159,
+      "p": 53,
+      "text": "Which of the following statements about the Mahalwari system of revenue settlement is INCORRECT?",
+      "options": [
+        "The right to collect the revenue and pay it to the East India Company was given to the Zamindars.",
+        "The system was devised by Holt Mackenzie.",
+        "Land revenue under the system was revised from time to time.",
+        "The system was introduced in 1822."
+      ]
+    },
+    {
+      "num": 160,
+      "p": 53,
+      "text": "Consider the following statements:\nThe most effective contribution made by Dadabhai Naoroji to the cause of the Indian National Movement\nwas that he\nA) exposed the economic exploitation of India by the British.\nB) interpreted the ancient Indian texts and restored the self-confidence of Indians.\nC) stressed the need for eradication of all the social evils before anything else.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "A only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 161,
+      "p": 54,
+      "text": "Consider the following statements about Indian Home Rule Movement.\nA) The Home Rule Movement was the Indian response to the First World War.\nB) Anglo-Indians and most of the Muslims supported Home Rule.\nC) Russian Revolution of 1917 had an impact on the Home Rule Movement.\nWhich of the above statements is/are correct?",
+      "options": [
+        "A only",
+        "B and C",
+        "A and C",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 162,
+      "p": 54,
+      "text": "Which of the following statements about Indian National Congress is not true?",
+      "options": [
+        "The first session was scheduled to be held in Poona, but due to Plague outbreak it was shifted to Bombay.",
+        "The first session was held at Gokuldas Tejpal Sanskrit College, Bombay",
+        "There were 72 delegates in the first session.",
+        "Twelve resolutions were passed in the first session"
+      ]
+    },
+    {
+      "num": 163,
+      "p": 54,
+      "text": "Consider the following statements:\nStatement I: The Non-Cooperation Movement failed to achieve its immediate political objectives.\nStatement II: The withdrawal of the movement after the Chauri Chaura incident exposed the limitations\nof mass mobilisation under non-violent discipline.\nStatement III: Despite its withdrawal, the movement fundamentally altered the nature of Indian\nnationalism.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement II and Statement III are correct",
+        "Both Statement I and Statement III are correct",
+        "Both Statements I,II and III are correct",
+        "None of the above statements are correct"
+      ]
+    },
+    {
+      "num": 164,
+      "p": 55,
+      "text": "With reference to Congress Socialist Party, consider the following statements:\nA) It advocated the boycott of British goods and evasion of taxes.\nB) It wanted to establish the dictatorship to the proletariat.\nC) It advocated separate electorate for minorities and oppressed classes.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "A and B only",
+        "C only",
+        "A, B and C",
+        "None of the above"
+      ]
+    },
+    {
+      "num": 165,
+      "p": 55,
+      "text": "Which of the following statements about India's Independence is/are correct?\nA) The formal transfer of power on 15th August 1947 heralding India's Independence was announced\nby Lord Mountbatten.\nB) Mahatma Gandhi was not present at the festivities in the capital on 15th August 1947.\nSelect the correct answer using the code given below:",
+      "options": [
+        "A only",
+        "B only",
+        "Both A and B",
+        "Neither A nor B"
+      ]
+    },
+    {
+      "num": 166,
+      "p": 55,
+      "text": "The Buddhist work which refers to Andhra Padha is",
+      "options": [
+        "Serivanija Jataka",
+        "Bhimasena Jataka",
+        "Vinayapitika",
+        "Suttapitika"
+      ]
+    },
+    {
+      "num": 167,
+      "p": 56,
+      "text": "The Satavahana queen, who acted as a regent during the minority of her son, was:",
+      "options": [
+        "Devinaganika",
+        "Lilavati",
+        "Gautami Balasri",
+        "Devi Mathari"
+      ]
+    },
+    {
+      "num": 168,
+      "p": 56,
+      "text": "Who was the last Ikshavaku ruler?",
+      "options": [
+        "Virapurushadatta",
+        "Sri Chantamula",
+        "Ehuvala Chantamula",
+        "Rudrapurushadatta"
+      ]
+    },
+    {
+      "num": 169,
+      "p": 56,
+      "text": "In which language Krishnadeva Raya composed a play “Jambavati Kalyanam”",
+      "options": [
+        "Telugu",
+        "Sanskrit",
+        "Kannada",
+        "Tamil"
+      ]
+    },
+    {
+      "num": 170,
+      "p": 56,
+      "text": "Who praised Kandukuri Veeresalingam as the South Indian Eswarachandra Vidyasagar?",
+      "options": [
+        "M.G. Ranade",
+        "N.G. Chandavarkar",
+        "Vedam Venkataya Sastry",
+        "Mrs. Manning"
+      ]
+    },
+    {
+      "num": 171,
+      "p": 56,
+      "text": "The National Multidimensional Poverty Index, published by NITI Aayog, measures poverty beyond\nincome by considering multiple deprivations. Which of the following dimensions is NOT included in\nIndia's National Multidimensional Poverty Index (MPI)?",
+      "options": [
+        "Education",
+        "Employment",
+        "Health",
+        "Standard of living"
+      ]
+    },
+    {
+      "num": 172,
+      "p": 57,
+      "text": "Which sector witnessed the slowest growth during the period 1947 to 1991?",
+      "options": [
+        "Infrastructure sector",
+        "Industrial sector",
+        "Agricultural sector",
+        "Service Sector"
+      ]
+    },
+    {
+      "num": 173,
+      "p": 57,
+      "text": "What was a major challenge faced by the Indian manufacturing sector after liberalisation?",
+      "options": [
+        "Increased competition from cheaper imports",
+        "High industrial licensing fees",
+        "Shortage of raw materials",
+        "Decline in capital inflow"
+      ]
+    },
+    {
+      "num": 174,
+      "p": 57,
+      "text": "Which of the following is correct about National Disposable Income?",
+      "options": [
+        "Gross National Product at market prices – Other current transfers from the rest of the world",
+        "Gross National Product at market prices + Other current transfers from the rest of the world",
+        "Net National Product at market prices – Other current transfers from the rest of the world",
+        "Net National Product at market prices + Other current transfers from the rest of the world"
+      ]
+    },
+    {
+      "num": 175,
+      "p": 57,
+      "text": "Which of the following is/are the types of poverty?\nA) Absolute poverty B) Relative poverty\nC) Subjective poverty D) Functional poverty\nChoose the correct answer using the code given below",
+      "options": [
+        "A and D only",
+        "A, B and C only",
+        "C and D only",
+        "A and B only"
+      ]
+    },
+    {
+      "num": 176,
+      "p": 58,
+      "text": "Which of the following unemployment is the result of depression in an economy?",
+      "options": [
+        "Cyclical unemployment",
+        "Frictional unemployment",
+        "Seasonal unemployment",
+        "Structural unemployment"
+      ]
+    },
+    {
+      "num": 177,
+      "p": 58,
+      "text": "The Kisan Credit Card (KCC) scheme was introduced in ______ for issue of Kisan Credit Cards\nto farmers on the basis of their holdings for uniform adoption by the banks.",
+      "options": [
+        "1994",
+        "1996",
+        "1998",
+        "1995"
+      ]
+    },
+    {
+      "num": 178,
+      "p": 58,
+      "text": "Which of the following facts is NOT associated with PC Mahalanobis who contributed to the\nformulation of India’s Five Year Plans?",
+      "options": [
+        "He established the Indian Statistical Institute.",
+        "He started the journal Sankhya.",
+        "He is known as the architect of Indian planning.",
+        "Mahalanobis was born in 1983 in Calcutta."
+      ]
+    },
+    {
+      "num": 179,
+      "p": 58,
+      "text": "Which of the following is defined as the change in consumption per unit change in income?",
+      "options": [
+        "Marginal propensity to save",
+        "Average propensity to consume",
+        "Marginal propensity to consume",
+        "Average propensity to save"
+      ]
+    },
+    {
+      "num": 180,
+      "p": 59,
+      "text": "A) Globalisation carries benefits and opportunities as well as costs and risks\nB) Globalisation leads to flow of capital, technology, goods and services across countries\nC) The larger the market, the greater the gains from trade and the division of labour\nD) Globalisation in terms of flow of capital, goods and technology is evenly spread across world\nnations\nChoose the correct answer from the options given below :",
+      "options": [
+        "A, B and C only",
+        "A, B and D only",
+        "B and D only",
+        "B, C and D only"
+      ]
+    },
+    {
+      "num": 181,
+      "p": 59,
+      "text": "Which of the following statements are correct?\nA) The India–Africa Trade Summit was held in Bengaluru in April 2026.\nnd\nB) The 2 India–Africa Seed Summit is scheduled to be held in Bengaluru in September 2026.",
+      "options": [
+        "A only",
+        "B only",
+        "Both A and B",
+        "Neither A nor B"
+      ]
+    },
+    {
+      "num": 182,
+      "p": 59,
+      "text": "Which of the following statements are correct?\nA) Assamese people primarily refer to their New Year as ‘Rongali Bihu’.\nB) The Tamil New Year is primarily referred to as ‘Puthandu’.\nC) The West Bengal New Year is primarily referred to as ‘Poila Boishakh’.",
+      "options": [
+        "A, B only",
+        "B, C only",
+        "A, C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 183,
+      "p": 59,
+      "text": "Which of the following statements are correct?\nA) In India, April 21st is observed annually as ‘Civil Services Day’ to recognize the contributions\nmade by civil servants in public administration.\nB) The Central Government resolved in 2007 to observe April 21st as Civil Services Day.\nC) April 22nd is observed globally as Earth Day; the theme for 2026 is ‘Our Power – Our Planet’.",
+      "options": [
+        "A, B only",
+        "B, C only",
+        "A, C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 184,
+      "p": 60,
+      "text": "Consider the following statements regarding the maritime initiative in the Strait of Hormuz:\nA) The initiative is officially led by a collaboration between the United Kingdom and France.\nB) The primary objective is to ensure \"uninterrupted navigation\" through the strategic passage.\nC) Approximately 40 countries are expected to participate in a virtual summit regarding this situa-\ntion.\nWhich of the statements given above are correct?",
+      "options": [
+        "A and B only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 185,
+      "p": 60,
+      "text": "On the occasion of the 135th birth anniversary of Dr. B. R. Ambedkar (observed in 2026), which of\nthe following statements are correct?\nA) Dr. B. R. Ambedkar was the Chairman of the Drafting Committee of the Indian Constitution.\nB) He was the first Law Minister of independent India.\nC) He was awarded the Bharat Ratna in 1990.\nChoose the correct answer:",
+      "options": [
+        "A and B only",
+        "B and C only",
+        "A and C only",
+        "A, B and C"
+      ]
+    },
+    {
+      "num": 186,
+      "p": 61,
+      "text": "Which state government launched a major ‘AI Literacy Program’ for nearly 2 million government\nschool students in April 2026?",
+      "options": [
+        "Bihar",
+        "Odisha",
+        "Maharashtra",
+        "Telangana"
+      ]
+    },
+    {
+      "num": 187,
+      "p": 61,
+      "text": "Under the ‘Startup India’ initiative, which state had the highest number of recognized startups as of\nMarch 2026?",
+      "options": [
+        "Maharashtra",
+        "Gujarat",
+        "Karnataka",
+        "Uttar Pradesh"
+      ]
+    },
+    {
+      "num": 188,
+      "p": 61,
+      "text": "According to the latest report by the Stockholm International Peace Research Institute (SIPRI),\nwhich country ranks first as the world's largest arms importer during 2021-2025?",
+      "options": [
+        "India",
+        "Saudi Arabia",
+        "Ukraine",
+        "Russia"
+      ]
+    },
+    {
+      "num": 189,
+      "p": 61,
+      "text": "Where was the BIMSTEC Youth Professional Exchange Programme organized to foster collabo-\nration among young innovators and professionals from BIMSTEC member countries?",
+      "options": [
+        "Madya Pradesh",
+        "Gujarat",
+        "Maharashtra",
+        "Karnataka"
+      ]
+    },
+    {
+      "num": 190,
+      "p": 61,
+      "text": "Under the leadership of which country is the 'Sea Dragon 2026' exercise being conducted, in which\nthe Indian Navy is participating?",
+      "options": [
+        "America",
+        "China",
+        "Australia",
+        "Japan"
+      ]
+    },
+    {
+      "num": 191,
+      "p": 62,
+      "text": "Choose the correct statement regarding the Bharat Electricity Summit 2026:",
+      "options": [
+        "It was inaugurated by Manohar Lal in New Delhi.",
+        "It is an initiative organized under the leadership of the Ministry of Power and the industry.",
+        "Its theme is \"Electrifying Growth. Empowering Sustainability. Connecting Globally.\"",
+        "All of the above."
+      ]
+    },
+    {
+      "num": 192,
+      "p": 62,
+      "text": "Taragiri', recently inducted into the Indian Navy, has been built by which organization?",
+      "options": [
+        "Defence Research and Development Organisation",
+        "Garden Reach Shipbuilders & Engineers",
+        "Mazagon Dock Shipbuilders Limited",
+        "Cochin Shipyard Limited"
+      ]
+    },
+    {
+      "num": 193,
+      "p": 62,
+      "text": "Which Indian celebrities secured a spot on the TIME 100 list of the most influential people in 2026?\nA) Sundar Pichai B) Ranbir Kapoor C) Vikas Khanna D) Arvind Krishna",
+      "options": [
+        "A, B and C only",
+        "A, B and D only",
+        "B, C only",
+        "A, C only"
+      ]
+    },
+    {
+      "num": 194,
+      "p": 62,
+      "text": "The Supreme Court recently stated that it would not make ‘any structural changes’ to the existing\narrangements regarding religious rituals at the Banke Bihari Temple. In which state is the Banke\nBihari Temple located?",
+      "options": [
+        "Bihar",
+        "Gujarat",
+        "Uttar Pradesh",
+        "Madhya Pradesh"
+      ]
+    },
+    {
+      "num": 195,
+      "p": 63,
+      "text": "In which country will the ICC launch the inaugural Women's 'T20I Challenge Trophy 2026'?",
+      "options": [
+        "Rwanda",
+        "India",
+        "South Africa",
+        "England"
+      ]
+    },
+    {
+      "num": 196,
+      "p": 63,
+      "text": "The kargil war hero and Mahavir chakra recipient who passed away recently?",
+      "options": [
+        "Colonel Vikram Batra",
+        "Colonel Sonam Wangchuk",
+        "Colonel Manoj Kumar",
+        "Colonel Sanjay Kumar"
+      ]
+    },
+    {
+      "num": 197,
+      "p": 63,
+      "text": "In which state did the Indian Army recently launch a Border Radio Centre?",
+      "options": [
+        "Punjab",
+        "Arunachal Pradesh",
+        "Rajasthan",
+        "Sikkim"
+      ]
+    },
+    {
+      "num": 198,
+      "p": 63,
+      "text": "Recently, Bhumika Shrestha became the first transgender woman Member of Parliament (MP) of\nwhich country?",
+      "options": [
+        "Nepal",
+        "Bhutan",
+        "Bangladesh",
+        "Sri Lanka"
+      ]
+    },
+    {
+      "num": 199,
+      "p": 63,
+      "text": "Which of the following states is set to observe ‘Maharshi Bhagiratha’ Jayanti as a state festival on\nApril 23?",
+      "options": [
+        "Telangana",
+        "Uttar Pradesh",
+        "Andhra Pradesh",
+        "Karnataka"
+      ]
+    },
+    {
+      "num": 200,
+      "p": 63,
+      "text": "Who among the following has been selected for the Lata Deenanath Mangeshkar Award 2026?",
+      "options": [
+        "Kailash Satyarthi",
+        "Amitabh Bachchan",
+        "A.R. Rahman",
+        "Narendra Modi"
+      ]
+    }
+  ]
+}

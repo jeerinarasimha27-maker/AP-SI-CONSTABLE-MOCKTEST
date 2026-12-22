@@ -1,0 +1,444 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidInviteCode(code) {
+      return code is string && code.size() >= 6 && code.size() <= 8 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isGroupMember(groupId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/studyGroups/$(groupId)/members/$(request.auth.uid));
+    }
+
+    function isValidRollNumber(val) {
+      return val is string && val.size() <= 32 && val.matches('^[a-zA-Z0-9_\\- ]*$');
+    }
+
+    function isValidName(val) {
+      return val is string && val.size() >= 2 && val.size() <= 80;
+    }
+
+    function isValidGroupName(val) {
+      return val is string && val.size() >= 2 && val.size() <= 60;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'rollNumber', 'targetNote', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'rollNumber', 'targetNote', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidName(data.displayName)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 160
+        && data.email == request.auth.token.email
+        && isValidRollNumber(data.rollNumber)
+        && data.targetNote is string
+        && data.targetNote.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActiveSession(data, userId, paperId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'paperId', 'paperTitle', 'candidateName', 'rollNumber',
+          'currentIndex', 'remainingSeconds', 'isPaused', 'responses', 'startedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'paperId', 'paperTitle', 'candidateName', 'rollNumber',
+          'currentIndex', 'remainingSeconds', 'isPaused', 'responses', 'startedAt', 'updatedAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == paperId
+        && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
+        && data.paperId is string && isValidId(data.paperId) && data.paperId == paperId
+        && data.paperTitle is string && data.paperTitle.size() >= 1 && data.paperTitle.size() <= 140
+        && isValidName(data.candidateName)
+        && isValidRollNumber(data.rollNumber)
+        && data.currentIndex is int && data.currentIndex >= 0 && data.currentIndex <= 250
+        && data.remainingSeconds is number && data.remainingSeconds >= 0 && data.remainingSeconds <= 86400
+        && data.isPaused is bool
+        && data.responses is map && data.responses.size() <= 250
+        && data.startedAt is string && data.startedAt.size() >= 1 && data.startedAt.size() <= 40
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAttempt(data, userId, attemptId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'paperId', 'paperTitle', 'candidateName', 'rollNumber',
+          'isMistakeDrill', 'completedAt', 'durationAllottedSeconds', 'timeTakenSeconds',
+          'marksPerCorrect', 'negativeMarks', 'netScore', 'maxScore', 'percentage',
+          'accuracy', 'correct', 'incorrect', 'unattempted', 'sectionScores', 'responses', 'submittedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'paperId', 'paperTitle', 'candidateName', 'rollNumber',
+          'isMistakeDrill', 'completedAt', 'durationAllottedSeconds', 'timeTakenSeconds',
+          'marksPerCorrect', 'negativeMarks', 'netScore', 'maxScore', 'percentage',
+          'accuracy', 'correct', 'incorrect', 'unattempted', 'sectionScores', 'responses', 'submittedAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == attemptId
+        && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
+        && data.paperId is string && isValidId(data.paperId)
+        && data.paperTitle is string && data.paperTitle.size() >= 1 && data.paperTitle.size() <= 140
+        && isValidName(data.candidateName)
+        && isValidRollNumber(data.rollNumber)
+        && data.isMistakeDrill is bool
+        && data.completedAt is string && data.completedAt.size() >= 1 && data.completedAt.size() <= 40
+        && data.durationAllottedSeconds is number && data.durationAllottedSeconds >= 60 && data.durationAllottedSeconds <= 86400
+        && data.timeTakenSeconds is number && data.timeTakenSeconds >= 0 && data.timeTakenSeconds <= 86400
+        && data.marksPerCorrect is number && data.marksPerCorrect >= 0 && data.marksPerCorrect <= 100
+        && data.negativeMarks is number && data.negativeMarks >= -100 && data.negativeMarks <= 100
+        && data.maxScore is number && data.maxScore >= 0 && data.maxScore <= 25000
+        && data.netScore is number && data.netScore >= -25000 && data.netScore <= data.maxScore
+        && data.percentage is number && data.percentage >= -100 && data.percentage <= 100
+        && data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100
+        && data.correct is int && data.correct >= 0 && data.correct <= 250
+        && data.incorrect is int && data.incorrect >= 0 && data.incorrect <= 250
+        && data.unattempted is int && data.unattempted >= 0 && data.unattempted <= 250
+        && data.sectionScores is map && data.sectionScores.size() <= 16
+        && data.responses is map && data.responses.size() <= 250
+        && data.submittedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, entryId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'candidateName', 'rollNumber', 'paperId', 'paperTitle',
+          'netScore', 'maxScore', 'percentage', 'accuracy', 'correct', 'incorrect',
+          'unattempted', 'timeTakenSeconds', 'durationAllottedSeconds', 'sectionScores', 'submittedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'candidateName', 'rollNumber', 'paperId', 'paperTitle',
+          'netScore', 'maxScore', 'percentage', 'accuracy', 'correct', 'incorrect',
+          'unattempted', 'timeTakenSeconds', 'durationAllottedSeconds', 'sectionScores', 'submittedAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == entryId
+        && data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid
+        && isValidName(data.candidateName)
+        && isValidRollNumber(data.rollNumber)
+        && data.paperId is string && isValidId(data.paperId)
+        && data.paperTitle is string && data.paperTitle.size() >= 1 && data.paperTitle.size() <= 140
+        && data.maxScore is number && data.maxScore >= 0 && data.maxScore <= 25000
+        && data.netScore is number && data.netScore >= -25000 && data.netScore <= data.maxScore
+        && data.percentage is number && data.percentage >= -100 && data.percentage <= 100
+        && data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100
+        && data.correct is int && data.correct >= 0 && data.correct <= 250
+        && data.incorrect is int && data.incorrect >= 0 && data.incorrect <= 250
+        && data.unattempted is int && data.unattempted >= 0 && data.unattempted <= 250
+        && data.durationAllottedSeconds is number && data.durationAllottedSeconds >= 60 && data.durationAllottedSeconds <= 86400
+        && data.timeTakenSeconds is number && data.timeTakenSeconds >= 0 && data.timeTakenSeconds <= 86400
+        && data.sectionScores is map && data.sectionScores.size() <= 16
+        && data.submittedAt is timestamp;
+    }
+
+    function isValidUserGroupRef(data, userId, groupId) {
+      return data.keys().hasAll(['userId', 'groupId', 'groupName', 'inviteCode', 'creatorName', 'role', 'joinedAt'])
+        && data.keys().hasOnly(['userId', 'groupId', 'groupName', 'inviteCode', 'creatorName', 'role', 'joinedAt'])
+        && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
+        && data.groupId is string && isValidId(data.groupId) && data.groupId == groupId
+        && isValidGroupName(data.groupName)
+        && isValidInviteCode(data.inviteCode)
+        && isValidName(data.creatorName)
+        && (data.role == 'owner' || data.role == 'member')
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidStudyGroup(data, groupId) {
+      return data.keys().hasAll(['id', 'name', 'description', 'inviteCode', 'creatorId', 'creatorName', 'createdAt'])
+        && data.keys().hasOnly(['id', 'name', 'description', 'inviteCode', 'creatorId', 'creatorName', 'createdAt'])
+        && data.id is string && isValidId(data.id) && data.id == groupId
+        && isValidGroupName(data.name)
+        && data.description is string && data.description.size() <= 160
+        && isValidInviteCode(data.inviteCode)
+        && data.creatorId is string && isValidId(data.creatorId) && data.creatorId == request.auth.uid
+        && isValidName(data.creatorName)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGroupInvite(data, inviteCode) {
+      return data.keys().hasAll(['inviteCode', 'groupId', 'groupName', 'creatorId', 'creatorName', 'createdAt'])
+        && data.keys().hasOnly(['inviteCode', 'groupId', 'groupName', 'creatorId', 'creatorName', 'createdAt'])
+        && data.inviteCode is string && isValidInviteCode(data.inviteCode) && data.inviteCode == inviteCode
+        && data.groupId is string && isValidId(data.groupId)
+        && isValidGroupName(data.groupName)
+        && data.creatorId is string && isValidId(data.creatorId) && data.creatorId == request.auth.uid
+        && isValidName(data.creatorName)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGroupMember(data, groupId, userId) {
+      return data.keys().hasAll(['userId', 'groupId', 'displayName', 'rollNumber', 'role', 'joinedAt'])
+        && data.keys().hasOnly(['userId', 'groupId', 'displayName', 'rollNumber', 'role', 'joinedAt'])
+        && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
+        && data.groupId is string && isValidId(data.groupId) && data.groupId == groupId
+        && isValidName(data.displayName)
+        && isValidRollNumber(data.rollNumber)
+        && (data.role == 'owner' || data.role == 'member')
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidGroupMessage(data, groupId, messageId) {
+      return data.keys().hasAll([
+          'id', 'groupId', 'authorId', 'authorName', 'authorRoll', 'kind', 'subject',
+          'questionRef', 'text', 'attachmentId', 'attachmentName', 'replyToId',
+          'replyToAuthor', 'replyToSnippet', 'resolved', 'sentAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'groupId', 'authorId', 'authorName', 'authorRoll', 'kind', 'subject',
+          'questionRef', 'text', 'attachmentId', 'attachmentName', 'replyToId',
+          'replyToAuthor', 'replyToSnippet', 'resolved', 'sentAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == messageId
+        && data.groupId is string && isValidId(data.groupId) && data.groupId == groupId
+        && data.authorId is string && isValidId(data.authorId)
+        && isValidName(data.authorName)
+        && isValidRollNumber(data.authorRoll)
+        && (data.kind == 'chat' || data.kind == 'doubt' || data.kind == 'answer')
+        && data.subject is string && data.subject.size() <= 40
+        && data.questionRef is string && data.questionRef.size() <= 24
+        && data.text is string && data.text.size() <= 1500
+        && data.attachmentId is string && data.attachmentId.size() <= 128
+        && data.attachmentName is string && data.attachmentName.size() <= 120
+        && (data.text.size() > 0 || data.attachmentId.size() > 0)
+        && data.replyToId is string && data.replyToId.size() <= 128
+        && data.replyToAuthor is string && data.replyToAuthor.size() <= 80
+        && data.replyToSnippet is string && data.replyToSnippet.size() <= 140
+        && data.resolved is bool
+        && data.sentAt is timestamp;
+    }
+
+    function isValidGroupAttachment(data, groupId, attachmentId) {
+      return data.keys().hasAll([
+          'id', 'groupId', 'authorId', 'fileName', 'mimeType', 'dataUrl', 'sizeBytes', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'groupId', 'authorId', 'fileName', 'mimeType', 'dataUrl', 'sizeBytes', 'createdAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == attachmentId
+        && data.groupId is string && isValidId(data.groupId) && data.groupId == groupId
+        && data.authorId is string && isValidId(data.authorId) && data.authorId == request.auth.uid
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 120
+        && (data.mimeType == 'image/jpeg' || data.mimeType == 'image/png' || data.mimeType == 'image/webp')
+        && data.dataUrl is string
+        && data.dataUrl.size() >= 30
+        && data.dataUrl.size() <= 450000
+        && data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        && data.sizeBytes is int && data.sizeBytes >= 1 && data.sizeBytes <= 400000
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} (Private PII Isolated) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedEmail()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedEmail()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'rollNumber', 'targetNote', 'updatedAt']);
+      allow delete: if false;
+
+      // --- Subcollection: /users/{userId}/sessions/{paperId} ---
+      match /sessions/{paperId} {
+        allow get: if isValidId(userId) && isValidId(paperId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isVerifiedEmail()
+          && isValidId(userId)
+          && isValidId(paperId)
+          && isOwner(userId)
+          && isValidActiveSession(incoming(), userId, paperId)
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedEmail()
+          && isValidId(userId)
+          && isValidId(paperId)
+          && isOwner(userId)
+          && isValidActiveSession(incoming(), userId, paperId)
+          && incoming().userId == existing().userId
+          && incoming().paperId == existing().paperId
+          && incoming().id == existing().id
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'paperTitle', 'candidateName', 'rollNumber', 'currentIndex',
+            'remainingSeconds', 'isPaused', 'responses', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(paperId) && isOwner(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/attempts/{attemptId} ---
+      match /attempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isVerifiedEmail()
+          && isValidId(userId)
+          && isValidId(attemptId)
+          && isOwner(userId)
+          && isValidAttempt(incoming(), userId, attemptId)
+          && incoming().submittedAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/groups/{groupId} ---
+      match /groups/{groupId} {
+        allow get: if isValidId(userId) && isValidId(groupId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isVerifiedEmail()
+          && isValidId(userId)
+          && isValidId(groupId)
+          && isOwner(userId)
+          && isValidUserGroupRef(incoming(), userId, groupId)
+          && incoming().joinedAt == request.time
+          && existsAfter(/databases/$(database)/documents/studyGroups/$(groupId)/members/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(groupId) && isOwner(userId);
+      }
+    }
+
+    // --- Collection: /leaderboard/{entryId} (Public non-PII Ranks & Scorecards) ---
+    match /leaderboard/{entryId} {
+      allow get: if isSignedIn() && isValidId(entryId);
+      allow list: if isSignedIn() && existing().paperId is string;
+      allow create: if isVerifiedEmail()
+        && isValidId(entryId)
+        && isValidLeaderboardEntry(incoming(), entryId)
+        && incoming().submittedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/attempts/$(entryId));
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(entryId) && existing().userId == request.auth.uid;
+    }
+
+    // --- Collection: /groupInvites/{inviteCode} (Direct O(1) Code Lookup Only) ---
+    match /groupInvites/{inviteCode} {
+      allow get: if isSignedIn() && isValidInviteCode(inviteCode);
+      allow list: if false;
+      allow create: if isVerifiedEmail()
+        && isValidInviteCode(inviteCode)
+        && isValidGroupInvite(incoming(), inviteCode)
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/studyGroups/$(incoming().groupId));
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidInviteCode(inviteCode) && existing().creatorId == request.auth.uid;
+    }
+
+    // --- Collection: /studyGroups/{groupId} (Friends Doubt & Written Answer Chat) ---
+    match /studyGroups/{groupId} {
+      allow get: if isSignedIn() && isValidId(groupId) && isGroupMember(groupId);
+      allow list: if false;
+      allow create: if isVerifiedEmail()
+        && isValidId(groupId)
+        && isValidStudyGroup(incoming(), groupId)
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/groupInvites/$(incoming().inviteCode))
+        && existsAfter(/databases/$(database)/documents/studyGroups/$(groupId)/members/$(request.auth.uid));
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(groupId) && existing().creatorId == request.auth.uid;
+
+      // --- Subcollection: /studyGroups/{groupId}/members/{userId} ---
+      match /members/{userId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(userId) && (isOwner(userId) || isGroupMember(groupId));
+        allow list: if isSignedIn() && isGroupMember(groupId) && existing().groupId == groupId;
+        allow create: if isVerifiedEmail()
+          && isValidId(groupId)
+          && isValidId(userId)
+          && isOwner(userId)
+          && isValidGroupMember(incoming(), groupId, userId)
+          && incoming().joinedAt == request.time
+          && existsAfter(/databases/$(database)/documents/studyGroups/$(groupId))
+          && existsAfter(/databases/$(database)/documents/users/$(userId)/groups/$(groupId));
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(groupId) && isValidId(userId) && isOwner(userId);
+      }
+
+      // --- Subcollection: /studyGroups/{groupId}/messages/{messageId} ---
+      match /messages/{messageId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(messageId) && isGroupMember(groupId);
+        allow list: if isSignedIn() && isGroupMember(groupId) && existing().groupId == groupId;
+        allow create: if isVerifiedEmail()
+          && isValidId(groupId)
+          && isValidId(messageId)
+          && isGroupMember(groupId)
+          && isValidGroupMessage(incoming(), groupId, messageId)
+          && incoming().authorId == request.auth.uid
+          && incoming().resolved == false
+          && incoming().sentAt == request.time
+          && (
+            incoming().attachmentId == ''
+            || existsAfter(/databases/$(database)/documents/studyGroups/$(groupId)/attachments/$(incoming().attachmentId))
+          );
+        allow update: if isVerifiedEmail()
+          && isValidId(groupId)
+          && isValidId(messageId)
+          && isGroupMember(groupId)
+          && isValidGroupMessage(incoming(), groupId, messageId)
+          && incoming().id == existing().id
+          && incoming().groupId == existing().groupId
+          && incoming().authorId == existing().authorId
+          && incoming().sentAt == existing().sentAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['resolved']);
+        allow delete: if isSignedIn()
+          && isValidId(groupId)
+          && isValidId(messageId)
+          && isGroupMember(groupId)
+          && existing().authorId == request.auth.uid;
+      }
+
+      // --- Subcollection: /studyGroups/{groupId}/attachments/{attachmentId} ---
+      match /attachments/{attachmentId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(attachmentId) && isGroupMember(groupId);
+        allow list: if false;
+        allow create: if isVerifiedEmail()
+          && isValidId(groupId)
+          && isValidId(attachmentId)
+          && isGroupMember(groupId)
+          && isValidGroupAttachment(incoming(), groupId, attachmentId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isSignedIn()
+          && isValidId(groupId)
+          && isValidId(attachmentId)
+          && isGroupMember(groupId)
+          && existing().authorId == request.auth.uid;
+      }
+    }
+  }
+}

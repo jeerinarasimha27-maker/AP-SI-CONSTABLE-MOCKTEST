@@ -1,0 +1,8 @@
+{
+  "name": "Remix ExamBench",
+  "description": "Computer-based mock test platform with exact paper import, subject-wise scorecards, mistake analysis, and strong/weak area diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

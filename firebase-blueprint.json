@@ -1,0 +1,526 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private candidate registration profile containing PII isolated to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the registered candidate."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Candidate full name used as default when starting mock tests."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified account email address (private PII)."
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\- ]*$",
+          "description": "Optional hall ticket or roll number."
+        },
+        "targetNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Optional target exam or study batch label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set once on registration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated whenever the profile changes."
+        }
+      },
+      "required": ["uid", "displayName", "email", "rollNumber", "targetNote", "createdAt", "updatedAt"]
+    },
+    "ActiveSessionDoc": {
+      "title": "ActiveSessionDoc",
+      "description": "In-progress mock test session synced to cloud for cross-device resume.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Session document identifier matching paperId."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "paperId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the exam paper being taken."
+        },
+        "paperTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Display title of the exam paper."
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Name entered by the candidate before starting this mock test."
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\- ]*$",
+          "description": "Optional hall ticket or roll number for this attempt."
+        },
+        "currentIndex": {
+          "type": "number",
+          "description": "Zero-based active question index."
+        },
+        "remainingSeconds": {
+          "type": "number",
+          "description": "Seconds remaining on the exam timer."
+        },
+        "isPaused": {
+          "type": "boolean",
+          "description": "Whether the exam timer is currently paused."
+        },
+        "responses": {
+          "type": "object",
+          "description": "Compact native map of questionId to { s, m, v, t } response state."
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO start time string."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last session sync."
+        }
+      },
+      "required": ["id", "userId", "paperId", "paperTitle", "candidateName", "rollNumber", "currentIndex", "remainingSeconds", "isPaused", "responses", "startedAt", "updatedAt"]
+    },
+    "UserAttempt": {
+      "title": "UserAttempt",
+      "description": "Private completed mock test attempt storing full responses and subject scorecards.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique attempt identifier matching the paired leaderboard entry ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "paperId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Exam paper identifier."
+        },
+        "paperTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Exam paper title."
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Candidate name entered before starting the mock test."
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\- ]*$",
+          "description": "Optional hall ticket or roll number."
+        },
+        "isMistakeDrill": {
+          "type": "boolean",
+          "description": "Whether this attempt is a missed-question retry drill."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when the exam was submitted."
+        },
+        "durationAllottedSeconds": {
+          "type": "number",
+          "description": "Total allotted duration in seconds."
+        },
+        "timeTakenSeconds": {
+          "type": "number",
+          "description": "Elapsed time taken in seconds."
+        },
+        "marksPerCorrect": {
+          "type": "number",
+          "description": "Positive marks awarded per correct answer."
+        },
+        "negativeMarks": {
+          "type": "number",
+          "description": "Negative marks deducted per wrong answer."
+        },
+        "netScore": {
+          "type": "number",
+          "description": "Computed net score."
+        },
+        "maxScore": {
+          "type": "number",
+          "description": "Maximum possible score."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Overall score percentage."
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "Accuracy percentage on attempted questions."
+        },
+        "correct": {
+          "type": "number",
+          "description": "Count of correct answers."
+        },
+        "incorrect": {
+          "type": "number",
+          "description": "Count of incorrect answers."
+        },
+        "unattempted": {
+          "type": "number",
+          "description": "Count of skipped questions."
+        },
+        "sectionScores": {
+          "type": "object",
+          "description": "Native map of section name to compact score summary."
+        },
+        "responses": {
+          "type": "object",
+          "description": "Compact native map of questionId to { s, m, v, t } response state."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforced on creation."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "paperId",
+        "paperTitle",
+        "candidateName",
+        "rollNumber",
+        "isMistakeDrill",
+        "completedAt",
+        "durationAllottedSeconds",
+        "timeTakenSeconds",
+        "marksPerCorrect",
+        "negativeMarks",
+        "netScore",
+        "maxScore",
+        "percentage",
+        "accuracy",
+        "correct",
+        "incorrect",
+        "unattempted",
+        "sectionScores",
+        "responses",
+        "submittedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII mock test ranking scorecard readable by authenticated candidates.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique entry identifier matching the owner attempt ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the candidate who wrote the exam."
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Candidate name entered before starting the exam (non-PII display label)."
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\- ]*$",
+          "description": "Optional hall ticket or roll number."
+        },
+        "paperId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Mock test paper identifier."
+        },
+        "paperTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Display title of the mock test paper."
+        },
+        "netScore": {
+          "type": "number",
+          "description": "Net score earned in the mock test."
+        },
+        "maxScore": {
+          "type": "number",
+          "description": "Maximum possible score."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Overall score percentage."
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "Accuracy percentage on attempted questions."
+        },
+        "correct": {
+          "type": "number",
+          "description": "Count of correct answers."
+        },
+        "incorrect": {
+          "type": "number",
+          "description": "Count of incorrect answers."
+        },
+        "unattempted": {
+          "type": "number",
+          "description": "Count of skipped questions."
+        },
+        "timeTakenSeconds": {
+          "type": "number",
+          "description": "Time taken to complete the exam in seconds."
+        },
+        "durationAllottedSeconds": {
+          "type": "number",
+          "description": "Allotted exam duration in seconds."
+        },
+        "sectionScores": {
+          "type": "object",
+          "description": "Native map of section name to compact subject scorecard summary."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforced on creation."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "candidateName",
+        "rollNumber",
+        "paperId",
+        "paperTitle",
+        "netScore",
+        "maxScore",
+        "percentage",
+        "accuracy",
+        "correct",
+        "incorrect",
+        "unattempted",
+        "timeTakenSeconds",
+        "durationAllottedSeconds",
+        "sectionScores",
+        "submittedAt"
+      ]
+    },
+    "UserGroupRef": {
+      "title": "UserGroupRef",
+      "description": "Owner-scoped index entry linking a user to a joined study group.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 8, "pattern": "^[A-Z0-9]+$" },
+        "creatorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "groupId", "groupName", "inviteCode", "creatorName", "role", "joinedAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Friends study group for sharing doubts and written answers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 8, "pattern": "^[A-Z0-9]+$" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "inviteCode", "creatorId", "creatorName", "createdAt"]
+    },
+    "GroupInvite": {
+      "title": "GroupInvite",
+      "description": "Invite code lookup record allowing friends to join a study group by code without listing all groups.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 8, "pattern": "^[A-Z0-9]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "groupId", "groupName", "creatorId", "creatorName", "createdAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Non-PII membership record authorizing access to a study group's chat and attachments.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rollNumber": { "type": "string", "minLength": 0, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\- ]*$" },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "groupId", "displayName", "rollNumber", "role", "joinedAt"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Compact group chat message representing a doubt, written answer post, or discussion reply.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorRoll": { "type": "string", "minLength": 0, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\- ]*$" },
+        "kind": { "type": "string", "enum": ["chat", "doubt", "answer"] },
+        "subject": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "questionRef": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "text": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "attachmentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "attachmentName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "replyToId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "replyToAuthor": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "replyToSnippet": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "resolved": { "type": "boolean" },
+        "sentAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "groupId", "authorId", "authorName", "authorRoll", "kind", "subject",
+        "questionRef", "text", "attachmentId", "attachmentName", "replyToId",
+        "replyToAuthor", "replyToSnippet", "resolved", "sentAt"
+      ]
+    },
+    "GroupAttachment": {
+      "title": "GroupAttachment",
+      "description": "Immutable compressed written-answer image fetched on demand so message lists stay fast and compact.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 450000,
+          "pattern": "^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$"
+        },
+        "sizeBytes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "authorId", "fileName", "mimeType", "dataUrl", "sizeBytes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private candidate registration profiles containing email PII, accessible only to the owning user."
+    },
+    "/users/{userId}/sessions/{paperId}": {
+      "schema": { "$ref": "#/entities/ActiveSessionDoc" },
+      "description": "Saved in-progress exam sessions for cross-device resume, strictly owner-only."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/UserAttempt" },
+      "description": "Personal completed mock test attempts and response logs, strictly owner-only."
+    },
+    "/users/{userId}/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/UserGroupRef" },
+      "description": "Owner-only index of study groups the candidate has created or joined."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII mock test ranking scorecards atomically paired with owner attempts."
+    },
+    "/groupInvites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/GroupInvite" },
+      "description": "Invite code lookup documents for joining a study group without exposing group lists."
+    },
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Study group metadata readable by members only."
+    },
+    "/studyGroups/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/GroupMember" },
+      "description": "Membership records gating access to group messages and written answer attachments."
+    },
+    "/studyGroups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/GroupMessage" },
+      "description": "Real-time doubt and answer messages isolated strictly to group members."
+    },
+    "/studyGroups/{groupId}/attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/GroupAttachment" },
+      "description": "Immutable compressed written-answer photos fetched on demand by group members."
+    }
+  }
+}

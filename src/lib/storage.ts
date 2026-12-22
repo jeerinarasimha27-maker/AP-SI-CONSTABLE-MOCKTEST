@@ -1,0 +1,229 @@
+import type { ActiveSession, CompletedAttempt, ExamCategory, ExamPaper, ExamTestType } from '../types/exam';
+import { AP_SI_FULL_PAPER, AP_SI_FULL_PAPER_ID } from '../data/buildApSiPaper';
+
+const PAPERS_KEY = 'exambench_papers_v1';
+const ATTEMPTS_KEY = 'exambench_attempts_v1';
+const ACTIVE_SESSION_KEY = 'exambench_active_session_v1';
+
+function safeParse<T>(raw: string | null, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export function loadPapers(): ExamPaper[] {
+  const stored = safeParse<ExamPaper[]>(localStorage.getItem(PAPERS_KEY), []);
+  if (stored.length === 0) {
+    return [AP_SI_FULL_PAPER];
+  }
+  const withoutOldDemo = stored.filter((p) => !p.isBlueprintSample);
+  const hasFullPaper = withoutOldDemo.some((p) => p.id === AP_SI_FULL_PAPER_ID);
+  if (!hasFullPaper) {
+    const merged = [AP_SI_FULL_PAPER, ...withoutOldDemo];
+    localStorage.setItem(PAPERS_KEY, JSON.stringify(merged));
+    return merged;
+  }
+  return withoutOldDemo.map((p) => (p.id === AP_SI_FULL_PAPER_ID ? AP_SI_FULL_PAPER : p));
+}
+
+export function savePapers(papers: ExamPaper[]): void {
+  localStorage.setItem(PAPERS_KEY, JSON.stringify(papers));
+}
+
+export function upsertPaper(paper: ExamPaper): ExamPaper[] {
+  const current = loadPapers();
+  const idx = current.findIndex((p) => p.id === paper.id);
+  const updated =
+    idx >= 0
+      ? current.map((p) => (p.id === paper.id ? paper : p))
+      : [paper, ...current];
+  savePapers(updated);
+  return updated;
+}
+
+export function getPaperCategory(paper: Pick<ExamPaper, 'examCategory' | 'title' | 'description'>): ExamCategory {
+  if (paper.examCategory === 'ap-si' || paper.examCategory === 'ap-constable') {
+    return paper.examCategory;
+  }
+  const haystack = `${paper.title} ${paper.description}`.toLowerCase();
+  if (haystack.includes('constable') || haystack.includes('pc ')) {
+    return 'ap-constable';
+  }
+  return 'ap-si';
+}
+
+export function getPaperTestType(
+  paper: Pick<ExamPaper, 'testType' | 'title' | 'description'>,
+): ExamTestType {
+  if (
+    paper.testType === 'full-mock' ||
+    paper.testType === 'sectional' ||
+    paper.testType === 'chapter' ||
+    paper.testType === 'pyq'
+  ) {
+    return paper.testType;
+  }
+  const haystack = `${paper.title} ${paper.description}`.toLowerCase();
+  if (haystack.includes('pyq') || haystack.includes('previous year')) return 'pyq';
+  if (haystack.includes('chapter') || haystack.includes('topic test')) return 'chapter';
+  if (haystack.includes('sectional') || haystack.includes('section test')) return 'sectional';
+  return 'full-mock';
+}
+
+export function slugifySectionName(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Rebuilds a dynamically generated sectional test paper from its parent paper
+ * using its deterministic id format: `sectional-${sourcePaperId}-${sectionSlug}`.
+ */
+export function resolveSectionalPaperFromId(
+  paperId: string,
+  papers: ExamPaper[],
+): ExamPaper | null {
+  if (!paperId.startsWith('sectional-')) return null;
+  const rest = paperId.slice('sectional-'.length);
+  for (const source of papers) {
+    const prefix = `${source.id}-`;
+    if (!rest.startsWith(prefix)) continue;
+    const slug = rest.slice(prefix.length);
+    const matchingSection = Array.from(new Set(source.questions.map((q) => q.section))).find(
+      (sec) => slugifySectionName(sec) === slug,
+    );
+    if (!matchingSection) continue;
+    const sectionQs = source.questions.filter((q) => q.section === matchingSection);
+    if (sectionQs.length === 0) continue;
+    const mins = Math.max(10, Math.round(sectionQs.length * 0.9));
+    return {
+      id: paperId,
+      title: `${matchingSection} Sectional Test (${source.setCode ? `Set ${source.setCode}` : getPaperCategory(source) === 'ap-constable' ? 'AP Constable' : 'AP SI'})`,
+      description: `${sectionQs.length} ${matchingSection} questions from ${source.title}.`,
+      examCategory: getPaperCategory(source),
+      testType: 'sectional',
+      subjectTag: matchingSection,
+      createdAt: source.createdAt,
+      updatedAt: source.updatedAt,
+      pattern: {
+        ...source.pattern,
+        durationMinutes: mins,
+        shuffleQuestions: false,
+        shuffleOptions: false,
+        instructions: `${matchingSection} sectional test: ${sectionQs.length} questions in ${mins} minutes (+${source.pattern.marksPerCorrect} / -${Math.abs(source.pattern.negativeMarks)}).`,
+      },
+      questions: sectionQs,
+    };
+  }
+  return null;
+}
+
+export function getAttemptCategory(attempt: CompletedAttempt, papers: ExamPaper[]): ExamCategory {
+  if (attempt.examCategory === 'ap-si' || attempt.examCategory === 'ap-constable') {
+    return attempt.examCategory;
+  }
+  const direct = papers.find((p) => p.id === attempt.paperId);
+  if (direct) return getPaperCategory(direct);
+  const sectional = resolveSectionalPaperFromId(attempt.paperId, papers);
+  if (sectional?.examCategory) return sectional.examCategory;
+  const hay = attempt.paperTitle.toLowerCase();
+  if (hay.includes('constable') || hay.includes('pc ')) return 'ap-constable';
+  return 'ap-si';
+}
+
+export function getAttemptTestType(
+  attempt: CompletedAttempt,
+  papers: ExamPaper[],
+): ExamTestType | 'drill' {
+  if (attempt.paperId.startsWith('sectional-')) return 'sectional';
+  if (
+    attempt.testType === 'full-mock' ||
+    attempt.testType === 'sectional' ||
+    attempt.testType === 'chapter' ||
+    attempt.testType === 'pyq'
+  ) {
+    return attempt.testType;
+  }
+  const direct = papers.find((p) => p.id === attempt.paperId);
+  if (direct) return getPaperTestType(direct);
+  const hay = attempt.paperTitle.toLowerCase();
+  if (hay.includes('missed questions') || attempt.paperId.startsWith('drill-')) return 'drill';
+  if (hay.includes('sectional') || hay.includes('section test')) return 'sectional';
+  if (hay.includes('chapter') || hay.includes('topic test')) return 'chapter';
+  if (hay.includes('pyq') || hay.includes('previous year')) return 'pyq';
+  return attempt.isMistakeDrill ? 'drill' : 'full-mock';
+}
+
+export function deletePaperById(id: string): ExamPaper[] {
+  const current = loadPapers().filter((p) => p.id !== id);
+  savePapers(current);
+  return current;
+}
+
+export function updatePaperCategory(id: string, examCategory: ExamCategory): ExamPaper[] {
+  return updatePaperClassification(id, { examCategory });
+}
+
+export function updatePaperClassification(
+  id: string,
+  patch: { examCategory?: ExamCategory; testType?: ExamTestType; subjectTag?: string },
+): ExamPaper[] {
+  const current = loadPapers().map((p) =>
+    p.id === id ? { ...p, ...patch, updatedAt: new Date().toISOString() } : p,
+  );
+  savePapers(current);
+  return current;
+}
+
+export function loadAttempts(): CompletedAttempt[] {
+  return safeParse<CompletedAttempt[]>(localStorage.getItem(ATTEMPTS_KEY), []);
+}
+
+export function saveAttempt(attempt: CompletedAttempt): CompletedAttempt[] {
+  const current = loadAttempts();
+  const updated = [attempt, ...current];
+  localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(updated));
+  return updated;
+}
+
+export function deleteAttemptById(id: string): CompletedAttempt[] {
+  const updated = loadAttempts().filter((a) => a.id !== id);
+  localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(updated));
+  return updated;
+}
+
+export function loadActiveSession(): ActiveSession | null {
+  return safeParse<ActiveSession | null>(localStorage.getItem(ACTIVE_SESSION_KEY), null);
+}
+
+export function saveActiveSession(session: ActiveSession | null): void {
+  if (!session) {
+    localStorage.removeItem(ACTIVE_SESSION_KEY);
+  } else {
+    localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(session));
+  }
+}
+
+export function formatDuration(totalSeconds: number): string {
+  const clamped = Math.max(0, Math.floor(totalSeconds));
+  const hrs = Math.floor(clamped / 3600);
+  const mins = Math.floor((clamped % 3600) / 60);
+  const secs = clamped % 60;
+  if (hrs > 0) {
+    return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+export function formatCompactTime(totalSeconds: number): string {
+  const clamped = Math.max(0, Math.round(totalSeconds));
+  if (clamped < 60) return `${clamped}s`;
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  if (mins < 60) return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`;
+  const hrs = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return `${hrs}h ${remMins}m`;
+}
