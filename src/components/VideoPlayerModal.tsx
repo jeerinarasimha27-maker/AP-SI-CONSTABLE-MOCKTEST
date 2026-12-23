@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { VideoLesson } from '../types/exam';
-import { getExamScopeLabel, parseVideoUrl } from '../lib/videoUtils';
+import { getExamScopeLabel, isSafeMediaImageUrl, parseVideoUrl } from '../lib/videoUtils';
 
 interface VideoPlayerModalProps {
   lesson: VideoLesson | null;
@@ -24,10 +24,16 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex >= 0 && currentIndex < playlist.length - 1;
 
+  const [playbackError, setPlaybackError] = useState(false);
+
   const media = useMemo(() => {
     if (!lesson) return null;
     return parseVideoUrl(lesson.videoUrl).media;
   }, [lesson]);
+
+  useEffect(() => {
+    setPlaybackError(false);
+  }, [lesson?.id]);
 
   useEffect(() => {
     if (!lesson) return;
@@ -107,20 +113,21 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 allowFullScreen
                 className="w-full h-full border-0"
               />
-            ) : media?.isDirectVideo ? (
+            ) : media?.isDirectVideo && !playbackError ? (
               <video
                 key={lesson.id}
                 src={media.normalizedUrl}
-                poster={lesson.thumbnailUrl || undefined}
+                poster={isSafeMediaImageUrl(lesson.thumbnailUrl) ? lesson.thumbnailUrl : undefined}
                 controls
                 playsInline
                 autoPlay
                 preload="metadata"
+                onError={() => setPlaybackError(true)}
                 className="w-full h-full object-contain bg-black"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center px-6 text-center text-sm text-slate-300">
-                This reel link cannot be played right now.
+                This reel file cannot be played right now.
               </div>
             )}
           </div>
@@ -179,20 +186,21 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 allowFullScreen
                 className="w-full h-full border-0"
               />
-            ) : media?.isDirectVideo ? (
+            ) : media?.isDirectVideo && !playbackError ? (
               <video
                 key={lesson.id}
                 src={media.normalizedUrl}
-                poster={lesson.thumbnailUrl || undefined}
+                poster={isSafeMediaImageUrl(lesson.thumbnailUrl) ? lesson.thumbnailUrl : undefined}
                 controls
                 playsInline
                 autoPlay
                 preload="metadata"
+                onError={() => setPlaybackError(true)}
                 className="w-full h-full object-contain bg-black"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center px-6 text-center text-sm text-slate-300">
-                This video link cannot be played right now.
+                This video file cannot be played right now.
               </div>
             )}
           </div>

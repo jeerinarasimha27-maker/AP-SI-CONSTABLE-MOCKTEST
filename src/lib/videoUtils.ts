@@ -9,9 +9,49 @@ export const VIDEO_URL_MIN = 12;
 export const VIDEO_URL_MAX = 500;
 export const VIDEO_DURATION_MAX = 20;
 export const VIDEO_HTTPS_REGEX = /^https:\/\/[A-Za-z0-9._~:/?#[\]@!$&'()*+,;=%\-]+$/;
+export const VIDEO_UPLOADED_PATH_REGEX =
+  /^\/api\/videos\/vid-[0-9]{10,16}-[a-f0-9]{16,32}\.(mp4|webm|mov|m4v|ogg)$/;
+export const THUMB_UPLOADED_PATH_REGEX =
+  /^\/api\/thumbnails\/thm-[0-9]{10,16}-[a-f0-9]{16,32}\.(jpg|jpeg|png|webp)$/;
 export const VIDEO_DURATION_REGEX = /^[0-9:a-zA-Z ]*$/;
 
+export const MAX_VIDEO_UPLOAD_BYTES = 150 * 1024 * 1024; // 150 MB
+export const MAX_THUMB_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+export const ACCEPTED_VIDEO_EXTENSIONS = ['.mp4', '.webm', '.mov', '.m4v', '.ogg'];
+export const ACCEPTED_IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp'];
+
 export const DEVELOPER_EMAIL = 'jeerinarasimha27@gmail.com';
+
+export function isUploadedVideoPath(val: string): boolean {
+  return VIDEO_UPLOADED_PATH_REGEX.test(val.trim());
+}
+
+export function isUploadedThumbPath(val: string): boolean {
+  return THUMB_UPLOADED_PATH_REGEX.test(val.trim());
+}
+
+export function isSafeMediaImageUrl(val: string): boolean {
+  const trimmed = val.trim();
+  return Boolean(trimmed && (isUploadedThumbPath(trimmed) || trimmed.startsWith('https://')));
+}
+
+export function formatFileSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export function formatDurationSeconds(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '';
+  const total = Math.round(seconds);
+  const hrs = Math.floor(total / 3600);
+  const mins = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
 
 export const VIDEO_EXAM_OPTIONS: Array<{ id: VideoExamScope; label: string }> = [
   { id: 'all', label: 'All Exams' },
@@ -60,7 +100,21 @@ const VIMEO_ID_REGEX = /^\d{5,15}$/;
 export function parseVideoUrl(rawUrl: string): { media: ParsedVideoMedia | null; error: string | null } {
   const trimmed = rawUrl.trim();
   if (!trimmed) {
-    return { media: null, error: 'Paste an HTTPS video or reel URL.' };
+    return { media: null, error: 'Upload a video file.' };
+  }
+  // Uploaded video file served from our Express backend
+  if (isUploadedVideoPath(trimmed)) {
+    return {
+      media: {
+        sourceType: 'direct',
+        normalizedUrl: trimmed,
+        embedUrl: null,
+        autoThumbnailUrl: '',
+        suggestedKind: 'video',
+        isDirectVideo: true,
+      },
+      error: null,
+    };
   }
   if (trimmed.length < VIDEO_URL_MIN || trimmed.length > VIDEO_URL_MAX) {
     return {
@@ -71,7 +125,7 @@ export function parseVideoUrl(rawUrl: string): { media: ParsedVideoMedia | null;
   if (!VIDEO_HTTPS_REGEX.test(trimmed)) {
     return {
       media: null,
-      error: 'Only valid HTTPS links without spaces are supported.',
+      error: 'Only uploaded video files or valid HTTPS links are supported.',
     };
   }
 
@@ -172,8 +226,9 @@ export function parseVideoUrl(rawUrl: string): { media: ParsedVideoMedia | null;
 export function validateOptionalThumbnailUrl(rawUrl: string): string | null {
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
+  if (isUploadedThumbPath(trimmed)) return null;
   if (trimmed.length > VIDEO_URL_MAX || !VIDEO_HTTPS_REGEX.test(trimmed)) {
-    return 'Thumbnail must be a valid HTTPS URL (or leave blank).';
+    return 'Thumbnail must be an uploaded image or valid HTTPS URL (or leave blank).';
   }
   try {
     const parsed = new URL(trimmed);

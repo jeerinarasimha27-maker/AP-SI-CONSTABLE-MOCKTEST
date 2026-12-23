@@ -1,8 +1,12 @@
 import 'dotenv/config';
-import express from 'express';
+import crypto from 'crypto';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import multer from 'multer';
+import { initializeApp, getApp, getApps } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 import { GoogleGenAI } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -10,6 +14,255 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
+
+const DEVELOPER_EMAIL = 'jeerinarasimha27@gmail.com';
+const MAX_VIDEO_BYTES = 150 * 1024 * 1024; // 150 MB
+const MAX_THUMBNAIL_BYTES = 5 * 1024 * 1024; // 5 MB
+
+const UPLOADS_ROOT = path.resolve(__dirname, 'uploads');
+const VIDEO_UPLOAD_DIR = path.resolve(UPLOADS_ROOT, 'videos');
+const THUMB_UPLOAD_DIR = path.resolve(UPLOADS_ROOT, 'thumbnails');
+fs.mkdirSync(VIDEO_UPLOAD_DIR, { recursive: true });
+fs.mkdirSync(THUMB_UPLOAD_DIR, { recursive: true });
+
+const VIDEO_EXT_BY_MIME: Record<string, string> = {
+  'video/mp4': 'mp4',
+  'video/x-m4v': 'm4v',
+  'video/webm': 'webm',
+  'video/quicktime': 'mov',
+  'video/ogg': 'ogg',
+};
+
+const VIDEO_MIME_BY_EXT: Record<string, string> = {
+  mp4: 'video/mp4',
+  m4v: 'video/mp4',
+  webm: 'video/webm',
+  mov: 'video/quicktime',
+  ogg: 'video/ogg',
+};
+
+const THUMB_EXT_BY_MIME: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
+
+const THUMB_MIME_BY_EXT: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+};
+
+const ALLOWED_VIDEO_FILE_REGEX = /^vid-\d{10,16}-[a-f0-9]{16,32}\.(mp4|webm|mov|m4v|ogg)$/;
+const ALLOWED_THUMB_FILE_REGEX = /^thm-\d{10,16}-[a-f0-9]{16,32}\.(jpg|jpeg|png|webp)$/;
+
+function loadFirebaseProjectId(): string {
+  try {
+    const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+    const raw = fs.readFileSync(configPath, 'utf8');
+    const parsed = JSON.parse(raw) as { projectId?: string };
+    return typeof parsed.projectId === 'string' ? parsed.projectId : '';
+  } catch {
+    return '';
+  }
+}
+
+const firebaseProjectId = loadFirebaseProjectId();
+const adminApp = firebaseProjectId
+  ? getApps().length
+    ? getApp()
+    : initializeApp({ projectId: firebaseProjectId })
+  : null;
+
+function resolveSafeFile(baseDir: string, fileName: string): string | null {
+  const resolved = path.resolve(baseDir, fileName);
+  if (!resolved.startsWith(baseDir + path.sep)) return null;
+  return resolved;
+}
+
+function safeUnlink(filePath: string | null | undefined): void {
+  if (!filePath) return;
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch {
+    // Best-effort cleanup
+  }
+}
+
+function readHeaderBytes(filePath: string, count = 16): Buffer {
+  const fd = fs.openSync(filePath, 'r');
+  try {
+    const buf = Buffer.alloc(count);
+    const bytesRead = fs.readSync(fd, buf, 0, count, 0);
+    return buf.subarray(0, bytesRead);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function isValidVideoSignature(filePath: string, ext: string): boolean {
+  try {
+    const header = readHeaderBytes(filePath, 16);
+    if (header.length < 4) return false;
+    if (ext === 'webm') {
+      return header[0] === 0x1a && header[1] === 0x45 && header[2] === 0xdf && header[3] === 0xa3;
+    }
+    if (ext === 'ogg') {
+      return header.subarray(0, 4).toString('ascii') === 'OggS';
+    }
+    if (ext === 'mp4' || ext === 'm4v' || ext === 'mov') {
+      if (header.length < 8) return false;
+      const box = header.subarray(4, 8).toString('ascii');
+      return ['ftyp', 'moov', 'mdat', 'wide', 'free', 'skip', 'pnot'].includes(box);
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function isValidImageSignature(filePath: string, ext: string): boolean {
+  try {
+    const header = readHeaderBytes(filePath, 16);
+    if (header.length < 4) return false;
+    if (ext === 'jpg' || ext === 'jpeg') {
+      return header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff;
+    }
+    if (ext === 'png') {
+      return (
+        header.length >= 8 &&
+        header[0] === 0x89 &&
+        header[1] === 0x50 &&
+        header[2] === 0x4e &&
+        header[3] === 0x47
+      );
+    }
+    if (ext === 'webp') {
+      return (
+        header.length >= 12 &&
+        header.subarray(0, 4).toString('ascii') === 'RIFF' &&
+        header.subarray(8, 12).toString('ascii') === 'WEBP'
+      );
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function resolveExtensionFromFile(
+  file: Express.Multer.File,
+  mimeMap: Record<string, string>,
+  allowedExts: Set<string>,
+): string | null {
+  const fromMime = mimeMap[file.mimetype?.toLowerCase() ?? ''];
+  if (fromMime) return fromMime;
+  const rawExt = path.extname(file.originalname || '').toLowerCase().replace(/^\./, '');
+  if (allowedExts.has(rawExt)) return rawExt;
+  return null;
+}
+
+async function requireDeveloperAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
+  if (!adminApp) {
+    res.status(503).json({ error: 'Authentication verification is not configured on the server.' });
+    return;
+  }
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({ error: 'Sign in with the verified developer account to upload videos.' });
+    return;
+  }
+  const token = authHeader.slice('Bearer '.length).trim();
+  if (!token) {
+    res.status(401).json({ error: 'Missing authentication token.' });
+    return;
+  }
+  try {
+    const decoded = await getAuth(adminApp).verifyIdToken(token);
+    const email = decoded.email?.toLowerCase() ?? '';
+    if (!decoded.email_verified || email !== DEVELOPER_EMAIL.toLowerCase()) {
+      res.status(403).json({ error: 'Only the verified developer account can manage video files.' });
+      return;
+    }
+    next();
+  } catch {
+    res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
+  }
+}
+
+const videoStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    cb(null, VIDEO_UPLOAD_DIR);
+  },
+  filename: (_req, file, cb) => {
+    const ext = resolveExtensionFromFile(
+      file,
+      VIDEO_EXT_BY_MIME,
+      new Set(['mp4', 'webm', 'mov', 'm4v', 'ogg']),
+    );
+    if (!ext) {
+      cb(new Error('Unsupported video format. Upload an MP4, WebM, MOV, M4V, or OGG file.'), '');
+      return;
+    }
+    const token = crypto.randomBytes(12).toString('hex');
+    cb(null, `vid-${Date.now()}-${token}.${ext}`);
+  },
+});
+
+const thumbStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    cb(null, THUMB_UPLOAD_DIR);
+  },
+  filename: (_req, file, cb) => {
+    const ext = resolveExtensionFromFile(
+      file,
+      THUMB_EXT_BY_MIME,
+      new Set(['jpg', 'jpeg', 'png', 'webp']),
+    );
+    if (!ext) {
+      cb(new Error('Unsupported image format. Upload a JPG, PNG, or WebP cover image.'), '');
+      return;
+    }
+    const normalizedExt = ext === 'jpeg' ? 'jpg' : ext;
+    const token = crypto.randomBytes(12).toString('hex');
+    cb(null, `thm-${Date.now()}-${token}.${normalizedExt}`);
+  },
+});
+
+const uploadVideoMiddleware = multer({
+  storage: videoStorage,
+  limits: { fileSize: MAX_VIDEO_BYTES, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    const ext = resolveExtensionFromFile(
+      file,
+      VIDEO_EXT_BY_MIME,
+      new Set(['mp4', 'webm', 'mov', 'm4v', 'ogg']),
+    );
+    if (!ext) {
+      cb(new Error('Unsupported video format. Upload an MP4, WebM, MOV, M4V, or OGG file.'));
+      return;
+    }
+    cb(null, true);
+  },
+});
+
+const uploadThumbMiddleware = multer({
+  storage: thumbStorage,
+  limits: { fileSize: MAX_THUMBNAIL_BYTES, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    const ext = resolveExtensionFromFile(
+      file,
+      THUMB_EXT_BY_MIME,
+      new Set(['jpg', 'jpeg', 'png', 'webp']),
+    );
+    if (!ext) {
+      cb(new Error('Unsupported image format. Upload a JPG, PNG, or WebP cover image.'));
+      return;
+    }
+    cb(null, true);
+  },
+});
 
 function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -171,6 +424,127 @@ const explanationSchema = {
 
 const app = express();
 app.use(express.json({ limit: '25mb' }));
+
+function handleMulterUpload(
+  middleware: express.RequestHandler,
+  maxLabel: string,
+): express.RequestHandler {
+  return (req, res, next) => {
+    middleware(req, res, (err: unknown) => {
+      if (!err) {
+        next();
+        return;
+      }
+      if (err instanceof multer.MulterError) {
+        if (err.code === 'LIMIT_FILE_SIZE') {
+          res.status(413).json({ error: `File is too large. Maximum allowed size is ${maxLabel}.` });
+          return;
+        }
+        res.status(400).json({ error: err.message });
+        return;
+      }
+      const message = err instanceof Error ? err.message : 'File upload failed.';
+      res.status(400).json({ error: message });
+    });
+  };
+}
+
+app.post(
+  '/api/upload-video',
+  requireDeveloperAuth,
+  handleMulterUpload(uploadVideoMiddleware.single('video'), '150 MB'),
+  (req, res) => {
+    const file = req.file;
+    if (!file) {
+      return res.status(400).json({ error: 'Select a video file to upload.' });
+    }
+    const ext = path.extname(file.filename).toLowerCase().replace(/^\./, '');
+    if (!ALLOWED_VIDEO_FILE_REGEX.test(file.filename) || !isValidVideoSignature(file.path, ext)) {
+      safeUnlink(file.path);
+      return res.status(400).json({
+        error: 'This file does not look like a valid MP4, WebM, MOV, M4V, or OGG video.',
+      });
+    }
+    return res.status(201).json({
+      url: `/api/videos/${file.filename}`,
+      fileName: file.filename,
+      sizeBytes: file.size,
+      mimeType: VIDEO_MIME_BY_EXT[ext] || 'video/mp4',
+    });
+  },
+);
+
+app.post(
+  '/api/upload-thumbnail',
+  requireDeveloperAuth,
+  handleMulterUpload(uploadThumbMiddleware.single('thumbnail'), '5 MB'),
+  (req, res) => {
+    const file = req.file;
+    if (!file) {
+      return res.status(400).json({ error: 'Select a cover image file to upload.' });
+    }
+    const ext = path.extname(file.filename).toLowerCase().replace(/^\./, '');
+    if (!ALLOWED_THUMB_FILE_REGEX.test(file.filename) || !isValidImageSignature(file.path, ext)) {
+      safeUnlink(file.path);
+      return res.status(400).json({
+        error: 'This file does not look like a valid JPG, PNG, or WebP image.',
+      });
+    }
+    return res.status(201).json({
+      url: `/api/thumbnails/${file.filename}`,
+      fileName: file.filename,
+      sizeBytes: file.size,
+      mimeType: THUMB_MIME_BY_EXT[ext] || 'image/jpeg',
+    });
+  },
+);
+
+app.get('/api/videos/:fileName', (req, res) => {
+  const fileName = req.params.fileName || '';
+  if (!ALLOWED_VIDEO_FILE_REGEX.test(fileName)) {
+    return res.status(404).end();
+  }
+  const resolved = resolveSafeFile(VIDEO_UPLOAD_DIR, fileName);
+  if (!resolved || !fs.existsSync(resolved)) {
+    return res.status(404).json({ error: 'Video file not found on the server.' });
+  }
+  const ext = path.extname(fileName).toLowerCase().replace(/^\./, '');
+  res.setHeader('Content-Type', VIDEO_MIME_BY_EXT[ext] || 'application/octet-stream');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  return res.sendFile(resolved, { acceptRanges: true });
+});
+
+app.get('/api/thumbnails/:fileName', (req, res) => {
+  const fileName = req.params.fileName || '';
+  if (!ALLOWED_THUMB_FILE_REGEX.test(fileName)) {
+    return res.status(404).end();
+  }
+  const resolved = resolveSafeFile(THUMB_UPLOAD_DIR, fileName);
+  if (!resolved || !fs.existsSync(resolved)) {
+    return res.status(404).end();
+  }
+  const ext = path.extname(fileName).toLowerCase().replace(/^\./, '');
+  res.setHeader('Content-Type', THUMB_MIME_BY_EXT[ext] || 'application/octet-stream');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  return res.sendFile(resolved);
+});
+
+app.delete('/api/video-media/:kind/:fileName', requireDeveloperAuth, (req, res) => {
+  const { kind, fileName } = req.params;
+  if (kind === 'videos' && ALLOWED_VIDEO_FILE_REGEX.test(fileName)) {
+    const resolved = resolveSafeFile(VIDEO_UPLOAD_DIR, fileName);
+    safeUnlink(resolved);
+    return res.json({ ok: true });
+  }
+  if (kind === 'thumbnails' && ALLOWED_THUMB_FILE_REGEX.test(fileName)) {
+    const resolved = resolveSafeFile(THUMB_UPLOAD_DIR, fileName);
+    safeUnlink(resolved);
+    return res.json({ ok: true });
+  }
+  return res.status(400).json({ error: 'Invalid media identifier.' });
+});
 
 app.post('/api/extract-questions', async (req, res) => {
   try {

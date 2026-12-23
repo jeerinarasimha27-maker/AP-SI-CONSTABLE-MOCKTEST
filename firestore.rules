@@ -264,6 +264,20 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidUploadedVideoPath(val) {
+      return val is string
+        && val.size() >= 12
+        && val.size() <= 120
+        && val.matches('^/api/videos/vid-[0-9]{10,16}-[a-f0-9]{16,32}\\.(mp4|webm|mov|m4v|ogg)$');
+    }
+
+    function isValidUploadedThumbPath(val) {
+      return val is string
+        && val.size() >= 16
+        && val.size() <= 120
+        && val.matches('^/api/thumbnails/thm-[0-9]{10,16}-[a-f0-9]{16,32}\\.(jpg|jpeg|png|webp)$');
+    }
+
     function isValidHttpsUrl(val) {
       return val is string
         && val.size() >= 12
@@ -271,10 +285,14 @@ service cloud.firestore {
         && val.matches('^https://[A-Za-z0-9._~:/?#\\[\\]@!$&\'()*+,;=%\\-]+$');
     }
 
-    function isValidOptionalHttpsUrl(val) {
+    function isValidVideoMediaUrl(val) {
+      return isValidUploadedVideoPath(val) || isValidHttpsUrl(val);
+    }
+
+    function isValidOptionalThumbUrl(val) {
       return val is string
         && val.size() <= 500
-        && (val.size() == 0 || isValidHttpsUrl(val));
+        && (val.size() == 0 || isValidUploadedThumbPath(val) || isValidHttpsUrl(val));
     }
 
     function isValidVideoLesson(data, lessonId) {
@@ -295,8 +313,8 @@ service cloud.firestore {
         && (data.examCategory == 'all' || data.examCategory == 'ap-si' || data.examCategory == 'ap-constable' || data.examCategory == 'tg-police')
         && data.subject is string && data.subject.size() <= 60
         && (data.sourceType == 'youtube' || data.sourceType == 'vimeo' || data.sourceType == 'direct')
-        && isValidHttpsUrl(data.videoUrl)
-        && isValidOptionalHttpsUrl(data.thumbnailUrl)
+        && isValidVideoMediaUrl(data.videoUrl)
+        && isValidOptionalThumbUrl(data.thumbnailUrl)
         && data.durationLabel is string && data.durationLabel.size() <= 20 && data.durationLabel.matches('^[0-9:a-zA-Z ]*$')
         && data.published is bool
         && data.uploadedByUid is string && isValidId(data.uploadedByUid)

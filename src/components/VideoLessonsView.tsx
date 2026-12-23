@@ -25,7 +25,8 @@ import {
   updateVideoLesson,
   type VideoLessonInput,
 } from '../lib/videosDb';
-import { getExamScopeLabel, VIDEO_EXAM_OPTIONS } from '../lib/videoUtils';
+import { getExamScopeLabel, isSafeMediaImageUrl, VIDEO_EXAM_OPTIONS } from '../lib/videoUtils';
+import { deleteUploadedMedia } from '../lib/videoUpload';
 import { DeveloperUploadModal } from './DeveloperUploadModal';
 import { VideoPlayerModal } from './VideoPlayerModal';
 
@@ -36,10 +37,6 @@ interface VideoLessonsViewProps {
 }
 
 type FormatFilter = 'all' | 'video' | 'reel' | 'drafts';
-
-function isSafeHttpsImage(url: string): boolean {
-  return Boolean(url && url.startsWith('https://'));
-}
 
 export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
   authUser,
@@ -182,7 +179,11 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
     setUploadOpen(true);
   };
 
-  const handleSaveLesson = async (input: VideoLessonInput, editingId: string | null) => {
+  const handleSaveLesson = async (
+    input: VideoLessonInput,
+    editingId: string | null,
+    previousLesson?: VideoLesson | null,
+  ) => {
     if (!isDeveloper || !authUser) {
       throw new Error('Only the developer account can publish or update videos and reels.');
     }
@@ -195,6 +196,15 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
       setActiveLesson((prev) =>
         prev && prev.id === editingId ? { ...prev, ...updatedPatch } : prev,
       );
+      if (previousLesson?.videoUrl && previousLesson.videoUrl !== updatedPatch.videoUrl) {
+        void deleteUploadedMedia(authUser, previousLesson.videoUrl);
+      }
+      if (
+        previousLesson?.thumbnailUrl &&
+        previousLesson.thumbnailUrl !== updatedPatch.thumbnailUrl
+      ) {
+        void deleteUploadedMedia(authUser, previousLesson.thumbnailUrl);
+      }
       flashNotice('Saved changes.');
     } else {
       const created = await createVideoLesson(authUser, input);
@@ -243,10 +253,17 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
 
   const handleConfirmDelete = async (lessonId: string) => {
     if (!isDeveloper || !authUser) return;
+    const targetLesson = lessons.find((item) => item.id === lessonId);
     setBusyId(lessonId);
     setError(null);
     try {
       await deleteVideoLesson(lessonId);
+      if (targetLesson?.videoUrl) {
+        void deleteUploadedMedia(authUser, targetLesson.videoUrl);
+      }
+      if (targetLesson?.thumbnailUrl) {
+        void deleteUploadedMedia(authUser, targetLesson.thumbnailUrl);
+      }
       setLessons((prev) => prev.filter((item) => item.id !== lessonId));
       setActiveLesson((prev) => (prev?.id === lessonId ? null : prev));
       setPendingDeleteId(null);
@@ -580,7 +597,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
             {hasActiveFilters
               ? 'Try adjusting your search query or clearing the active filters.'
               : isDeveloper
-                ? 'Add widescreen topic lectures or short vertical revision reels using safe YouTube, Vimeo, or HTTPS video links.'
+                ? 'Upload widescreen topic lectures or short vertical revision reels directly from your device (MP4, WebM, MOV, M4V, or OGG).'
                 : 'Published video lessons and quick revision reels will appear here soon.'}
           </p>
           {hasActiveFilters ? (
@@ -628,7 +645,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
                 {reelItems.map((reel) => {
                   const hasThumb =
-                    isSafeHttpsImage(reel.thumbnailUrl) && !brokenThumbs[reel.id];
+                    isSafeMediaImageUrl(reel.thumbnailUrl) && !brokenThumbs[reel.id];
                   return (
                     <article
                       key={reel.id}
@@ -721,7 +738,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {videoItems.map((video) => {
                   const hasThumb =
-                    isSafeHttpsImage(video.thumbnailUrl) && !brokenThumbs[video.id];
+                    isSafeMediaImageUrl(video.thumbnailUrl) && !brokenThumbs[video.id];
                   return (
                     <article
                       key={video.id}
@@ -813,6 +830,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
       {isDeveloper && (
         <DeveloperUploadModal
           open={uploadOpen}
+          authUser={authUser}
           editingLesson={editingLesson}
           defaultKind={uploadDefaultKind}
           onClose={() => {
