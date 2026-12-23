@@ -54,7 +54,9 @@ import { LeaderboardView } from './components/LeaderboardView';
 import { AuthView } from './components/AuthView';
 import { PreExamNameModal } from './components/PreExamNameModal';
 import { StudyGroupsView } from './components/StudyGroupsView';
+import { VideoLessonsView } from './components/VideoLessonsView';
 import { SidebarNav } from './components/SidebarNav';
+import { checkIsDeveloper } from './lib/videosDb';
 
 function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -152,6 +154,7 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [isDeveloper, setIsDeveloper] = useState(false);
   const [pendingPaper, setPendingPaper] = useState<ExamPaper | null>(null);
   const [pendingDrill, setPendingDrill] = useState(false);
   const [showNameModal, setShowNameModal] = useState(false);
@@ -233,6 +236,25 @@ export default function App() {
     });
     return unsub;
   }, []);
+
+  // Resolve developer role for Video Lessons & Reels management UI
+  useEffect(() => {
+    let active = true;
+    if (!authUser || !authUser.emailVerified) {
+      setIsDeveloper(false);
+      return;
+    }
+    checkIsDeveloper(authUser)
+      .then((allowed) => {
+        if (active) setIsDeveloper(allowed);
+      })
+      .catch(() => {
+        if (active) setIsDeveloper(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [authUser]);
 
   const currentExamPaper = activeSession
     ? drillPaper && drillPaper.id === activeSession.paperId
@@ -709,6 +731,10 @@ export default function App() {
           setView('groups');
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         }}
+        onOpenVideos={() => {
+          setView('videos');
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }}
         onOpenImport={() => handleOpenImport(false, selectedPaperCategory, 'full-mock')}
         onOpenAuth={handleOpenAuth}
       />
@@ -860,6 +886,14 @@ export default function App() {
             displayName={userProfile?.displayName || authUser?.displayName || 'Candidate'}
             rollNumber={userProfile?.rollNumber || ''}
             authReady={authReady}
+            onOpenAuth={handleOpenAuth}
+          />
+        )}
+
+        {view === 'videos' && (
+          <VideoLessonsView
+            authUser={authUser}
+            isDeveloper={isDeveloper}
             onOpenAuth={handleOpenAuth}
           />
         )}

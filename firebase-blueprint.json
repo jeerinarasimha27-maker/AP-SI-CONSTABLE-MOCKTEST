@@ -479,6 +479,68 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "groupId", "authorId", "fileName", "mimeType", "dataUrl", "sizeBytes", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only developer privilege marker managed exclusively outside client SDKs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["developer"] }
+      },
+      "required": ["uid", "role"]
+    },
+    "VideoLesson": {
+      "title": "VideoLesson",
+      "description": "Developer-published video lesson or vertical revision reel readable by learners when published.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "kind": { "type": "string", "enum": ["video", "reel"] },
+        "examCategory": { "type": "string", "enum": ["all", "ap-si", "ap-constable", "tg-police"] },
+        "subject": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "sourceType": { "type": "string", "enum": ["youtube", "vimeo", "direct"] },
+        "videoUrl": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 500,
+          "pattern": "^https://[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%\\-]+$"
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "pattern": "^$|^https://[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%\\-]+$"
+        },
+        "durationLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^[0-9:a-zA-Z ]*$"
+        },
+        "published": { "type": "boolean" },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "kind",
+        "examCategory",
+        "subject",
+        "sourceType",
+        "videoUrl",
+        "thumbnailUrl",
+        "durationLabel",
+        "published",
+        "uploadedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -521,6 +583,14 @@
     "/studyGroups/{groupId}/attachments/{attachmentId}": {
       "schema": { "$ref": "#/entities/GroupAttachment" },
       "description": "Immutable compressed written-answer photos fetched on demand by group members."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Developer privilege records readable only by the owning user; writes are forbidden from client SDKs."
+    },
+    "/videoLessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/VideoLesson" },
+      "description": "Curated video lessons and vertical reels; published items are readable by learners, and only verified developers may create, update, or delete."
     }
   }
 }

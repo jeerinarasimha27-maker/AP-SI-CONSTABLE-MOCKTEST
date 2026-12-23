@@ -270,9 +270,31 @@ export interface DetailedExplanation {
   shortcut: string;
 }
 
+export type VideoLessonKind = 'video' | 'reel';
+export type VideoSourceType = 'youtube' | 'vimeo' | 'direct';
+export type VideoExamScope = 'all' | ExamCategory;
+
+export interface VideoLesson {
+  id: string;
+  title: string;
+  description: string;
+  kind: VideoLessonKind;
+  examCategory: VideoExamScope;
+  subject: string;
+  sourceType: VideoSourceType;
+  videoUrl: string;
+  thumbnailUrl: string;
+  durationLabel: string;
+  published: boolean;
+  uploadedByUid: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type AppView =
   | 'papers'
   | 'exam-page'
+  | 'videos'
   | 'attempted'
   | 'ranks'
   | 'groups'

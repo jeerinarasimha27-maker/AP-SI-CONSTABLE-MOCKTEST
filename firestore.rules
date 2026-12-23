@@ -35,6 +35,13 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function isDeveloper() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'jeerinarasimha27@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
     function isGroupMember(groupId) {
       return isSignedIn()
         && exists(/databases/$(database)/documents/studyGroups/$(groupId)/members/$(request.auth.uid));
@@ -257,6 +264,46 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidHttpsUrl(val) {
+      return val is string
+        && val.size() >= 12
+        && val.size() <= 500
+        && val.matches('^https://[A-Za-z0-9._~:/?#\\[\\]@!$&\'()*+,;=%\\-]+$');
+    }
+
+    function isValidOptionalHttpsUrl(val) {
+      return val is string
+        && val.size() <= 500
+        && (val.size() == 0 || isValidHttpsUrl(val));
+    }
+
+    function isValidVideoLesson(data, lessonId) {
+      return data.keys().hasAll([
+          'id', 'title', 'description', 'kind', 'examCategory', 'subject',
+          'sourceType', 'videoUrl', 'thumbnailUrl', 'durationLabel',
+          'published', 'uploadedByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'description', 'kind', 'examCategory', 'subject',
+          'sourceType', 'videoUrl', 'thumbnailUrl', 'durationLabel',
+          'published', 'uploadedByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == lessonId
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+        && data.description is string && data.description.size() <= 600
+        && (data.kind == 'video' || data.kind == 'reel')
+        && (data.examCategory == 'all' || data.examCategory == 'ap-si' || data.examCategory == 'ap-constable' || data.examCategory == 'tg-police')
+        && data.subject is string && data.subject.size() <= 60
+        && (data.sourceType == 'youtube' || data.sourceType == 'vimeo' || data.sourceType == 'direct')
+        && isValidHttpsUrl(data.videoUrl)
+        && isValidOptionalHttpsUrl(data.thumbnailUrl)
+        && data.durationLabel is string && data.durationLabel.size() <= 20 && data.durationLabel.matches('^[0-9:a-zA-Z ]*$')
+        && data.published is bool
+        && data.uploadedByUid is string && isValidId(data.uploadedByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection: /users/{userId} (Private PII Isolated) ---
     match /users/{userId} {
       allow get: if isValidId(userId) && isOwner(userId);
@@ -439,6 +486,38 @@ service cloud.firestore {
           && isGroupMember(groupId)
           && existing().authorId == request.auth.uid;
       }
+    }
+
+    // --- Collection: /admins/{userId} (Read-only self check; manage exclusively via Firebase Console) ---
+    match /admins/{userId} {
+      allow get: if isVerifiedEmail() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // --- Collection: /videoLessons/{lessonId} (Developer-only uploads & edits; learners read published only) ---
+    match /videoLessons/{lessonId} {
+      allow get: if isValidId(lessonId) && (existing().published == true || isDeveloper());
+      allow list: if existing().published == true || isDeveloper();
+      allow create: if isDeveloper()
+        && isValidId(lessonId)
+        && isValidVideoLesson(incoming(), lessonId)
+        && incoming().uploadedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isDeveloper()
+        && isValidId(lessonId)
+        && isValidVideoLesson(incoming(), lessonId)
+        && incoming().id == existing().id
+        && incoming().uploadedByUid == existing().uploadedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'kind', 'examCategory', 'subject',
+          'sourceType', 'videoUrl', 'thumbnailUrl', 'durationLabel',
+          'published', 'updatedAt'
+        ]);
+      allow delete: if isDeveloper() && isValidId(lessonId);
     }
   }
 }

@@ -7,6 +7,7 @@ import {
   Home,
   Landmark,
   MessageSquare,
+  PlaySquare,
   Shield,
   Trophy,
   UserCircle2,
@@ -30,6 +31,7 @@ interface SidebarNavProps {
   onOpenSolutions: () => void;
   onOpenRanks: () => void;
   onOpenGroups: () => void;
+  onOpenVideos: () => void;
   onOpenImport: () => void;
   onOpenAuth: () => void;
 }
@@ -87,6 +89,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   onOpenSolutions,
   onOpenRanks,
   onOpenGroups,
+  onOpenVideos,
   onOpenImport,
   onOpenAuth,
 }) => {
@@ -156,6 +159,12 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               icon={MessageSquare}
               active={view === 'groups'}
               onClick={wrap(onOpenGroups)}
+            />
+            <NavItem
+              label="Video Lessons"
+              icon={PlaySquare}
+              active={view === 'videos'}
+              onClick={wrap(onOpenVideos)}
             />
           </div>
         </div>
