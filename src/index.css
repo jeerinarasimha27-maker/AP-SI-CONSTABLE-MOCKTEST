@@ -41,6 +41,19 @@
   text-wrap: balance;
 }
 
+@keyframes heroSlideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-run {
+  animation: heroSlideProgress 6500ms linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

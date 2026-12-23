@@ -4,8 +4,8 @@ import {
   Award,
   BookOpen,
   FileText,
-  FileUp,
   History,
+  Landmark,
   LayoutGrid,
   Play,
   Shield,
@@ -27,17 +27,21 @@ import {
 } from '../data/blueprintPaper';
 import type { PaperTestTypeFilter } from './ExamCategoryPageView';
 
+import { HeroCarousel } from './HeroCarousel';
+
 export type PaperSectionFilter = ExamCategory;
 export type { PaperTestTypeFilter };
 
 interface PapersHubViewProps {
   papers: ExamPaper[];
   activeSession: ActiveSession | null;
+  attemptedCount?: number;
   onOpenExamPage: (category: ExamCategory, testType: PaperTestTypeFilter) => void;
   onResumeSession: () => void;
   onDiscardSession: () => void;
-  onOpenBooklet: () => void;
   onExtractAttachedPdf: () => void;
+  onOpenAttempted?: () => void;
+  onOpenRanks?: () => void;
 }
 
 const TEST_TYPE_ICONS: Record<ExamTestType, React.ComponentType<{ className?: string }>> = {
@@ -50,11 +54,13 @@ const TEST_TYPE_ICONS: Record<ExamTestType, React.ComponentType<{ className?: st
 export const PapersHubView: React.FC<PapersHubViewProps> = ({
   papers,
   activeSession,
+  attemptedCount = 0,
   onOpenExamPage,
   onResumeSession,
   onDiscardSession,
-  onOpenBooklet,
   onExtractAttachedPdf,
+  onOpenAttempted,
+  onOpenRanks,
 }) => {
   const totalQuestions = useMemo(
     () => papers.reduce((sum, p) => sum + p.questions.length, 0),
@@ -71,6 +77,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
     const result: Record<ExamCategory, { total: number; byType: Record<ExamTestType, number> }> = {
       'ap-si': { total: 0, byType: emptyCounts() },
       'ap-constable': { total: 0, byType: emptyCounts() },
+      'tg-police': { total: 0, byType: emptyCounts() },
     };
 
     for (const p of papers) {
@@ -84,8 +91,8 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
   }, [papers]);
 
   const realSectionCountByCategory = useMemo(() => {
-    const counts: Record<ExamCategory, number> = { 'ap-si': 0, 'ap-constable': 0 };
-    for (const cat of ['ap-si', 'ap-constable'] as ExamCategory[]) {
+    const counts: Record<ExamCategory, number> = { 'ap-si': 0, 'ap-constable': 0, 'tg-police': 0 };
+    for (const cat of ['ap-si', 'ap-constable', 'tg-police'] as ExamCategory[]) {
       const full = papers.find((p) => getPaperCategory(p) === cat && p.questions.length >= 20);
       if (full) {
         counts[cat] = new Set(full.questions.map((q) => q.section)).size;
@@ -118,7 +125,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
       title: EXAM_CATEGORY_LABELS['ap-si'],
       subtitle: '8 Sections · 200 Qs · 180 min · +1 / 0',
       description:
-        'Open the dedicated AP SI Prelims page with full mocks, 8 real subject sectional tests, chapter practice, and PYQs.',
+        'Open the dedicated AP SI Prelims page with full mocks (Mock Test - 7 & Mock Test - 8), 8 real subject sectional tests, chapter practice, and PYQs.',
       ctaLabel: 'Open AP SI Tests',
       icon: Award,
       accentBg: 'bg-blue-50',
@@ -141,42 +148,38 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
       hoverBorder: 'hover:border-slate-500',
       ctaClass: 'bg-slate-900 hover:bg-slate-800 text-white',
     },
+    {
+      id: 'tg-police',
+      title: EXAM_CATEGORY_LABELS['tg-police'],
+      subtitle: '8 Sections · 200 Qs · 180 min · +1 / −0.20',
+      description:
+        'Open the dedicated Telangana Police page with TG SI PRELIMS 2026 & TG CONSTABLE 2026 (200 Qs each), 8 subject sectional tests, chapter drills, and PYQs.',
+      ctaLabel: 'Open TG Police Tests',
+      icon: Landmark,
+      accentBg: 'bg-emerald-50',
+      accentText: 'text-emerald-700',
+      accentBorder: 'border-emerald-200',
+      hoverBorder: 'hover:border-emerald-400',
+      ctaClass: 'bg-emerald-700 hover:bg-emerald-800 text-white',
+    },
   ];
 
   return (
     <main className="mx-auto max-w-[1200px] px-6 py-8">
-      {/* Focused Header */}
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-slate-200">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-            Andhra Pradesh Police Mock Test Portal
-          </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Select an exam box to open its mock test page
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
-            Click AP SI or AP Constable below to enter that exam&rsquo;s separate page with its
-            full mocks, sectional tests, chapter tests, and PYQs.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button
-            onClick={onOpenBooklet}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors"
-          >
-            <BookOpen className="w-4 h-4 text-slate-500" aria-hidden="true" />
-            View PDF Booklet
-          </button>
-          <button
-            onClick={onExtractAttachedPdf}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
-          >
-            <FileUp className="w-4 h-4" aria-hidden="true" />
-            Import PDF Paper
-          </button>
-        </div>
-      </div>
+      {/* Three-Slide Editorial Hero Carousel */}
+      <HeroCarousel
+        totalPapers={papers.length}
+        totalQuestions={totalQuestions}
+        tgPaperCount={countsByCategory['tg-police'].total}
+        apConstableCount={countsByCategory['ap-constable'].total}
+        attemptedCount={attemptedCount}
+        onOpenExamPage={onOpenExamPage}
+        onExtractAttachedPdf={onExtractAttachedPdf}
+        onOpenAttempted={() =>
+          onOpenAttempted ? onOpenAttempted() : onOpenExamPage('ap-constable', 'all')
+        }
+        onOpenRanks={() => (onOpenRanks ? onOpenRanks() : onOpenExamPage('ap-si', 'all'))}
+      />
 
       {/* Resume Active Session Banner */}
       {activeSession && (
@@ -221,8 +224,8 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
         </div>
       )}
 
-      {/* Two Dedicated Exam Boxes */}
-      <section aria-label="Exam sections" className="mt-7 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Three Dedicated Exam Boxes */}
+      <section aria-label="Exam sections" className="mt-7 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {examBoxes.map((box) => {
           const Icon = box.icon;
           const catStats = countsByCategory[box.id];
@@ -271,7 +274,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
                 <p className="mt-4 text-sm text-slate-600 leading-relaxed">{box.description}</p>
 
                 {/* 4 Clickable Sub-Section Mini-Cards */}
-                <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="mt-5 grid grid-cols-2 gap-2.5">
                   {EXAM_TEST_TYPE_LIST.map((item) => {
                     const t = item.id;
                     const SubIcon = TEST_TYPE_ICONS[t];
@@ -337,7 +340,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
       </section>
 
       {/* Summary Strip */}
-      <section className="mt-7 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <section className="mt-7 grid grid-cols-2 md:grid-cols-5 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Total Saved Papers</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
@@ -354,6 +357,12 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
           <p className="text-xs font-medium text-slate-500">AP Constable Papers</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
             {countsByCategory['ap-constable'].total}
+          </p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
+          <p className="text-xs font-medium text-slate-500">TG Police Papers</p>
+          <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
+            {countsByCategory['tg-police'].total}
           </p>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4">

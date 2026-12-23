@@ -1,9 +1,18 @@
 import type { ActiveSession, CompletedAttempt, ExamCategory, ExamPaper, ExamTestType } from '../types/exam';
 import { AP_SI_FULL_PAPER, AP_SI_FULL_PAPER_ID } from '../data/buildApSiPaper';
+import { AP_SI_MT8_FULL_PAPER, AP_SI_MT8_PAPER_ID } from '../data/buildApSiMt8Paper';
 import {
   AP_CONSTABLE_FULL_PAPER,
   AP_CONSTABLE_FULL_PAPER_ID,
 } from '../data/buildApConstablePaper';
+import {
+  TG_SI_2026_FULL_PAPER,
+  TG_SI_2026_PAPER_ID,
+} from '../data/buildTgSi2026Paper';
+import {
+  TG_CONSTABLE_2026_FULL_PAPER,
+  TG_CONSTABLE_2026_PAPER_ID,
+} from '../data/buildTgConstable2026Paper';
 
 const PAPERS_KEY = 'exambench_papers_v1';
 const ATTEMPTS_KEY = 'exambench_attempts_v1';
@@ -21,7 +30,13 @@ function safeParse<T>(raw: string | null, fallback: T): T {
 export function loadPapers(): ExamPaper[] {
   const stored = safeParse<ExamPaper[]>(localStorage.getItem(PAPERS_KEY), []);
   if (stored.length === 0) {
-    return [AP_SI_FULL_PAPER, AP_CONSTABLE_FULL_PAPER];
+    return [
+      AP_SI_FULL_PAPER,
+      AP_SI_MT8_FULL_PAPER,
+      AP_CONSTABLE_FULL_PAPER,
+      TG_SI_2026_FULL_PAPER,
+      TG_CONSTABLE_2026_FULL_PAPER,
+    ];
   }
   let list = stored.filter((p) => !p.isBlueprintSample);
   let changed = false;
@@ -34,13 +49,49 @@ export function loadPapers(): ExamPaper[] {
     list = list.map((p) => (p.id === AP_SI_FULL_PAPER_ID ? AP_SI_FULL_PAPER : p));
   }
 
+  const hasSiMt8 = list.some((p) => p.id === AP_SI_MT8_PAPER_ID);
+  if (!hasSiMt8) {
+    const siIdx = list.findIndex((p) => p.id === AP_SI_FULL_PAPER_ID);
+    const insertAt = siIdx >= 0 ? siIdx + 1 : 0;
+    list = [...list.slice(0, insertAt), AP_SI_MT8_FULL_PAPER, ...list.slice(insertAt)];
+    changed = true;
+  } else {
+    list = list.map((p) => (p.id === AP_SI_MT8_PAPER_ID ? AP_SI_MT8_FULL_PAPER : p));
+  }
+
   const hasConstable = list.some((p) => p.id === AP_CONSTABLE_FULL_PAPER_ID);
   if (!hasConstable) {
-    list = [list[0], AP_CONSTABLE_FULL_PAPER, ...list.slice(1)];
+    const siMt8Idx = list.findIndex((p) => p.id === AP_SI_MT8_PAPER_ID);
+    const insertAt = siMt8Idx >= 0 ? siMt8Idx + 1 : Math.min(1, list.length);
+    list = [...list.slice(0, insertAt), AP_CONSTABLE_FULL_PAPER, ...list.slice(insertAt)];
     changed = true;
   } else {
     list = list.map((p) =>
       p.id === AP_CONSTABLE_FULL_PAPER_ID ? AP_CONSTABLE_FULL_PAPER : p,
+    );
+  }
+
+  const hasTgSi2026 = list.some((p) => p.id === TG_SI_2026_PAPER_ID);
+  if (!hasTgSi2026) {
+    const constableIdx = list.findIndex((p) => p.id === AP_CONSTABLE_FULL_PAPER_ID);
+    const insertAt = constableIdx >= 0 ? constableIdx + 1 : list.length;
+    list = [...list.slice(0, insertAt), TG_SI_2026_FULL_PAPER, ...list.slice(insertAt)];
+    changed = true;
+  } else {
+    list = list.map((p) =>
+      p.id === TG_SI_2026_PAPER_ID ? TG_SI_2026_FULL_PAPER : p,
+    );
+  }
+
+  const hasTgConstable2026 = list.some((p) => p.id === TG_CONSTABLE_2026_PAPER_ID);
+  if (!hasTgConstable2026) {
+    const tgSiIdx = list.findIndex((p) => p.id === TG_SI_2026_PAPER_ID);
+    const insertAt = tgSiIdx >= 0 ? tgSiIdx + 1 : list.length;
+    list = [...list.slice(0, insertAt), TG_CONSTABLE_2026_FULL_PAPER, ...list.slice(insertAt)];
+    changed = true;
+  } else {
+    list = list.map((p) =>
+      p.id === TG_CONSTABLE_2026_PAPER_ID ? TG_CONSTABLE_2026_FULL_PAPER : p,
     );
   }
 
@@ -66,10 +117,23 @@ export function upsertPaper(paper: ExamPaper): ExamPaper[] {
 }
 
 export function getPaperCategory(paper: Pick<ExamPaper, 'examCategory' | 'title' | 'description'>): ExamCategory {
-  if (paper.examCategory === 'ap-si' || paper.examCategory === 'ap-constable') {
+  if (
+    paper.examCategory === 'ap-si' ||
+    paper.examCategory === 'ap-constable' ||
+    paper.examCategory === 'tg-police'
+  ) {
     return paper.examCategory;
   }
   const haystack = `${paper.title} ${paper.description}`.toLowerCase();
+  if (
+    haystack.includes('tg ') ||
+    haystack.includes('tg-') ||
+    haystack.includes('telangana') ||
+    haystack.includes('tslprb') ||
+    haystack.includes('tgprb')
+  ) {
+    return 'tg-police';
+  }
   if (haystack.includes('constable') || haystack.includes('pc ')) {
     return 'ap-constable';
   }
@@ -121,7 +185,15 @@ export function resolveSectionalPaperFromId(
     const mins = Math.max(10, Math.round(sectionQs.length * 0.9));
     return {
       id: paperId,
-      title: `${matchingSection} Sectional Test (${source.setCode ? `Set ${source.setCode}` : getPaperCategory(source) === 'ap-constable' ? 'AP Constable' : 'AP SI'})`,
+      title: `${matchingSection} Sectional Test (${
+        source.setCode
+          ? `Set ${source.setCode}`
+          : getPaperCategory(source) === 'ap-constable'
+            ? 'AP Constable'
+            : getPaperCategory(source) === 'tg-police'
+              ? 'TG Police'
+              : 'AP SI'
+      })`,
       description: `${sectionQs.length} ${matchingSection} questions from ${source.title}.`,
       examCategory: getPaperCategory(source),
       testType: 'sectional',
@@ -142,7 +214,11 @@ export function resolveSectionalPaperFromId(
 }
 
 export function getAttemptCategory(attempt: CompletedAttempt, papers: ExamPaper[]): ExamCategory {
-  if (attempt.examCategory === 'ap-si' || attempt.examCategory === 'ap-constable') {
+  if (
+    attempt.examCategory === 'ap-si' ||
+    attempt.examCategory === 'ap-constable' ||
+    attempt.examCategory === 'tg-police'
+  ) {
     return attempt.examCategory;
   }
   const direct = papers.find((p) => p.id === attempt.paperId);
@@ -150,6 +226,15 @@ export function getAttemptCategory(attempt: CompletedAttempt, papers: ExamPaper[
   const sectional = resolveSectionalPaperFromId(attempt.paperId, papers);
   if (sectional?.examCategory) return sectional.examCategory;
   const hay = attempt.paperTitle.toLowerCase();
+  if (
+    hay.includes('tg ') ||
+    hay.includes('tg-') ||
+    hay.includes('telangana') ||
+    hay.includes('tslprb') ||
+    hay.includes('tgprb')
+  ) {
+    return 'tg-police';
+  }
   if (hay.includes('constable') || hay.includes('pc ')) return 'ap-constable';
   return 'ap-si';
 }

@@ -30,6 +30,7 @@ import {
   AP_SI_SUBJECTS,
   ATTACHED_SI_PDF_PATH,
   EXAM_TEST_TYPE_SHORT,
+  TG_POLICE_SUBJECTS,
 } from '../data/blueprintPaper';
 
 interface ImportPaperViewProps {
@@ -492,7 +493,11 @@ export const ImportPaperView: React.FC<ImportPaperViewProps> = ({
       if (!Array.isArray(parsed)) {
         if (parsed.title) setTitle(parsed.title);
         if (parsed.description) setDescription(parsed.description);
-        if (parsed.examCategory === 'ap-si' || parsed.examCategory === 'ap-constable') {
+        if (
+          parsed.examCategory === 'ap-si' ||
+          parsed.examCategory === 'ap-constable' ||
+          parsed.examCategory === 'tg-police'
+        ) {
           setExamCategory(parsed.examCategory);
         }
         if (
@@ -891,11 +896,11 @@ export const ImportPaperView: React.FC<ImportPaperViewProps> = ({
 
           <div>
             <span className="block text-xs font-medium text-slate-700 mb-1.5">Exam section</span>
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-lg bg-slate-100">
+            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-slate-100">
               <button
                 type="button"
                 onClick={() => setExamCategory('ap-si')}
-                className={`py-2 px-3 text-xs font-semibold rounded-md transition-colors ${
+                className={`py-2 px-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                   examCategory === 'ap-si'
                     ? 'bg-white text-blue-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
@@ -906,13 +911,24 @@ export const ImportPaperView: React.FC<ImportPaperViewProps> = ({
               <button
                 type="button"
                 onClick={() => setExamCategory('ap-constable')}
-                className={`py-2 px-3 text-xs font-semibold rounded-md transition-colors ${
+                className={`py-2 px-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                   examCategory === 'ap-constable'
                     ? 'bg-white text-blue-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 AP Constable
+              </button>
+              <button
+                type="button"
+                onClick={() => setExamCategory('tg-police')}
+                className={`py-2 px-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                  examCategory === 'tg-police'
+                    ? 'bg-white text-emerald-700 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                TG Police
               </button>
             </div>
           </div>
@@ -946,13 +962,16 @@ export const ImportPaperView: React.FC<ImportPaperViewProps> = ({
                 className="mt-1 w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
               >
                 <option value="">Any / Mixed subjects</option>
-                {(examCategory === 'ap-constable' ? AP_CONSTABLE_SUBJECTS : AP_SI_SUBJECTS).map(
-                  (subj) => (
-                    <option key={subj} value={subj}>
-                      {subj}
-                    </option>
-                  ),
-                )}
+                {(examCategory === 'ap-constable'
+                  ? AP_CONSTABLE_SUBJECTS
+                  : examCategory === 'tg-police'
+                    ? TG_POLICE_SUBJECTS
+                    : AP_SI_SUBJECTS
+                ).map((subj) => (
+                  <option key={subj} value={subj}>
+                    {subj}
+                  </option>
+                ))}
               </select>
             </label>
           )}
@@ -965,14 +984,22 @@ export const ImportPaperView: React.FC<ImportPaperViewProps> = ({
               onChange={(e) => setTitle(e.target.value)}
               placeholder={
                 testType === 'pyq'
-                  ? `e.g., ${examCategory === 'ap-constable' ? 'AP Constable' : 'AP SI'} 2023 Prelims PYQ`
+                  ? `e.g., ${
+                      examCategory === 'ap-constable'
+                        ? 'AP Constable'
+                        : examCategory === 'tg-police'
+                          ? 'TG Police'
+                          : 'AP SI'
+                    } 2023 Prelims PYQ`
                   : testType === 'sectional'
                     ? `e.g., ${subjectTag || 'Arithmetic'} Sectional Test - 1`
                     : testType === 'chapter'
                       ? `e.g., Percentages Chapter Test - 1`
                       : examCategory === 'ap-constable'
                         ? 'e.g., AP Constable Prelims Mock Test - 1'
-                        : 'e.g., AP SI Prelims Mock Test - 8'
+                        : examCategory === 'tg-police'
+                          ? 'e.g., TG Police SI Prelims Mock Test - 1'
+                          : 'e.g., AP SI Prelims Mock Test - 8'
               }
               className="mt-1 w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
             />

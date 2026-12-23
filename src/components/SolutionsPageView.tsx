@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
-  FileText,
   Lightbulb,
   Loader2,
   Lock,
@@ -20,7 +19,6 @@ interface SolutionsPageViewProps {
   onSelectPaperId: (id: string) => void;
   onStartExam: (paper: ExamPaper) => void;
   onBackToResults?: () => void;
-  onOpenBooklet: () => void;
 }
 
 const OPT_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -32,7 +30,6 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
   onSelectPaperId,
   onStartExam,
   onBackToResults,
-  onOpenBooklet,
 }) => {
   const unlockedSet = useMemo(() => new Set(unlockedPaperIds), [unlockedPaperIds]);
   const unlockedPapers = useMemo(
@@ -208,13 +205,6 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
               })}
             </select>
           )}
-          <button
-            onClick={onOpenBooklet}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg whitespace-nowrap"
-          >
-            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-            View Original PDF Booklet
-          </button>
         </div>
       </div>
 

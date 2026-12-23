@@ -10,6 +10,7 @@ import {
   FileText,
   FileUp,
   History,
+  Landmark,
   Layers,
   LayoutGrid,
   Play,
@@ -39,8 +40,15 @@ import {
   EXAM_TEST_TYPE_LABELS,
   EXAM_TEST_TYPE_LIST,
   EXAM_TEST_TYPE_SHORT,
+  TG_POLICE_SECTION_BLUEPRINT,
+  TG_POLICE_SUBJECTS,
 } from '../data/blueprintPaper';
 import { AP_CONSTABLE_MT10_SECTION_BLUEPRINT } from '../data/buildApConstablePaper';
+import { TG_SI_2026_SECTION_BLUEPRINT } from '../data/buildTgSi2026Paper';
+import {
+  TG_CONSTABLE_2026_PAPER_ID,
+  TG_CONSTABLE_2026_SECTION_BLUEPRINT,
+} from '../data/buildTgConstable2026Paper';
 
 export type PaperTestTypeFilter = 'all' | ExamTestType;
 
@@ -62,7 +70,6 @@ interface ExamCategoryPageViewProps {
   onResumeSession: () => void;
   onDiscardSession: () => void;
   onOpenImport: (category: ExamCategory, testType: ExamTestType, subjectTag?: string) => void;
-  onOpenBooklet: () => void;
   onEditPaper: (paper: ExamPaper) => void;
   onDeletePaper: (paperId: string) => void;
   onExportPaper: (paper: ExamPaper) => void;
@@ -91,16 +98,19 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
   onResumeSession,
   onDiscardSession,
   onOpenImport,
-  onOpenBooklet,
   onEditPaper,
   onDeletePaper,
   onExportPaper,
   onOpenAttemptedExams,
 }) => {
   const [selectedSubject, setSelectedSubject] = useState<string>('ALL');
+  const [selectedSectionalPaperId, setSelectedSectionalPaperId] = useState<string>('');
 
-  const otherCategory: ExamCategory = category === 'ap-si' ? 'ap-constable' : 'ap-si';
-  const CategoryIcon = category === 'ap-si' ? Award : Shield;
+  const otherCategories = (['ap-si', 'ap-constable', 'tg-police'] as ExamCategory[]).filter(
+    (c) => c !== category,
+  );
+  const CategoryIcon =
+    category === 'ap-si' ? Award : category === 'tg-police' ? Landmark : Shield;
 
   const examPapers = useMemo(
     () => papers.filter((p) => getPaperCategory(p) === category),
@@ -133,10 +143,17 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
     return result;
   }, [examPapers]);
 
+  const fullBuiltInPapers = useMemo(
+    () => examPapers.filter((p) => p.questions.length >= 200 && !p.isBlueprintSample),
+    [examPapers],
+  );
+
   const fullBuiltInPaper = useMemo(
     () =>
-      examPapers.find((p) => p.questions.length >= 200 && !p.isBlueprintSample) ?? null,
-    [examPapers],
+      fullBuiltInPapers.find((p) => p.id === selectedSectionalPaperId) ??
+      fullBuiltInPapers[0] ??
+      null,
+    [fullBuiltInPapers, selectedSectionalPaperId],
   );
 
   const realSections = useMemo(() => {
@@ -146,9 +163,13 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
       countsMap.set(q.section, (countsMap.get(q.section) ?? 0) + 1);
     }
     const blueprint =
-      category === 'ap-constable'
-        ? AP_CONSTABLE_MT10_SECTION_BLUEPRINT
-        : AP_SI_SECTION_BLUEPRINT;
+      fullBuiltInPaper.id === TG_CONSTABLE_2026_PAPER_ID
+        ? TG_CONSTABLE_2026_SECTION_BLUEPRINT
+        : category === 'ap-constable'
+          ? AP_CONSTABLE_MT10_SECTION_BLUEPRINT
+          : category === 'tg-police'
+            ? TG_SI_2026_SECTION_BLUEPRINT
+            : AP_SI_SECTION_BLUEPRINT;
     return blueprint.map((sec) => ({
       section: sec.section,
       range: sec.range,
@@ -176,16 +197,32 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
 
   const examAttempts = useMemo(() => {
     const paperIds = new Set(examPapers.map((p) => p.id));
-    return attempts.filter(
-      (a) =>
-        paperIds.has(a.paperId) ||
-        a.paperTitle.toLowerCase().includes(category === 'ap-constable' ? 'constable' : 'ap si') ||
-        (category === 'ap-si' && a.paperId.startsWith('sectional-ap-si')) ||
-        (category === 'ap-constable' && a.paperId.startsWith('sectional-ap-constable')),
-    );
+    return attempts.filter((a) => {
+      if (paperIds.has(a.paperId)) return true;
+      const lower = a.paperTitle.toLowerCase();
+      if (category === 'tg-police') {
+        return (
+          lower.includes('tg ') ||
+          lower.includes('tg-') ||
+          lower.includes('telangana') ||
+          lower.includes('tslprb') ||
+          lower.includes('tgprb') ||
+          a.paperId.startsWith('sectional-tg-')
+        );
+      }
+      if (category === 'ap-constable') {
+        return lower.includes('constable') || a.paperId.startsWith('sectional-ap-constable');
+      }
+      return lower.includes('ap si') || a.paperId.startsWith('sectional-ap-si');
+    });
   }, [attempts, examPapers, category]);
 
-  const subjectList = category === 'ap-constable' ? AP_CONSTABLE_SUBJECTS : AP_SI_SUBJECTS;
+  const subjectList =
+    category === 'ap-constable'
+      ? AP_CONSTABLE_SUBJECTS
+      : category === 'tg-police'
+        ? TG_POLICE_SUBJECTS
+        : AP_SI_SUBJECTS;
   const activeAddType: ExamTestType = selectedTestType === 'all' ? 'full-mock' : selectedTestType;
 
   const heading =
@@ -221,23 +258,28 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
           Back to All Exams
         </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            setSelectedSubject('ALL');
-            onSwitchCategory(otherCategory);
-          }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
-        >
-          Open {EXAM_CATEGORY_LABELS[otherCategory]} Page
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {otherCategories.map((other) => (
+            <button
+              key={other}
+              type="button"
+              onClick={() => {
+                setSelectedSubject('ALL');
+                onSwitchCategory(other);
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+            >
+              Open {EXAM_CATEGORY_LABELS[other]} Page
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Dedicated Exam Page Header */}
       <section className="py-7 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+          <div className={`w-12 h-12 rounded-xl text-white flex items-center justify-center shrink-0 ${category === 'tg-police' ? 'bg-emerald-700' : 'bg-blue-700'}`}>
             <CategoryIcon className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
@@ -245,7 +287,11 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
               <span>{EXAM_CATEGORY_LABELS[category]} Prelims</span>
               <span aria-hidden="true">·</span>
               <span>
-                {category === 'ap-si' ? '8 Sections' : '9 Sections'} · 200 Qs · 180 min · +1 / 0
+                {category === 'ap-si'
+                  ? '8 Sections · 200 Qs · 180 min · +1 / 0'
+                  : category === 'tg-police'
+                    ? '8 Sections · 200 Qs · 180 min · +1 / −0.20'
+                    : '9 Sections · 200 Qs · 180 min · +1 / 0'}
               </span>
             </div>
             <h1 className="mt-1 text-[clamp(1.6rem,3vw,2.25rem)] font-bold tracking-tight text-slate-900 leading-tight">
@@ -254,19 +300,14 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
             <p className="mt-1.5 text-sm text-slate-600 max-w-[60ch]">
               {category === 'ap-si'
                 ? 'Choose a Full Mock Test, Sectional Test, Chapter Test, or PYQ below to begin writing your timed AP SI exam.'
-                : 'Choose a Full Mock Test, Sectional Test, Chapter Test, or PYQ below to begin writing your timed AP Constable exam.'}
+                : category === 'tg-police'
+                  ? 'Organize and attempt TG Police (TSLPRB) SI & Constable Full Mock Tests, Sectional Tests, Chapter Tests, and PYQs.'
+                  : 'Choose a Full Mock Test, Sectional Test, Chapter Test, or PYQ below to begin writing your timed AP Constable exam.'}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenBooklet}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-          >
-            View PDF Booklet
-          </button>
           {fullBuiltInPaper && (
             <button
               type="button"
@@ -513,18 +554,35 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                 <div className="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-semibold text-slate-900">
-                      {category === 'ap-constable'
-                        ? 'AP Constable Prelims MT - 10 — Subject Sectional Tests'
-                        : 'AP SI Prelims Mock Test - 7 — Subject Sectional Tests'}
+                      {fullBuiltInPaper.title.replace(/\s*\(Full 200 Qs\)\s*/i, '')} — Subject Sectional Tests
                     </h3>
                     <p className="text-xs text-slate-500">
                       Click Start to write any subject immediately with the real questions from Set{' '}
                       {fullBuiltInPaper.setCode ?? 'Paper'}.
                     </p>
                   </div>
-                  <span className="font-mono tabular-nums text-xs text-slate-500 whitespace-nowrap">
-                    {realSections.length} sections
-                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {fullBuiltInPapers.length > 1 && (
+                      <select
+                        value={fullBuiltInPaper.id}
+                        aria-label="Select source full mock paper for sectional tests"
+                        onChange={(e) => {
+                          setSelectedSectionalPaperId(e.target.value);
+                          setSelectedSubject('ALL');
+                        }}
+                        className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      >
+                        {fullBuiltInPapers.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.title.replace(/\s*\(Full 200 Qs\)\s*/i, '')}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                    <span className="font-mono tabular-nums text-xs text-slate-500 whitespace-nowrap">
+                      {realSections.length} sections
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 divide-slate-100">
@@ -590,19 +648,23 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                   .
                 </p>
 
-                {category === 'ap-constable' && selectedTestType === 'all' && (
-                  <div className="mt-5 max-w-md mx-auto text-left rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-xs divide-y divide-slate-200/70">
-                    {AP_CONSTABLE_SECTION_BLUEPRINT.map((item) => (
-                      <div
-                        key={item.section}
-                        className="py-1.5 flex items-center justify-between gap-3"
-                      >
-                        <span className="font-medium text-slate-900">{item.section}</span>
-                        <span className="text-slate-500 text-right">{item.detail}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                {(category === 'ap-constable' || category === 'tg-police') &&
+                  selectedTestType === 'all' && (
+                    <div className="mt-5 max-w-md mx-auto text-left rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-xs divide-y divide-slate-200/70">
+                      {(category === 'tg-police'
+                        ? TG_POLICE_SECTION_BLUEPRINT
+                        : AP_CONSTABLE_SECTION_BLUEPRINT
+                      ).map((item) => (
+                        <div
+                          key={item.section}
+                          className="py-1.5 flex items-center justify-between gap-3"
+                        >
+                          <span className="font-medium text-slate-900">{item.section}</span>
+                          <span className="text-slate-500 text-right">{item.detail}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
@@ -742,6 +804,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                         >
                           <option value="ap-si">AP SI</option>
                           <option value="ap-constable">AP Constable</option>
+                          <option value="tg-police">TG Police</option>
                         </select>
                         <select
                           value={paperTestType}

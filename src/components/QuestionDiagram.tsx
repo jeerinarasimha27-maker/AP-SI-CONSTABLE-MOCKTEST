@@ -1,4 +1,6 @@
 import React from 'react';
+import { TgSiDiagram } from './TgSiDiagrams';
+import { TgConstableDiagram } from './TgConstableDiagrams';
 
 interface QuestionDiagramProps {
   questionNumber: number;
@@ -87,15 +89,72 @@ const CONSTABLE_DIAGRAMS: Record<number, DiagramAsset> = {
   },
 };
 
+const SI_MT8_DIAGRAMS: Record<number, DiagramAsset> = {
+  64: {
+    kind: 'single',
+    src: '/assets/diagrams/si8_q64.png',
+    alt: '3 by 3 number table with rows 211, 111, question mark; 40, 20, 55; 6, 2, 9',
+    caption: 'Find the missing number (?) in the table',
+    maxWidth: 'max-w-[260px]',
+  },
+  65: {
+    kind: 'single',
+    src: '/assets/diagrams/si8_q65.png',
+    alt: 'Venn diagram with hexagon (Oppo: 21, 13, 26, 40, 11), square (Apple: 40, 11, 29, 44), and triangle (Samsung: 26, 11, 44, 37, 8)',
+    caption: 'Hexagon: Oppo · Square: Apple · Triangle: Samsung',
+    maxWidth: 'max-w-[220px]',
+  },
+  92: {
+    kind: 'single',
+    src: '/assets/diagrams/si8_q92.png',
+    alt: '3 by 3 number table with rows 6, 9, 90; 12, 8, 120; 13, 6, question mark',
+    caption: 'Find the missing number (?) in the pattern',
+    maxWidth: 'max-w-[240px]',
+  },
+  96: {
+    kind: 'options',
+    stemSrc: '/assets/diagrams/si8_q96_steps.png',
+    stemAlt: 'Figure series showing nested geometric shapes transitioning from outer hexagon to circle to triangle with question mark fourth frame',
+    caption: 'Select the figure (1 to 4) that replaces the question mark (?)',
+    options: [
+      { label: 'Figure 1', src: '/assets/diagrams/si8_q96_1.png', alt: 'Figure 1 with outer diamond and upright triangle' },
+      { label: 'Figure 2', src: '/assets/diagrams/si8_q96_2.png', alt: 'Figure 2 with outer circle' },
+      { label: 'Figure 3', src: '/assets/diagrams/si8_q96_3.png', alt: 'Figure 3 with outer hexagon' },
+      { label: 'Figure 4', src: '/assets/diagrams/si8_q96_4.png', alt: 'Figure 4 with outer diamond and inverted triangle' },
+    ],
+  },
+  98: {
+    kind: 'options',
+    stemSrc: '/assets/diagrams/si8_q98_steps.png',
+    stemAlt: 'Five-frame series of seven symbols (circle, C, diamond, hexagon, 8, arrow, @) with frame 3 missing',
+    caption: 'Select the figure (1 to 4) that fills the missing third frame (?)',
+    options: [
+      { label: 'Figure 1', src: '/assets/diagrams/si8_q98_1.png', alt: 'Figure 1 symbol arrangement' },
+      { label: 'Figure 2', src: '/assets/diagrams/si8_q98_2.png', alt: 'Figure 2 symbol arrangement' },
+      { label: 'Figure 3', src: '/assets/diagrams/si8_q98_3.png', alt: 'Figure 3 symbol arrangement' },
+      { label: 'Figure 4', src: '/assets/diagrams/si8_q98_4.png', alt: 'Figure 4 symbol arrangement' },
+    ],
+  },
+};
+
 export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
   questionNumber,
   questionId = '',
   className = '',
 }) => {
+  if (questionId.startsWith('tg-si-2026-')) {
+    return <TgSiDiagram questionNumber={questionNumber} className={className} />;
+  }
+  if (questionId.startsWith('tg-constable-2026-')) {
+    return <TgConstableDiagram questionNumber={questionNumber} className={className} />;
+  }
   const isConstable = questionId.startsWith('ap-constable-');
+  const isSiMt8 = questionId.startsWith('ap-si-8-');
   const asset: DiagramAsset | undefined = isConstable
     ? CONSTABLE_DIAGRAMS[questionNumber]
-    : SI_DIAGRAMS[questionNumber];
+    : isSiMt8
+      ? SI_MT8_DIAGRAMS[questionNumber]
+      : SI_DIAGRAMS[questionNumber];
 
   if (!asset) return null;
 

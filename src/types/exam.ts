@@ -26,7 +26,7 @@ export interface PaperPattern {
   instructions: string;
 }
 
-export type ExamCategory = 'ap-si' | 'ap-constable';
+export type ExamCategory = 'ap-si' | 'ap-constable' | 'tg-police';
 
 export type ExamTestType = 'full-mock' | 'sectional' | 'chapter' | 'pyq';
 
@@ -280,5 +280,4 @@ export type AppView =
   | 'import'
   | 'exam'
   | 'results'
-  | 'solutions'
-  | 'booklet';
+  | 'solutions';

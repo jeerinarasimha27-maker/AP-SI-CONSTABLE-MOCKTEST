@@ -50,7 +50,6 @@ import { ImportPaperView } from './components/ImportPaperView';
 import { ExamSimulatorView } from './components/ExamSimulatorView';
 import { ResultsAnalyticsView } from './components/ResultsAnalyticsView';
 import { SolutionsPageView } from './components/SolutionsPageView';
-import { PdfBookletView } from './components/PdfBookletView';
 import { LeaderboardView } from './components/LeaderboardView';
 import { AuthView } from './components/AuthView';
 import { PreExamNameModal } from './components/PreExamNameModal';
@@ -496,7 +495,9 @@ export default function App() {
       const label = patch.examCategory
         ? patch.examCategory === 'ap-constable'
           ? 'AP Constable'
-          : 'AP SI'
+          : patch.examCategory === 'tg-police'
+            ? 'TG Police'
+            : 'AP SI'
         : patch.testType === 'pyq'
           ? 'PYQs'
           : patch.testType === 'chapter'
@@ -708,10 +709,6 @@ export default function App() {
           setView('groups');
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         }}
-        onOpenBooklet={() => {
-          setView('booklet');
-          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-        }}
         onOpenImport={() => handleOpenImport(false, selectedPaperCategory, 'full-mock')}
         onOpenAuth={handleOpenAuth}
       />
@@ -770,11 +767,19 @@ export default function App() {
           <PapersHubView
             papers={papers}
             activeSession={activeSession}
+            attemptedCount={attempts.length}
             onOpenExamPage={handleOpenExamPage}
             onResumeSession={handleResumeSession}
             onDiscardSession={handleDiscardSession}
-            onOpenBooklet={() => setView('booklet')}
             onExtractAttachedPdf={() => handleOpenImport(true, selectedPaperCategory, 'full-mock')}
+            onOpenAttempted={() => handleOpenAttemptedExams('all')}
+            onOpenRanks={() => {
+              if (papers[0] && !selectedRanksPaperId) {
+                setSelectedRanksPaperId(papers[0].id);
+              }
+              setView('ranks');
+              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            }}
           />
         )}
 
@@ -797,7 +802,6 @@ export default function App() {
             onResumeSession={handleResumeSession}
             onDiscardSession={handleDiscardSession}
             onOpenImport={(cat, t, subj) => handleOpenImport(false, cat, t, subj ?? '')}
-            onOpenBooklet={() => setView('booklet')}
             onEditPaper={(paper) => {
               setEditingPaper(paper);
               setImportDefaultCategory(getPaperCategory(paper));
@@ -907,14 +911,6 @@ export default function App() {
                   }
                 : undefined
             }
-            onOpenBooklet={() => setView('booklet')}
-          />
-        )}
-
-        {view === 'booklet' && (
-          <PdfBookletView
-            onBack={() => setView('papers')}
-            onExtractAttachedPdf={() => handleOpenImport(true)}
           />
         )}
 

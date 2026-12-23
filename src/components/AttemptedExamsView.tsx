@@ -182,6 +182,7 @@ export const AttemptedExamsView: React.FC<AttemptedExamsViewProps> = ({
                 ['all', 'All Exams'],
                 ['ap-si', 'AP SI'],
                 ['ap-constable', 'AP Constable'],
+                ['tg-police', 'TG Police'],
               ] as const
             ).map(([id, label]) => (
               <button

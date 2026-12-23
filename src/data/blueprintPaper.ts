@@ -23,9 +23,21 @@ export const AP_CONSTABLE_SECTION_BLUEPRINT = [
   { section: 'Current Affairs', detail: 'National, state & international events' },
 ] as const;
 
+export const TG_POLICE_SECTION_BLUEPRINT = [
+  { section: 'Arithmetic', detail: 'Quantitative aptitude & mensuration' },
+  { section: 'Reasoning & Mental Ability', detail: 'Verbal, non-verbal & logical puzzles' },
+  { section: 'General Science', detail: 'Physics, chemistry & biology' },
+  { section: 'History & Telangana Movement', detail: 'Indian history & state formation movement' },
+  { section: 'Geography', detail: 'India & Telangana geography' },
+  { section: 'Indian Polity', detail: 'Constitution, governance & reorganization' },
+  { section: 'Indian & Telangana Economy', detail: 'Economy, budget & state schemes' },
+  { section: 'Current Affairs', detail: 'National, state & international events' },
+] as const;
+
 export const EXAM_CATEGORY_LABELS = {
   'ap-si': 'AP SI',
   'ap-constable': 'AP Constable',
+  'tg-police': 'TG Police',
 } as const;
 
 export const EXAM_TEST_TYPE_LABELS = {
@@ -70,6 +82,20 @@ export const AP_CONSTABLE_SUBJECTS = [
   'Indian Polity',
   'Indian Economy',
   'Current Affairs',
+] as const;
+
+export const TG_POLICE_SUBJECTS = [
+  'English',
+  'Arithmetic',
+  'Reasoning & Mental Ability',
+  'General Science',
+  'Current Affairs',
+  'History',
+  'Geography',
+  'Indian Polity & Economy',
+  'Geography, Polity & Economy',
+  'Telangana Movement',
+  'Telangana Movement & State Formation',
 ] as const;
 
 /**

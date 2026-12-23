@@ -3,9 +3,9 @@ import {
   Award,
   BookOpen,
   ClipboardCheck,
-  FileText,
   FileUp,
   Home,
+  Landmark,
   MessageSquare,
   Shield,
   Trophy,
@@ -30,7 +30,6 @@ interface SidebarNavProps {
   onOpenSolutions: () => void;
   onOpenRanks: () => void;
   onOpenGroups: () => void;
-  onOpenBooklet: () => void;
   onOpenImport: () => void;
   onOpenAuth: () => void;
 }
@@ -88,7 +87,6 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   onOpenSolutions,
   onOpenRanks,
   onOpenGroups,
-  onOpenBooklet,
   onOpenImport,
   onOpenAuth,
 }) => {
@@ -179,6 +177,12 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               active={view === 'exam-page' && selectedPaperCategory === 'ap-constable'}
               onClick={wrap(() => onOpenExamPage('ap-constable'))}
             />
+            <NavItem
+              label="TG Police"
+              icon={Landmark}
+              active={view === 'exam-page' && selectedPaperCategory === 'tg-police'}
+              onClick={wrap(() => onOpenExamPage('tg-police'))}
+            />
           </div>
         </div>
 
@@ -187,12 +191,6 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             Resources
           </p>
           <div className="space-y-0.5">
-            <NavItem
-              label="PDF Booklet"
-              icon={FileText}
-              active={view === 'booklet'}
-              onClick={wrap(onOpenBooklet)}
-            />
             <NavItem
               label="Import Paper"
               icon={FileUp}
