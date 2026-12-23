@@ -115,7 +115,7 @@ export const AttemptedExamsView: React.FC<AttemptedExamsViewProps> = ({
   }, [enriched, categoryFilter, typeFilter, searchQuery]);
 
   return (
-    <main className="mx-auto max-w-[1200px] px-6 py-8">
+    <main className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 sm:py-8">
       {/* Header */}
       <div className="pb-6 border-b border-slate-200">
         <button
@@ -146,7 +146,7 @@ export const AttemptedExamsView: React.FC<AttemptedExamsViewProps> = ({
       </div>
 
       {/* Summary Strip */}
-      <section className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <section className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Total Completed</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
@@ -176,7 +176,7 @@ export const AttemptedExamsView: React.FC<AttemptedExamsViewProps> = ({
       {/* Filters */}
       <section className="mt-6 flex flex-col gap-4 pb-5 border-b border-slate-200">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg max-w-full overflow-x-auto w-fit">
             {(
               [
                 ['all', 'All Exams'],
@@ -252,7 +252,7 @@ export const AttemptedExamsView: React.FC<AttemptedExamsViewProps> = ({
       {/* Attempts List */}
       <section className="mt-6">
         {filtered.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
+          <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-10 text-center">
             <p className="text-sm font-semibold text-slate-800">
               {attempts.length === 0
                 ? 'No attempted exams yet'
@@ -276,7 +276,7 @@ export const AttemptedExamsView: React.FC<AttemptedExamsViewProps> = ({
         ) : (
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[680px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     <th className="py-3 px-4">Exam / Paper</th>

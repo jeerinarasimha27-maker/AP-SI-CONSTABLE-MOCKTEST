@@ -246,7 +246,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
     examPapers.some((p) => p.id === activeSession.paperId);
 
   return (
-    <div className="mx-auto max-w-[1200px] px-6 py-8">
+    <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 sm:py-8">
       {/* Breadcrumb & Quick Switch Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200">
         <button
@@ -277,7 +277,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
       </div>
 
       {/* Dedicated Exam Page Header */}
-      <section className="py-7 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <section className="py-5 sm:py-7 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
         <div className="flex items-start gap-4">
           <div className={`w-12 h-12 rounded-xl text-white flex items-center justify-center shrink-0 ${category === 'tg-police' ? 'bg-emerald-700' : 'bg-blue-700'}`}>
             <CategoryIcon className="w-6 h-6" aria-hidden="true" />
@@ -307,12 +307,12 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
           {fullBuiltInPaper && (
             <button
               type="button"
               onClick={() => onStartExam(fullBuiltInPaper)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
               Start Full Mock (200 Qs)
@@ -327,7 +327,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                 selectedSubject !== 'ALL' ? selectedSubject : undefined,
               )
             }
-            className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
               fullBuiltInPaper
                 ? 'text-blue-700 bg-blue-50 hover:bg-blue-100'
                 : 'text-white bg-blue-700 hover:bg-blue-800'
@@ -341,7 +341,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
 
       {/* Resume in-progress test banner */}
       {showActiveSession && activeSession && (
-        <section className="mt-6 rounded-xl border border-blue-200 bg-blue-50/70 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="mt-6 rounded-xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-blue-800">Unfinished mock test saved</p>
             <h2 className="mt-1 text-base font-semibold text-slate-900">
@@ -356,7 +356,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
               <span>{formatDuration(activeSession.remainingSeconds)} remaining</span>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-2 w-full sm:w-auto shrink-0">
             <button
               onClick={onDiscardSession}
               className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
@@ -375,7 +375,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
       )}
 
       {/* Main Split: Left-Side Sub-Sections + Right Content */}
-      <section className="mt-8 grid grid-cols-1 lg:grid-cols-[248px_1fr] gap-8 items-start">
+      <section className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-[248px_1fr] gap-6 lg:gap-8 items-start">
         <aside className="lg:sticky lg:top-24 rounded-xl border border-slate-200 bg-white overflow-hidden">
           <div className="px-4 py-3.5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
@@ -466,30 +466,32 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
             })}
           </nav>
 
-          <div className="p-3.5 border-t border-slate-100 bg-slate-50/50 space-y-2">
-            <p className="text-[11px] font-medium text-slate-500 px-1">
+          <div className="p-3 sm:p-3.5 border-t border-slate-100 bg-slate-50/50">
+            <p className="text-[11px] font-medium text-slate-500 px-1 mb-2">
               Add to {EXAM_CATEGORY_LABELS[category]}:
             </p>
-            {EXAM_TEST_TYPE_LIST.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() =>
-                  onOpenImport(
-                    category,
-                    item.id,
-                    selectedSubject !== 'ALL' ? selectedSubject : undefined,
-                  )
-                }
-                className="w-full inline-flex items-center justify-between gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  Add {item.short}
-                </span>
-                <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-              </button>
-            ))}
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
+              {EXAM_TEST_TYPE_LIST.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() =>
+                    onOpenImport(
+                      category,
+                      item.id,
+                      selectedSubject !== 'ALL' ? selectedSubject : undefined,
+                    )
+                  }
+                  className="w-full inline-flex items-center justify-between gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
+                    <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">Add {item.short}</span>
+                  </span>
+                  <ArrowRight className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
           </div>
         </aside>
 
@@ -508,7 +510,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                   selectedSubject !== 'ALL' ? selectedSubject : undefined,
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               Add {EXAM_TEST_TYPE_SHORT[activeAddType]} Paper
@@ -551,8 +553,8 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
             fullBuiltInPaper &&
             realSections.length > 0 && (
               <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
+                <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="min-w-0">
                     <h3 className="text-sm font-semibold text-slate-900">
                       {fullBuiltInPaper.title.replace(/\s*\(Full 200 Qs\)\s*/i, '')} — Subject Sectional Tests
                     </h3>
@@ -561,7 +563,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                       {fullBuiltInPaper.setCode ?? 'Paper'}.
                     </p>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
                     {fullBuiltInPapers.length > 1 && (
                       <select
                         value={fullBuiltInPaper.id}
@@ -570,7 +572,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                           setSelectedSectionalPaperId(e.target.value);
                           setSelectedSubject('ALL');
                         }}
-                        className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        className="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600 max-w-full min-w-0 flex-1 sm:flex-none"
                       >
                         {fullBuiltInPapers.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -618,7 +620,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
           {/* Saved Papers for This Exam */}
           {filteredPapers.length === 0 ? (
             !(selectedTestType === 'sectional' && fullBuiltInPaper) && (
-              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 sm:p-10 text-center">
+              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 sm:p-10 text-center">
                 <div className="w-10 h-10 rounded-lg bg-slate-100 text-slate-600 mx-auto flex items-center justify-center">
                   {selectedTestType === 'chapter' ? (
                     <BookOpen className="w-5 h-5" />
@@ -696,7 +698,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                 return (
                   <article
                     key={paper.id}
-                    className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between transition-colors hover:border-slate-300"
+                    className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 flex flex-col justify-between transition-colors hover:border-slate-300"
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -730,7 +732,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                         {paper.description || 'Custom mock test paper configured in ExamBench.'}
                       </p>
 
-                      <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-4 text-xs">
+                      <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 sm:gap-4 text-xs">
                         <div>
                           <span className="text-slate-500 block">Marking</span>
                           <span className="mt-0.5 block font-mono tabular-nums font-medium text-slate-900">
@@ -757,7 +759,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                         <button
                           onClick={() => onStartExam(paper)}
                           disabled={paper.questions.length === 0}
-                          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                         >
                           <Play className="w-3.5 h-3.5" aria-hidden="true" />
                           Start Mock Test
@@ -846,7 +848,7 @@ export const ExamCategoryPageView: React.FC<ExamCategoryPageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenAttemptedExams(category)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
                   Open Attempted Exams

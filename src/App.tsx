@@ -739,9 +739,9 @@ export default function App() {
         onOpenAuth={handleOpenAuth}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col overflow-x-clip">
         {/* Compact mobile top bar */}
-        <header className="no-print lg:hidden sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-3">
+        <header className="no-print lg:hidden sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -783,12 +783,12 @@ export default function App() {
 
         {/* Brief sync notice toast */}
         {syncNotice && (
-          <div className="no-print bg-emerald-50 border-b border-emerald-200 px-6 py-2 text-center text-xs font-medium text-emerald-900">
+          <div className="no-print bg-emerald-50 border-b border-emerald-200 px-4 sm:px-6 py-2 text-center text-xs font-medium text-emerald-900">
             {syncNotice}
           </div>
         )}
 
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
         {view === 'papers' && (
           <PapersHubView
             papers={papers}
@@ -970,7 +970,7 @@ export default function App() {
               onBackToPapers={() => handleOpenAttemptedExams('all')}
             />
           ) : (
-            <div className="mx-auto max-w-[1200px] px-6 py-20 text-center">
+            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-16 sm:py-20 text-center">
               <h1 className="text-xl font-bold text-slate-900">No analysis report yet</h1>
               <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
                 Finish a mock test to view your subject-wise scorecard, strong areas, weak topics,
@@ -1005,7 +1005,7 @@ export default function App() {
 
       {/* Quiet minimal footer */}
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
-        <div className="mx-auto max-w-[1200px] px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
           <span>ExamBench · Computer-based mock testing &amp; diagnostic analysis</span>
           <span>Progress, attempts, and rankings sync securely with your account.</span>
         </div>

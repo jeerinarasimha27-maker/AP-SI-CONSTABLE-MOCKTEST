@@ -363,7 +363,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
   };
 
   return (
-    <main className="mx-auto max-w-[1200px] px-4 sm:px-6 py-8">
+    <main className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 sm:py-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
@@ -388,7 +388,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
         </div>
 
         {isDeveloper && (
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => handleOpenCreate('reel')}
@@ -447,7 +447,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
         <div
           role="tablist"
           aria-label="Filter by format"
-          className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200 self-start"
+          className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200 self-start max-w-full overflow-x-auto"
         >
           {(
             [
@@ -465,7 +465,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
                 type="button"
                 aria-selected={active}
                 onClick={() => setFormatFilter(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -484,8 +484,8 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="relative flex-1 sm:flex-initial min-w-[200px]">
+        <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+          <div className="relative w-full sm:w-auto sm:flex-initial sm:min-w-[200px]">
             <Search
               className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
@@ -504,7 +504,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
             value={examFilter}
             onChange={(e) => setExamFilter(e.target.value as 'all-exams' | VideoExamScope)}
             aria-label="Filter by exam"
-            className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="flex-1 sm:flex-none min-w-0 max-w-full px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
           >
             <option value="all-exams">All Exams</option>
             {VIDEO_EXAM_OPTIONS.map((opt) => (
@@ -519,7 +519,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
               value={subjectFilter}
               onChange={(e) => setSubjectFilter(e.target.value)}
               aria-label="Filter by subject"
-              className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="flex-1 sm:flex-none min-w-0 max-w-full px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
             >
               <option value="all">All Subjects</option>
               {availableSubjects.map((subj) => (
@@ -561,7 +561,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
         </div>
       ) : filteredLessons.length === 0 ? (
         /* Empty state */
-        <div className="mt-10 bg-white border border-slate-200 rounded-xl px-6 py-16 text-center">
+        <div className="mt-10 bg-white border border-slate-200 rounded-xl px-4 sm:px-6 py-12 sm:py-16 text-center">
           <div className="mx-auto w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500">
             {formatFilter === 'reel' ? (
               <Film className="w-6 h-6" aria-hidden="true" />
@@ -625,7 +625,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
                 {reelItems.map((reel) => {
                   const hasThumb =
                     isSafeHttpsImage(reel.thumbnailUrl) && !brokenThumbs[reel.id];
@@ -681,7 +681,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
                           </span>
                         )}
 
-                        <div className="absolute bottom-2.5 left-2.5 right-14">
+                        <div className="absolute bottom-2.5 left-2.5 right-12 sm:right-14">
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-200 truncate">
                             {reel.subject || getExamScopeLabel(reel.examCategory)}
                           </p>

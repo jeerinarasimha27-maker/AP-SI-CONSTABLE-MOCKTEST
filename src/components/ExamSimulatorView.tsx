@@ -452,10 +452,10 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FA]">
+    <div className="min-h-dvh flex flex-col bg-[#F7F8FA]">
       {/* Compact Top Exam Bar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 lg:px-6 h-14 flex items-center justify-between gap-4">
-        <div className="min-w-0 flex items-center gap-3">
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-4 lg:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="min-w-0 flex items-center gap-2 sm:gap-3">
           <button
             onClick={onExitWithoutSubmit}
             className="text-sm font-bold text-slate-900 tracking-tight whitespace-nowrap shrink-0 hover:text-blue-700"
@@ -475,9 +475,9 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <div
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-sm font-semibold tabular-nums border ${
+            className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-md font-mono text-xs sm:text-sm font-semibold tabular-nums border ${
               timerUrgent
                 ? 'bg-red-50 text-red-800 border-red-300'
                 : timerWarn
@@ -537,7 +537,7 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
       {/* Section Tabs Bar */}
       <nav
         aria-label="Exam sections"
-        className="bg-white border-b border-slate-200 px-4 lg:px-6 overflow-x-auto"
+        className="bg-white border-b border-slate-200 px-3 sm:px-4 lg:px-6 overflow-x-auto"
       >
         <div className="flex items-center gap-1 py-2">
           {sections.map((sec) => {
@@ -572,9 +572,9 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
       <div className="flex-1 flex min-h-0">
         {/* Left Question Sheet */}
         <main className="flex-1 flex flex-col min-w-0">
-          <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
+          <div className="flex-1 overflow-y-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
             {session.isPaused ? (
-              <div className="max-w-lg mx-auto mt-16 rounded-xl border border-slate-200 bg-white p-8 text-center">
+              <div className="max-w-lg mx-auto mt-10 sm:mt-16 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 text-center">
                 <Pause className="w-7 h-7 text-slate-400 mx-auto" aria-hidden="true" />
                 <h2 className="mt-3 text-lg font-bold text-slate-900">Exam paused</h2>
                 <p className="mt-2 text-sm text-slate-600">
@@ -590,7 +590,7 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="mx-auto max-w-[780px] rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="mx-auto max-w-[780px] rounded-xl border border-slate-200 bg-white p-4 sm:p-6 lg:p-8">
                 {/* Metadata Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -620,12 +620,12 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
                 </div>
 
                 {/* Question Stem */}
-                <div className="mt-6 text-[16px] sm:text-[17px] leading-[1.7] text-slate-900 whitespace-pre-line font-normal">
+                <div className="mt-5 sm:mt-6 text-[15px] sm:text-[17px] leading-[1.7] text-slate-900 whitespace-pre-line break-words font-normal">
                   {currentQuestion.text}
                 </div>
 
                 {currentQuestion.hasDiagram && (
-                  <div>
+                  <div className="max-w-full overflow-x-auto">
                     <QuestionDiagram
                       questionId={currentQuestion.id}
                       questionNumber={currentQuestion.questionNumber}
@@ -666,14 +666,14 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
                         >
                           {isSelected ? <Check className="w-4 h-4" /> : OPT_LABELS[displayIdx]}
                         </span>
-                        <span className="text-[15px] leading-relaxed pt-0.5">{optText}</span>
+                        <span className="text-[14px] sm:text-[15px] leading-relaxed pt-0.5 break-words min-w-0 flex-1">{optText}</span>
                       </button>
                     );
                   })}
                 </div>
 
                 {/* Keyboard shortcuts hint */}
-                <p className="mt-6 text-xs text-slate-400">
+                <p className="hidden sm:block mt-6 text-xs text-slate-400">
                   Shortcuts: Keys <span className="font-mono">1–4</span> select option ·{' '}
                   <span className="font-mono">← / →</span> navigate ·{' '}
                   <span className="font-mono">M</span> mark & next ·{' '}
@@ -684,15 +684,20 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
           </div>
 
           {/* Bottom Exam Action Bar */}
-          <footer className="sticky bottom-0 z-20 bg-white border-t border-slate-200 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <footer className="sticky bottom-0 z-20 bg-white border-t border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleMarkAndNext}
                 disabled={session.isPaused}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-violet-800 bg-violet-50 border border-violet-200 hover:bg-violet-100 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-medium text-violet-800 bg-violet-50 border border-violet-200 hover:bg-violet-100 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
               >
-                <Flag className="w-3.5 h-3.5" aria-hidden="true" />
-                {currentResp?.markedForReview ? 'Unmark & Next' : 'Mark for Review & Next'}
+                <Flag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="sm:hidden">
+                  {currentResp?.markedForReview ? 'Unmark & Next' : 'Mark & Next'}
+                </span>
+                <span className="hidden sm:inline">
+                  {currentResp?.markedForReview ? 'Unmark & Next' : 'Mark for Review & Next'}
+                </span>
               </button>
               <button
                 onClick={clearResponse}
@@ -701,9 +706,9 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
                   currentResp?.selectedOptionIndex === null ||
                   currentResp?.selectedOptionIndex === undefined
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
               >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Clear
               </button>
             </div>
@@ -712,24 +717,24 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
               <button
                 onClick={() => goToIndex(currentIdx - 1)}
                 disabled={currentIdx === 0 || session.isPaused}
-                className="inline-flex items-center gap-1 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 rounded-lg transition-colors whitespace-nowrap"
               >
-                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                 Previous
               </button>
               {currentIdx < orderedQuestions.length - 1 ? (
                 <button
                   onClick={() => goToIndex(currentIdx + 1)}
                   disabled={session.isPaused}
-                  className="inline-flex items-center gap-1 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                 >
                   Save & Next
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
               ) : (
                 <button
                   onClick={() => setShowSubmitModal(true)}
-                  className="inline-flex items-center gap-1 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap"
                 >
                   Review & Submit
                 </button>
@@ -746,8 +751,13 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
 
       {/* Mobile Palette Overlay */}
       {showPaletteMobile && (
-        <div className="fixed inset-0 z-50 lg:hidden flex justify-end bg-slate-900/40">
-          <div className="w-[300px] max-w-[90vw] bg-white h-full shadow-xl">
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex justify-end bg-slate-900/40"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowPaletteMobile(false);
+          }}
+        >
+          <div className="w-[300px] max-w-[90vw] bg-white h-dvh pb-[env(safe-area-inset-bottom)] shadow-xl">
             {renderPaletteContent()}
           </div>
         </div>
@@ -760,7 +770,7 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="submit-modal-title"
-            className="w-full max-w-md rounded-xl bg-white border border-slate-200 p-6 shadow-xl"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl bg-white border border-slate-200 p-5 sm:p-6 shadow-xl"
           >
             <h2 id="submit-modal-title" className="text-lg font-bold text-slate-900">
               Submit mock test?
@@ -797,10 +807,10 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
               </div>
             </div>
 
-            <div className="mt-6 flex justify-end gap-2">
+            <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
               <button
                 onClick={() => setShowSubmitModal(false)}
-                className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
               >
                 Continue Test
               </button>
@@ -809,7 +819,7 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
                   setShowSubmitModal(false);
                   onSubmitExam(session);
                 }}
-                className="px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
               >
                 Confirm Submit
               </button>
@@ -824,13 +834,13 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
           <div
             role="dialog"
             aria-modal="true"
-            className="w-full max-w-lg rounded-xl bg-white border border-slate-200 p-6 shadow-xl"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-xl bg-white border border-slate-200 p-5 sm:p-6 shadow-xl"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h2 className="text-lg font-bold text-slate-900">Exam Pattern & Instructions</h2>
               <button
                 onClick={() => setShowInstructions(false)}
-                className="p-1 text-slate-500 hover:text-slate-900"
+                className="p-1.5 text-slate-500 hover:text-slate-900 rounded-md"
                 aria-label="Close instructions"
               >
                 <X className="w-4 h-4" />
@@ -838,7 +848,7 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
             </div>
             <div className="mt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
               <p>{paper.pattern.instructions}</p>
-              <div className="grid grid-cols-3 gap-3 pt-2 font-mono text-xs tabular-nums">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 pt-2 font-mono text-xs tabular-nums">
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                   <span className="text-slate-500 font-sans block">Duration</span>
                   <span className="text-slate-900 font-semibold">{paper.pattern.durationMinutes} min</span>

@@ -117,7 +117,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
   if (!authReady) {
     return (
-      <div className="mx-auto max-w-[1200px] px-6 py-20 text-center text-sm text-slate-500">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-16 sm:py-20 text-center text-sm text-slate-500">
         Loading rankings…
       </div>
     );
@@ -125,8 +125,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
   if (!currentUserId) {
     return (
-      <div className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="max-w-lg mx-auto rounded-xl border border-slate-200 bg-white p-8 text-center">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-12 sm:py-16">
+        <div className="max-w-lg mx-auto rounded-xl border border-slate-200 bg-white p-6 sm:p-8 text-center">
           <Lock className="w-7 h-7 text-blue-700 mx-auto" aria-hidden="true" />
           <h1 className="mt-3 text-xl font-bold text-slate-900">Sign in to view mock test ranks</h1>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -146,7 +146,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   }
 
   return (
-    <div className="mx-auto max-w-[1200px] px-6 py-10">
+    <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-6 sm:py-10">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
@@ -162,13 +162,13 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
           {papers.length > 1 && (
             <select
               value={activePaperId}
               onChange={(e) => onSelectPaperId(e.target.value)}
               aria-label="Select mock test paper"
-              className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white max-w-[260px] truncate"
+              className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white w-full sm:w-auto sm:max-w-[260px] truncate"
             >
               {papers.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -190,7 +190,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       </div>
 
       {/* KPI Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-7 border-b border-slate-200">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-5 sm:py-7 border-b border-slate-200">
         <div>
           <span className="text-xs font-medium text-slate-500">
             {viewMode === 'best' ? 'Ranked Candidates' : 'Total Attempts'}
@@ -221,7 +221,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
       {/* Filter Toolbar */}
       <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg max-w-full overflow-x-auto w-fit">
           <button
             type="button"
             onClick={() => setViewMode('best')}
@@ -283,7 +283,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
                 <tr>
                   <th className="px-4 py-3 w-20">Rank</th>
@@ -391,7 +391,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           onClick={() => setInspectedEntry(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-6"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
@@ -453,7 +453,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                 Subject-wise Scorecard
               </h3>
               <div className="overflow-x-auto rounded-lg border border-slate-200">
-                <table className="w-full text-left text-xs">
+                <table className="w-full min-w-[460px] text-left text-xs">
                   <thead className="bg-slate-50 border-b border-slate-200 font-semibold text-slate-600">
                     <tr>
                       <th className="px-3 py-2.5">Subject</th>

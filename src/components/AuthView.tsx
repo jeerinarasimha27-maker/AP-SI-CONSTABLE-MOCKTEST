@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { signInWithPopup, signOut } from 'firebase/auth';
 import { ArrowLeft, CheckCircle2, Loader2, LogOut, ShieldCheck, Trophy, UserCheck } from 'lucide-react';
@@ -42,6 +42,16 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (profile) {
+      setDisplayName(profile.displayName || user?.displayName || '');
+      setRollNumber(profile.rollNumber || '');
+      setTargetNote(profile.targetNote || 'AP SI Prelims 2026');
+    } else if (user?.displayName) {
+      setDisplayName((prev) => prev || user.displayName!.slice(0, NAME_MAX));
+    }
+  }, [profile, user]);
+
   const handleGoogleAuth = async () => {
     setAuthError(null);
     setSigningIn(true);
@@ -56,6 +66,16 @@ export const AuthView: React.FC<AuthViewProps> = ({
         setAuthError('Sign-in popup was closed before completing.');
       } else if (code === 'auth/popup-blocked') {
         setAuthError('Browser blocked the sign-in popup. Allow popups for this site and try again.');
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `This domain (${window.location.hostname}) is not authorized in Firebase Authentication. Add it under Firebase Console → Authentication → Settings → Authorized domains.`,
+        );
+      } else if (code === 'auth/operation-not-allowed') {
+        setAuthError(
+          'Google sign-in is disabled in Firebase Console. Enable Google under Authentication → Sign-in method.',
+        );
+      } else if (code === 'auth/network-request-failed') {
+        setAuthError('Network error while contacting Google sign-in. Check your connection and try again.');
       } else {
         setAuthError(err instanceof Error ? err.message : 'Unable to sign in. Please try again.');
       }
@@ -90,7 +110,16 @@ export const AuthView: React.FC<AuthViewProps> = ({
       });
       onProfileSaved(saved);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Could not save your profile.');
+      let readable = 'Could not save your profile. Please try again.';
+      if (err instanceof Error) {
+        try {
+          const parsed = JSON.parse(err.message) as { error?: string };
+          readable = parsed.error || err.message;
+        } catch {
+          readable = err.message;
+        }
+      }
+      setFormError(readable);
     } finally {
       setSaving(false);
     }
@@ -101,7 +130,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-[1000px] px-6 py-10">
+    <div className="mx-auto max-w-[1000px] px-4 sm:px-6 py-6 sm:py-10">
       <button
         onClick={onCancel}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 mb-6"
@@ -144,7 +173,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         </div>
 
         {/* Right form card */}
-        <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-5 sm:p-8">
           {!user ? (
             <div>
               <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit mb-6">
@@ -214,7 +243,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             </div>
           ) : (
             <form onSubmit={handleSaveProfile} className="space-y-5">
-              <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
+              <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-100">
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-slate-500">Signed in account</p>
                   <p className="text-sm font-semibold text-slate-900 truncate">{user.email}</p>
@@ -295,18 +324,18 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 pt-2">
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
+                  className="w-full sm:w-auto px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg"
                 >
                   {saving && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                   {profile ? 'Update Profile' : 'Complete Registration'}

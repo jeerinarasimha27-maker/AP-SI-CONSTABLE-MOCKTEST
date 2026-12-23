@@ -178,7 +178,8 @@ export async function saveUserProfile(params: {
 
   try {
     const ref = doc(db, 'users', safeUid);
-    if (params.isNew) {
+    const existingSnap = await getDoc(ref);
+    if (!existingSnap.exists()) {
       await setDoc(ref, {
         uid: safeUid,
         displayName,

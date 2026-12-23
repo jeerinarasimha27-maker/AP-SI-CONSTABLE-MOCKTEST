@@ -65,7 +65,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
         type="button"
         onClick={onClose}
         aria-label="Close player"
-        className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 p-2 rounded-full bg-slate-900/70 sm:bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <X className="w-5 h-5" aria-hidden="true" />
       </button>
@@ -95,8 +95,8 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
 
       {isReel ? (
         /* Vertical Reel Player Layout */
-        <div className="w-full max-w-[400px] max-h-[92vh] flex flex-col bg-slate-950 rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-          <div className="relative w-full aspect-[9/16] max-h-[68vh] bg-black">
+        <div className="w-full max-w-[400px] max-h-[92dvh] flex flex-col bg-slate-950 rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+          <div className="relative w-full aspect-[9/16] max-h-[64dvh] bg-black">
             {media?.embedUrl ? (
               <iframe
                 key={lesson.id}
@@ -167,7 +167,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
         </div>
       ) : (
         /* Widescreen 16:9 Lesson Player Layout */
-        <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-slate-900 rounded-2xl border border-white/15 shadow-2xl">
+        <div className="w-full max-w-4xl max-h-[92dvh] overflow-y-auto bg-slate-900 rounded-2xl border border-white/15 shadow-2xl">
           <div className="relative w-full aspect-video bg-black">
             {media?.embedUrl ? (
               <iframe

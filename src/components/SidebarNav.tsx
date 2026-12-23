@@ -48,7 +48,7 @@ const NavItem: React.FC<NavItemProps> = ({ label, icon: Icon, active, badge, onC
   <button
     type="button"
     onClick={onClick}
-    className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors text-left ${
+    className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 lg:py-2 rounded-lg text-sm transition-colors text-left ${
       active
         ? 'bg-blue-50 text-blue-700 font-semibold'
         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 font-medium'
@@ -114,9 +114,9 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close menu"
-          className="lg:hidden p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg"
+          className="lg:hidden p-2 -mr-1 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg"
         >
-          <X className="w-4 h-4" aria-hidden="true" />
+          <X className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
 
@@ -211,7 +211,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
       </nav>
 
       {/* Bottom account section */}
-      <div className="p-3 border-t border-slate-100 shrink-0">
+      <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-100 shrink-0">
         {isSignedIn ? (
           <button
             type="button"
@@ -244,7 +244,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   return (
     <>
       {/* Desktop persistent left sidebar */}
-      <aside className="no-print hidden lg:block w-[240px] shrink-0 sticky top-0 h-screen">
+      <aside className="no-print hidden lg:block w-[240px] shrink-0 sticky top-0 h-dvh">
         {content}
       </aside>
 
@@ -256,7 +256,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-[264px] max-w-[82vw] h-full shadow-xl">
+          <aside className="relative z-10 w-[264px] max-w-[82vw] h-dvh shadow-xl">
             {content}
           </aside>
         </div>

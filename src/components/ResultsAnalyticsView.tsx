@@ -227,7 +227,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
   const missedTotal = analytics.incorrect + analytics.unattempted;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-6 py-8">
+    <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 sm:py-8">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
@@ -286,7 +286,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
           )}
         </div>
 
-        <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+        <div className="no-print flex flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
           {allAttempts.length > 1 && (
             <select
               value={attempt.id}
@@ -295,7 +295,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                 if (found) onSelectAttempt(found);
               }}
               aria-label="Switch attempt"
-              className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white max-w-[200px] truncate"
+              className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white w-full sm:w-auto sm:max-w-[200px] truncate"
             >
               {allAttempts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -341,7 +341,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
       </div>
 
       {/* Executive KPI Strip */}
-      <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 py-7 border-b border-slate-200">
+      <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 py-5 sm:py-7 border-b border-slate-200">
         <div>
           <span className="text-xs font-medium text-slate-500">Net Score</span>
           <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-900">
@@ -402,7 +402,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
       </section>
 
       {/* Tabs */}
-      <div className="no-print mt-6 flex items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+      <div className="no-print mt-6 flex items-center gap-1 p-1 bg-slate-100 rounded-lg max-w-full overflow-x-auto w-fit">
         {(
           [
             { id: 'scorecard', label: 'Subject Scorecard' },
@@ -435,7 +435,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
         <div className="mt-8 space-y-8">
           {/* Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-8 rounded-xl border border-slate-200 bg-white p-6">
+            <div className="lg:col-span-8 rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
               <h2 className="text-base font-semibold text-slate-900">
                 Subject-wise Accuracy (%)
               </h2>
@@ -483,7 +483,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+            <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 flex flex-col justify-between">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">Response Breakdown</h2>
                 <p className="mt-0.5 text-xs text-slate-500">
@@ -542,7 +542,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
 
           {/* Subject Scorecard Table */}
           <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+            <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
                   Subject-wise Detailed Scorecard
@@ -553,7 +553,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
               </div>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full min-w-[700px] text-left text-sm">
                 <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
                   <tr>
                     <th className="px-4 py-3">Subject / Section</th>
@@ -658,7 +658,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
         <div className="mt-8 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             {/* Strong Areas */}
-            <section className="rounded-xl border border-emerald-200 bg-white p-6">
+            <section className="rounded-xl border border-emerald-200 bg-white p-4 sm:p-6">
               <div className="flex items-center gap-2 text-emerald-800">
                 <TrendingUp className="w-5 h-5" aria-hidden="true" />
                 <h2 className="text-base font-bold">
@@ -699,7 +699,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
             </section>
 
             {/* Weak Areas */}
-            <section className="rounded-xl border border-red-200 bg-white p-6">
+            <section className="rounded-xl border border-red-200 bg-white p-4 sm:p-6">
               <div className="flex items-center gap-2 text-red-800">
                 <AlertTriangle className="w-5 h-5" aria-hidden="true" />
                 <h2 className="text-base font-bold">
@@ -744,7 +744,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
 
           {/* Priority Fix Table + Time Traps */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <section className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6">
+            <section className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
               <h2 className="text-base font-bold text-slate-900">
                 Highest-Impact Revision Priorities
               </h2>
@@ -753,7 +753,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                 topics first.
               </p>
               <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-left text-sm">
+                <table className="w-full min-w-[440px] text-left text-sm">
                   <thead className="border-b border-slate-200 text-xs font-semibold text-slate-500">
                     <tr>
                       <th className="py-2 pr-3">Topic</th>
@@ -792,7 +792,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
               </div>
             </section>
 
-            <section className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-6">
+            <section className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
               <div className="flex items-center gap-2 text-amber-800">
                 <Clock className="w-4 h-4" aria-hidden="true" />
                 <h2 className="text-base font-bold text-slate-900">Time Traps</h2>
@@ -854,7 +854,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
         <div className="mt-8">
           {/* Filter Controls */}
           <div className="no-print flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
+            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg max-w-full overflow-x-auto">
               {(
                 [
                   { id: 'incorrect', label: `Wrong (${analytics.incorrect})` },
@@ -868,7 +868,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                 <button
                   key={f.id}
                   onClick={() => setMistakeFilter(f.id)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     mistakeFilter === f.id
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
@@ -879,12 +879,12 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
               <select
                 value={sectionFilter}
                 onChange={(e) => setSectionFilter(e.target.value)}
                 aria-label="Filter mistakes by section"
-                className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white"
+                className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white w-full sm:w-auto max-w-full"
               >
                 <option value="ALL">All Sections</option>
                 {analytics.sections.map((s) => (
@@ -894,7 +894,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                 ))}
               </select>
 
-              <div className="relative">
+              <div className="relative w-full sm:w-auto">
                 <Search
                   className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
@@ -904,7 +904,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search question or topic…"
-                  className="pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-300 bg-white w-52 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-300 bg-white w-full sm:w-52 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
             </div>
@@ -933,7 +933,7 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                 return (
                   <article
                     key={q.id}
-                    className="print-break-inside-avoid rounded-xl border border-slate-200 bg-white p-6"
+                    className="print-break-inside-avoid rounded-xl border border-slate-200 bg-white p-4 sm:p-6"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -981,12 +981,12 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                       </div>
                     </div>
 
-                    <p className="mt-4 text-[15px] leading-relaxed text-slate-900 whitespace-pre-line">
+                    <p className="mt-4 text-[15px] leading-relaxed text-slate-900 whitespace-pre-line break-words">
                       {q.text}
                     </p>
 
                     {q.hasDiagram && (
-                      <div>
+                      <div className="max-w-full overflow-x-auto">
                         <QuestionDiagram questionId={q.id} questionNumber={q.questionNumber} />
                       </div>
                     )}
@@ -1007,9 +1007,9 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
                         return (
                           <div
                             key={idx}
-                            className={`px-3.5 py-2.5 rounded-lg border text-sm flex items-start justify-between gap-2 ${cls}`}
+                            className={`px-3.5 py-2.5 rounded-lg border text-sm flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 ${cls}`}
                           >
-                            <span>
+                            <span className="min-w-0 break-words">
                               <span className="font-mono font-semibold mr-2">
                                 {OPT_LABELS[idx]}.
                               </span>

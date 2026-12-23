@@ -165,7 +165,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
   ];
 
   return (
-    <main className="mx-auto max-w-[1200px] px-6 py-8">
+    <main className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 sm:py-8">
       {/* Three-Slide Editorial Hero Carousel */}
       <HeroCarousel
         totalPapers={papers.length}
@@ -206,7 +206,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-2 shrink-0 w-full sm:w-auto">
             <button
               onClick={onDiscardSession}
               className="px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-100 rounded-lg transition-colors"
@@ -243,7 +243,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
               }}
               role="button"
               tabIndex={0}
-              className={`group text-left bg-white border ${box.accentBorder} ${box.hoverBorder} rounded-2xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-6 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2`}
+              className={`group text-left bg-white border ${box.accentBorder} ${box.hoverBorder} rounded-2xl p-4 sm:p-6 transition-all cursor-pointer flex flex-col justify-between gap-5 sm:gap-6 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2`}
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -318,7 +318,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <span className="text-xs font-medium text-slate-500">
                   Dedicated {box.title} workspace
                 </span>
@@ -328,7 +328,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
                     e.stopPropagation();
                     onOpenExamPage(box.id, 'all');
                   }}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors ${box.ctaClass}`}
+                  className={`inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors ${box.ctaClass}`}
                 >
                   {box.ctaLabel}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -340,7 +340,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
       </section>
 
       {/* Summary Strip */}
-      <section className="mt-7 grid grid-cols-2 md:grid-cols-5 gap-4">
+      <section className="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Total Saved Papers</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
@@ -365,7 +365,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
             {countsByCategory['tg-police'].total}
           </p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-4">
+        <div className="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Question Bank Total</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
             {totalQuestions}

@@ -100,7 +100,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
 
   if (!paper) {
     return (
-      <div className="mx-auto max-w-[1200px] px-6 py-16 text-center text-sm text-slate-600">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-12 sm:py-16 text-center text-sm text-slate-600">
         No question papers available yet.
       </div>
     );
@@ -108,8 +108,8 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
 
   if (!isPaperUnlocked) {
     return (
-      <div className="mx-auto max-w-[760px] px-6 py-16">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 text-center">
+      <div className="mx-auto max-w-[760px] px-4 sm:px-6 py-12 sm:py-16">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 text-center">
           <div className="mx-auto w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
             <Lock className="w-5 h-5" aria-hidden="true" />
           </div>
@@ -148,7 +148,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
   }
 
   return (
-    <div className="mx-auto max-w-[1200px] px-6 py-8">
+    <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 sm:py-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
           {onBackToResults && (
@@ -182,7 +182,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
           {papers.length > 1 && (
             <select
               value={paper.id}
@@ -192,7 +192,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
                 setSearchQuery('');
               }}
               aria-label="Choose paper"
-              className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white max-w-[260px] truncate"
+              className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white w-full sm:w-auto sm:max-w-[260px] truncate"
             >
               {papers.map((p) => {
                 const unlocked = unlockedSet.has(p.id);
@@ -210,12 +210,12 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
 
       {/* Filters */}
       <div className="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
           <select
             value={sectionFilter}
             onChange={(e) => setSectionFilter(e.target.value)}
             aria-label="Filter by section"
-            className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white"
+            className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white w-full sm:w-auto max-w-full"
           >
             <option value="ALL">All Sections ({paper.questions.length})</option>
             {sections.map((s) => (
@@ -229,7 +229,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
             value={difficultyFilter}
             onChange={(e) => setDifficultyFilter(e.target.value)}
             aria-label="Filter by difficulty"
-            className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white"
+            className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white w-full sm:w-auto max-w-full"
           >
             <option value="ALL">All Difficulties</option>
             <option value="Easy">Easy</option>
@@ -254,7 +254,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
       </div>
 
       {/* Quick Answer Key Matrix */}
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
           <BookOpen className="w-4 h-4 text-blue-700" aria-hidden="true" />
           Quick Answer Key ({filtered.length} shown)
@@ -285,7 +285,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
             <article
               key={q.id}
               id={`sol-q-${q.questionNumber}`}
-              className="rounded-xl border border-slate-200 bg-white p-6 scroll-mt-20"
+              className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 scroll-mt-20"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs text-slate-500">
                 <div className="flex flex-wrap items-center gap-2">
@@ -305,12 +305,12 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
                 </span>
               </div>
 
-              <p className="mt-4 text-[15px] leading-relaxed text-slate-900 whitespace-pre-line">
+              <p className="mt-4 text-[15px] leading-relaxed text-slate-900 whitespace-pre-line break-words">
                 {q.text}
               </p>
 
               {q.hasDiagram && (
-                <div>
+                <div className="max-w-full overflow-x-auto">
                   <QuestionDiagram questionId={q.id} questionNumber={q.questionNumber} />
                 </div>
               )}
@@ -321,7 +321,7 @@ export const SolutionsPageView: React.FC<SolutionsPageViewProps> = ({
                   return (
                     <div
                       key={idx}
-                      className={`px-3.5 py-2.5 rounded-lg border text-sm ${
+                      className={`px-3.5 py-2.5 rounded-lg border text-sm break-words ${
                         isCorrect
                           ? 'border-emerald-300 bg-emerald-50 text-emerald-950 font-medium'
                           : 'border-slate-200 bg-white text-slate-700'

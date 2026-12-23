@@ -259,7 +259,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       className="relative overflow-hidden rounded-2xl bg-slate-950 text-white shadow-sm ring-1 ring-slate-900/10"
     >
       {/* Stacked Slides */}
-      <div className="relative min-h-[340px] sm:min-h-[372px] lg:min-h-[396px] flex flex-col">
+      <div className="relative min-h-[420px] sm:min-h-[388px] lg:min-h-[404px] flex flex-col">
         {slides.map((slide, idx) => {
           const isActive = idx === activeIndex;
           const isImgFailed = Boolean(failedImages[slide.id]);
@@ -302,11 +302,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 )}
                 {/* Measured Scrim for WCAG AA contrast on left-aligned copy */}
                 <div className={`absolute inset-0 ${slide.scrimClass}`} />
+                <div className="absolute inset-0 bg-slate-950/35 sm:hidden" />
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 to-transparent" />
               </div>
 
               {/* Slide Copy & Actions */}
-              <div className="relative z-10 px-6 sm:px-10 lg:px-12 pt-8 pb-20 sm:pb-24 max-w-[680px]">
+              <div className="relative z-10 px-5 sm:px-10 lg:px-12 pt-7 sm:pt-8 pb-24 sm:pb-24 max-w-[680px]">
                 <p
                   className={`text-xs font-semibold uppercase tracking-[0.14em] ${slide.kickerColor}`}
                 >
@@ -314,11 +315,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 </p>
 
                 {idx === 0 ? (
-                  <h1 className="mt-3 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-tight text-white text-balance">
+                  <h1 className="mt-3 text-[clamp(1.5rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-tight text-white text-balance">
                     {slide.headline}
                   </h1>
                 ) : (
-                  <h2 className="mt-3 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-tight text-white text-balance">
+                  <h2 className="mt-3 text-[clamp(1.5rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-tight text-white text-balance">
                     {slide.headline}
                   </h2>
                 )}
@@ -327,12 +328,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   {slide.description}
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     tabIndex={isActive ? 0 : -1}
                     onClick={slide.onPrimary}
-                    className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${slide.primaryClass}`}
+                    className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${slide.primaryClass}`}
                   >
                     {slide.primaryLabel}
                     {renderPrimaryIcon(slide.primaryIcon)}
@@ -342,7 +343,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     type="button"
                     tabIndex={isActive ? 0 : -1}
                     onClick={slide.onSecondary}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 ring-1 ring-white/25 rounded-lg transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 ring-1 ring-white/25 rounded-lg transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                   >
                     {renderSecondaryIcon(slide.secondaryIcon)}
                     {slide.secondaryLabel}
@@ -355,12 +356,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
         {/* Bottom Editorial Selector & Controls Bar */}
         <div className="relative z-20 mt-auto border-t border-white/15 bg-slate-950/65 backdrop-blur-sm">
-          <div className="flex items-stretch justify-between gap-2 px-4 sm:px-8 lg:px-10">
+          <div className="flex items-stretch justify-between gap-1.5 sm:gap-2 px-3 sm:px-8 lg:px-10">
             {/* Slide Selector Tabs */}
             <div
               role="tablist"
               aria-label="Choose slide"
-              className="flex flex-1 items-stretch gap-3 sm:gap-6 min-w-0"
+              className="flex flex-1 items-stretch gap-2 sm:gap-6 min-w-0"
             >
               {slides.map((slide, idx) => {
                 const isActive = idx === activeIndex;
@@ -411,7 +412,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             </div>
 
             {/* Playback & Prev/Next Controls */}
-            <div className="flex items-center gap-1 shrink-0 py-2">
+            <div className="flex items-center gap-0.5 sm:gap-1 shrink-0 py-2">
               {!prefersReducedMotion && (
                 <button
                   type="button"

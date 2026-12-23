@@ -161,7 +161,7 @@ export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
   if (asset.kind === 'single') {
     return (
       <figure
-        className={`my-4 inline-flex flex-col items-center rounded-lg border border-slate-200 bg-white p-4 ${className}`}
+        className={`my-4 inline-flex max-w-full overflow-x-auto flex-col items-center rounded-lg border border-slate-200 bg-white p-3 sm:p-4 ${className}`}
       >
         <img
           src={asset.src}
@@ -177,7 +177,7 @@ export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
 
   return (
     <figure
-      className={`my-4 rounded-lg border border-slate-200 bg-white p-4 space-y-4 ${className}`}
+      className={`my-4 max-w-full overflow-x-auto rounded-lg border border-slate-200 bg-white p-3 sm:p-4 space-y-4 ${className}`}
     >
       {asset.stemSrc && (
         <div className="flex justify-center border-b border-slate-100 pb-3">

@@ -397,7 +397,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
 
   if (!authReady) {
     return (
-      <div className="mx-auto max-w-[1200px] px-6 py-20 text-center text-sm text-slate-500">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-16 sm:py-20 text-center text-sm text-slate-500">
         Loading study groups…
       </div>
     );
@@ -405,8 +405,8 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
 
   if (!currentUserId) {
     return (
-      <div className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="max-w-lg mx-auto rounded-xl border border-slate-200 bg-white p-8 text-center">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-12 sm:py-16">
+        <div className="max-w-lg mx-auto rounded-xl border border-slate-200 bg-white p-6 sm:p-8 text-center">
           <Lock className="w-7 h-7 text-blue-700 mx-auto" aria-hidden="true" />
           <h1 className="mt-3 text-xl font-bold text-slate-900">Sign in to join study groups</h1>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -461,7 +461,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100 max-h-[420px] overflow-y-auto">
+          <div className="divide-y divide-slate-100 max-h-[180px] lg:max-h-[420px] overflow-y-auto">
             {loadingGroups ? (
               <div className="p-5 text-xs text-slate-500 text-center">Loading your groups…</div>
             ) : groups.length === 0 ? (
@@ -498,9 +498,9 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
         </aside>
 
         {/* Main Chat Panel */}
-        <section className="lg:col-span-9 rounded-xl border border-slate-200 bg-white flex flex-col min-h-[620px] max-h-[78vh] overflow-hidden">
+        <section className="lg:col-span-9 rounded-xl border border-slate-200 bg-white flex flex-col min-h-[500px] h-[72dvh] lg:min-h-[620px] lg:h-[78dvh] overflow-hidden">
           {!activeGroup ? (
-            <div className="flex-1 flex flex-col items-center justify-center p-10 text-center">
+            <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-10 text-center">
               <MessageSquare className="w-8 h-8 text-slate-300" aria-hidden="true" />
               <h2 className="mt-3 text-lg font-bold text-slate-900">
                 Start a study group with your friends
@@ -548,7 +548,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={handleCopyInvite}
@@ -855,7 +855,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
                     value={msgKind}
                     onChange={(e) => setMsgKind(e.target.value as GroupMessageKind)}
                     aria-label="Message type"
-                    className="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-medium text-slate-800"
+                    className="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-medium text-slate-800 max-w-full"
                   >
                     <option value="doubt">Doubt</option>
                     <option value="answer">Written Answer</option>
@@ -865,7 +865,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     aria-label="Subject"
-                    className="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-700"
+                    className="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-700 max-w-full"
                   >
                     {STUDY_SUBJECTS.map((s) => (
                       <option key={s} value={s}>
@@ -879,7 +879,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
                     onChange={(e) => setQuestionRef(e.target.value)}
                     maxLength={QUESTION_REF_MAX}
                     placeholder="Q# (e.g. Q14)"
-                    className="w-28 px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-mono text-xs"
+                    className="flex-1 min-w-[96px] sm:flex-none sm:w-28 px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-mono text-xs"
                   />
                 </div>
 
@@ -938,7 +938,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
                       }
                     }}
                     placeholder="Ask a doubt or explain your written answer… (Enter to send)"
-                    className="flex-1 px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-white resize-none focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-white resize-none focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
 
                   <button
@@ -975,7 +975,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
           onClick={() => setModalMode('none')}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -1024,18 +1024,18 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
                   />
                 </div>
                 {modalError && <p className="text-xs text-red-700 font-medium">{modalError}</p>}
-                <div className="flex justify-end gap-2 pt-2">
+                <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
                   <button
                     type="button"
                     onClick={() => setModalMode('none')}
-                    className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
+                    className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={modalBusy}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg"
                   >
                     {modalBusy && <Loader2 className="w-4 h-4 animate-spin" />}
                     Create Group
@@ -1063,18 +1063,18 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
                   </p>
                 </div>
                 {modalError && <p className="text-xs text-red-700 font-medium">{modalError}</p>}
-                <div className="flex justify-end gap-2 pt-2">
+                <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
                   <button
                     type="button"
                     onClick={() => setModalMode('none')}
-                    className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
+                    className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={modalBusy}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg"
                   >
                     {modalBusy && <Loader2 className="w-4 h-4 animate-spin" />}
                     Join Group
@@ -1095,10 +1095,10 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
           onClick={() => setLightboxAtt(null)}
         >
           <div
-            className="max-w-4xl w-full max-h-[92vh] rounded-xl bg-white overflow-hidden flex flex-col"
+            className="max-w-4xl w-full max-h-[92dvh] rounded-xl bg-white overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-4">
+            <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-bold text-slate-900 truncate">{lightboxAtt.caption}</p>
                 <p className="text-xs text-slate-500">
@@ -1128,7 +1128,7 @@ export const StudyGroupsView: React.FC<StudyGroupsViewProps> = ({
               <img
                 src={lightboxAtt.att.dataUrl}
                 alt={lightboxAtt.att.fileName}
-                className="max-h-[76vh] w-auto object-contain rounded shadow-sm bg-white"
+                className="max-h-[76dvh] w-auto object-contain rounded shadow-sm bg-white"
               />
             </div>
           </div>
