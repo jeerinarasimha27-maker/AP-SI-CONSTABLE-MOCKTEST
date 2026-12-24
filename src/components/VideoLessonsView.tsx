@@ -27,6 +27,7 @@ import {
 } from '../lib/videosDb';
 import { getExamScopeLabel, isSafeMediaImageUrl, VIDEO_EXAM_OPTIONS } from '../lib/videoUtils';
 import { deleteUploadedMedia } from '../lib/videoUpload';
+import { BUILT_IN_VIDEO_LESSONS } from '../data/builtInVideos';
 import { DeveloperUploadModal } from './DeveloperUploadModal';
 import { VideoPlayerModal } from './VideoPlayerModal';
 
@@ -43,7 +44,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
   isDeveloper,
   onOpenAuth,
 }) => {
-  const [lessons, setLessons] = useState<VideoLesson[]>([]);
+  const [lessons, setLessons] = useState<VideoLesson[]>(BUILT_IN_VIDEO_LESSONS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -74,9 +75,15 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
     setError(null);
     try {
       const items = await listVideoLessons(isDeveloper);
-      setLessons(items);
+      const seen = new Set(items.map((item) => item.id));
+      const merged = [
+        ...items,
+        ...BUILT_IN_VIDEO_LESSONS.filter((item) => !seen.has(item.id)),
+      ].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      setLessons(merged);
     } catch (err) {
       console.error('Failed to load video lessons:', err);
+      setLessons(BUILT_IN_VIDEO_LESSONS);
       setError('Could not load video lessons right now. Please try again.');
     } finally {
       setLoading(false);
@@ -290,7 +297,7 @@ export const VideoLessonsView: React.FC<VideoLessonsViewProps> = ({
     searchQuery.trim().length > 0;
 
   const renderDevActions = (lesson: VideoLesson, compact = false) => {
-    if (!isDeveloper) return null;
+    if (!isDeveloper || lesson.isBuiltIn) return null;
     const isBusy = busyId === lesson.id;
     const isDeleting = pendingDeleteId === lesson.id;
 

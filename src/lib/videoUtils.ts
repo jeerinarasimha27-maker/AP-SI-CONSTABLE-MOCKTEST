@@ -13,6 +13,10 @@ export const VIDEO_UPLOADED_PATH_REGEX =
   /^\/api\/videos\/vid-[0-9]{10,16}-[a-f0-9]{16,32}\.(mp4|webm|mov|m4v|ogg)$/;
 export const THUMB_UPLOADED_PATH_REGEX =
   /^\/api\/thumbnails\/thm-[0-9]{10,16}-[a-f0-9]{16,32}\.(jpg|jpeg|png|webp)$/;
+export const BUNDLED_VIDEO_PATH_REGEX =
+  /^\/assets\/aistudio\/[A-Za-z0-9._-]+\.(mp4|webm|mov|m4v|ogg)$/;
+export const BUNDLED_IMAGE_PATH_REGEX =
+  /^\/assets\/aistudio\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$/;
 export const VIDEO_DURATION_REGEX = /^[0-9:a-zA-Z ]*$/;
 
 export const MAX_VIDEO_UPLOAD_BYTES = 150 * 1024 * 1024; // 150 MB
@@ -30,9 +34,20 @@ export function isUploadedThumbPath(val: string): boolean {
   return THUMB_UPLOADED_PATH_REGEX.test(val.trim());
 }
 
+export function isBundledVideoPath(val: string): boolean {
+  return BUNDLED_VIDEO_PATH_REGEX.test(val.trim());
+}
+
+export function isBundledImagePath(val: string): boolean {
+  return BUNDLED_IMAGE_PATH_REGEX.test(val.trim());
+}
+
 export function isSafeMediaImageUrl(val: string): boolean {
   const trimmed = val.trim();
-  return Boolean(trimmed && (isUploadedThumbPath(trimmed) || trimmed.startsWith('https://')));
+  return Boolean(
+    trimmed &&
+      (isUploadedThumbPath(trimmed) || isBundledImagePath(trimmed) || trimmed.startsWith('https://')),
+  );
 }
 
 export function formatFileSize(bytes: number): string {
@@ -102,8 +117,8 @@ export function parseVideoUrl(rawUrl: string): { media: ParsedVideoMedia | null;
   if (!trimmed) {
     return { media: null, error: 'Upload a video file.' };
   }
-  // Uploaded video file served from our Express backend
-  if (isUploadedVideoPath(trimmed)) {
+  // Uploaded video file served from our Express backend or bundled static asset
+  if (isUploadedVideoPath(trimmed) || isBundledVideoPath(trimmed)) {
     return {
       media: {
         sourceType: 'direct',

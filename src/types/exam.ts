@@ -289,6 +289,7 @@ export interface VideoLesson {
   uploadedByUid: string;
   createdAt: string;
   updatedAt: string;
+  isBuiltIn?: boolean;
 }
 
 export type AppView =
