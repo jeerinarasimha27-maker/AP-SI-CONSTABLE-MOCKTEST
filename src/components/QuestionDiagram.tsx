@@ -217,6 +217,45 @@ const SI_MT9_DIAGRAMS: Record<number, DiagramAsset> = {
   },
 };
 
+const SI_MT10_DIAGRAMS: Record<number, DiagramAsset> = {
+  69: {
+    kind: 'single',
+    src: '/assets/diagrams/si10_q69.png',
+    alt: 'Two rotated positions of a die showing faces 6, 5, 4 and 2, 1, 4',
+    caption: 'Find the digit opposite face 3',
+    maxWidth: 'max-w-[280px]',
+  },
+  85: {
+    kind: 'pair',
+    stemSrc: '/assets/diagrams/si10_q85_stem.png',
+    stemAlt: 'Three paper folding and punching steps on a square sheet',
+    optsSrc: '/assets/diagrams/si10_q85_opts.png',
+    optsAlt: 'Four unfolded option figures labeled 1 to 4',
+    caption: 'Paper folding steps (above) and unfolded options 1 to 4 (below)',
+  },
+  91: {
+    kind: 'single',
+    src: '/assets/diagrams/si10_q91.png',
+    alt: '3 by 3 number grid with rows 5, 13, 73; 6, 15, 99; 8, 11, question mark',
+    caption: 'Find the missing value (?) in the pattern',
+    maxWidth: 'max-w-[260px]',
+  },
+  96: {
+    kind: 'single',
+    src: '/assets/diagrams/si10_q96.png',
+    alt: 'Venn diagram with circle, rectangle, triangle, and hexagon with a shaded intersection region',
+    caption: 'Identify what the shaded region represents',
+    maxWidth: 'max-w-[220px]',
+  },
+  98: {
+    kind: 'single',
+    src: '/assets/diagrams/si10_q98.png',
+    alt: 'Geometric parallelogram grid divided horizontally and vertically with one diagonal',
+    caption: 'Count the total number of parallelograms',
+    maxWidth: 'max-w-[360px]',
+  },
+};
+
 export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
   questionNumber,
   questionId = '',
@@ -232,6 +271,7 @@ export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
   const isConstable = !isConstableMt11 && questionId.startsWith('ap-constable-');
   const isSiMt8 = questionId.startsWith('ap-si-8-');
   const isSiMt9 = questionId.startsWith('ap-si-9-');
+  const isSiMt10 = questionId.startsWith('ap-si-10-');
   const asset: DiagramAsset | undefined = isConstableMt11
     ? CONSTABLE_MT11_DIAGRAMS[questionNumber]
     : isConstable
@@ -240,7 +280,9 @@ export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
         ? SI_MT8_DIAGRAMS[questionNumber]
         : isSiMt9
           ? SI_MT9_DIAGRAMS[questionNumber]
-          : SI_DIAGRAMS[questionNumber];
+          : isSiMt10
+            ? SI_MT10_DIAGRAMS[questionNumber]
+            : SI_DIAGRAMS[questionNumber];
 
   if (!asset) return null;
 

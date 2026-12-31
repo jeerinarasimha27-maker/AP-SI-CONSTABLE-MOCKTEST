@@ -125,7 +125,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
       title: EXAM_CATEGORY_LABELS['ap-si'],
       subtitle: '8 Sections · 200 Qs · 180 min · +1 / 0',
       description:
-        'Open the dedicated AP SI Prelims page with full mocks (Mock Test - 7, 8 & 9), 8 real subject sectional tests, chapter practice, and PYQs.',
+        'Open the dedicated AP SI Prelims page with full mocks (Mock Test - 7, 8, 9 & 10), 8 real subject sectional tests, chapter practice, and PYQs.',
       ctaLabel: 'Open AP SI Tests',
       icon: Award,
       accentBg: 'bg-blue-50',

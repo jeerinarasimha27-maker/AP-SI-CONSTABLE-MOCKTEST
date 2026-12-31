@@ -15,6 +15,7 @@ export interface Question {
   explanation: string;
   hasDiagram?: boolean;
   diagramNote?: string;
+  pdfPage?: number;
 }
 
 export interface PaperPattern {
@@ -43,6 +44,7 @@ export interface ExamPaper {
   setCode?: string;
   bookletCode?: string;
   pdfAssetUrl?: string;
+  isPdfBacked?: boolean;
   pattern: PaperPattern;
   questions: Question[];
 }

@@ -2,6 +2,7 @@ import type { ActiveSession, CompletedAttempt, ExamCategory, ExamPaper, ExamTest
 import { AP_SI_FULL_PAPER, AP_SI_FULL_PAPER_ID } from '../data/buildApSiPaper';
 import { AP_SI_MT8_FULL_PAPER, AP_SI_MT8_PAPER_ID } from '../data/buildApSiMt8Paper';
 import { AP_SI_MT9_FULL_PAPER, AP_SI_MT9_PAPER_ID } from '../data/buildApSiMt9Paper';
+import { AP_SI_MT10_FULL_PAPER, AP_SI_MT10_PAPER_ID } from '../data/buildApSiMt10Paper';
 import {
   AP_CONSTABLE_FULL_PAPER,
   AP_CONSTABLE_FULL_PAPER_ID,
@@ -39,6 +40,7 @@ export function loadPapers(): ExamPaper[] {
       AP_SI_FULL_PAPER,
       AP_SI_MT8_FULL_PAPER,
       AP_SI_MT9_FULL_PAPER,
+      AP_SI_MT10_FULL_PAPER,
       AP_CONSTABLE_FULL_PAPER,
       AP_CONSTABLE_MT11_FULL_PAPER,
       TG_SI_2026_FULL_PAPER,
@@ -76,10 +78,20 @@ export function loadPapers(): ExamPaper[] {
     list = list.map((p) => (p.id === AP_SI_MT9_PAPER_ID ? AP_SI_MT9_FULL_PAPER : p));
   }
 
+  const hasSiMt10 = list.some((p) => p.id === AP_SI_MT10_PAPER_ID);
+  if (!hasSiMt10) {
+    const siMt9Idx = list.findIndex((p) => p.id === AP_SI_MT9_PAPER_ID);
+    const insertAt = siMt9Idx >= 0 ? siMt9Idx + 1 : 0;
+    list = [...list.slice(0, insertAt), AP_SI_MT10_FULL_PAPER, ...list.slice(insertAt)];
+    changed = true;
+  } else {
+    list = list.map((p) => (p.id === AP_SI_MT10_PAPER_ID ? AP_SI_MT10_FULL_PAPER : p));
+  }
+
   const hasConstable = list.some((p) => p.id === AP_CONSTABLE_FULL_PAPER_ID);
   if (!hasConstable) {
-    const siMt9Idx = list.findIndex((p) => p.id === AP_SI_MT9_PAPER_ID);
-    const insertAt = siMt9Idx >= 0 ? siMt9Idx + 1 : Math.min(1, list.length);
+    const siMt10Idx = list.findIndex((p) => p.id === AP_SI_MT10_PAPER_ID);
+    const insertAt = siMt10Idx >= 0 ? siMt10Idx + 1 : Math.min(1, list.length);
     list = [...list.slice(0, insertAt), AP_CONSTABLE_FULL_PAPER, ...list.slice(insertAt)];
     changed = true;
   } else {
