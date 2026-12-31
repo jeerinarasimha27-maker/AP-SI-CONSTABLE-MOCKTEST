@@ -8,6 +8,13 @@ import multer from 'multer';
 import { initializeApp, getApp, getApps } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { GoogleGenAI } from '@google/genai';
+import {
+  calculateXpBreakdown,
+  computeNextStreak,
+  getLevelForXp,
+  getLocalDayKey,
+} from './src/lib/astraEngine.ts';
+import { ASTRA_WEAPONS_BY_ID } from './src/data/astraConfig.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -185,6 +192,38 @@ async function requireDeveloperAuth(req: Request, res: Response, next: NextFunct
       res.status(403).json({ error: 'Only the verified developer account can manage video files.' });
       return;
     }
+    next();
+  } catch {
+    res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
+  }
+}
+
+async function requireSignedInUser(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  if (!adminApp) {
+    res.status(503).json({ error: 'Authentication verification is not configured on the server.' });
+    return;
+  }
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({ error: 'Sign in required to calculate verified XP rewards.' });
+    return;
+  }
+  const token = authHeader.slice('Bearer '.length).trim();
+  if (!token) {
+    res.status(401).json({ error: 'Missing authentication token.' });
+    return;
+  }
+  try {
+    const decoded = await getAuth(adminApp).verifyIdToken(token);
+    if (!decoded.uid) {
+      res.status(401).json({ error: 'Invalid user session.' });
+      return;
+    }
+    res.locals.verifiedUid = decoded.uid;
     next();
   } catch {
     res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
@@ -716,6 +755,78 @@ app.post('/api/explain-question', async (req, res) => {
     const mapped = mapGeminiError(err);
     return res.status(mapped.status).json({ error: mapped.message });
   }
+});
+
+app.post('/api/astra/calculate-xp', requireSignedInUser, (req, res) => {
+  const body = (req.body ?? {}) as {
+    correct?: unknown;
+    incorrect?: unknown;
+    unattempted?: unknown;
+    consecutiveBlocks?: unknown;
+    bestConsecutiveCorrect?: unknown;
+    previousTotalXp?: unknown;
+    lastStudyDate?: unknown;
+    currentStreak?: unknown;
+    longestStreak?: unknown;
+    isMockCompletion?: unknown;
+  };
+
+  const toSafeInt = (val: unknown, min: number, max: number): number => {
+    const n = typeof val === 'number' && Number.isFinite(val) ? Math.floor(val) : 0;
+    return Math.max(min, Math.min(max, n));
+  };
+
+  const correct = toSafeInt(body.correct, 0, 250);
+  const incorrect = toSafeInt(body.incorrect, 0, 250);
+  const unattempted = toSafeInt(body.unattempted, 0, 250);
+  if (correct + incorrect + unattempted > 250) {
+    return res.status(400).json({ error: 'Question counts exceed the maximum allowed per paper.' });
+  }
+
+  const maxPossibleBlocks = Math.floor(correct / 5);
+  const consecutiveBlocks = toSafeInt(body.consecutiveBlocks, 0, maxPossibleBlocks);
+  const bestConsecutiveCorrect = toSafeInt(body.bestConsecutiveCorrect, 0, correct);
+  const previousTotalXp = toSafeInt(body.previousTotalXp, 0, 1000000);
+  const currentStreakInput = toSafeInt(body.currentStreak, 0, 3650);
+  const longestStreakInput = toSafeInt(body.longestStreak, 0, 3650);
+  const lastStudyDate =
+    typeof body.lastStudyDate === 'string' && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(body.lastStudyDate)
+      ? body.lastStudyDate
+      : '';
+
+  const todayKey = getLocalDayKey(new Date());
+  const streak = computeNextStreak(lastStudyDate, currentStreakInput, longestStreakInput, todayKey);
+  const attempted = correct + incorrect;
+  const accuracy = attempted > 0 ? Math.round((correct / attempted) * 1000) / 10 : 0;
+
+  const breakdown = calculateXpBreakdown({
+    correct,
+    incorrect,
+    unattempted,
+    accuracy,
+    consecutiveBlocks,
+    bestConsecutiveCorrect,
+    awardSevenDayStreak: streak.isSevenDayMilestone,
+    isMockCompletion: body.isMockCompletion !== false,
+  });
+
+  const previousLevel = getLevelForXp(previousTotalXp);
+  const nextTotalXp = Math.max(0, Math.min(1000000, previousTotalXp + breakdown.totalXpDelta));
+  const nextLevel = getLevelForXp(nextTotalXp);
+  const unlockedWeapon = ASTRA_WEAPONS_BY_ID[nextLevel.weaponId];
+
+  return res.json({
+    uid: res.locals.verifiedUid,
+    breakdown,
+    streak,
+    previousTotalXp,
+    nextTotalXp,
+    previousLevel: previousLevel.level,
+    nextLevel: nextLevel.level,
+    title: nextLevel.title,
+    unlockedWeaponId: unlockedWeapon.id,
+    leveledUp: nextLevel.level > previousLevel.level,
+  });
 });
 
 async function startServer() {

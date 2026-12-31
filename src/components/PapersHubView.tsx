@@ -28,6 +28,13 @@ import {
 import type { PaperTestTypeFilter } from './ExamCategoryPageView';
 
 import { HeroCarousel } from './HeroCarousel';
+import { AstraDashboardStrip } from './AstraDashboardStrip';
+import type {
+  AstraAchievementProgress,
+  AstraMissionProgress,
+  AstraTab,
+  WarriorProfile,
+} from '../types/astra';
 
 export type PaperSectionFilter = ExamCategory;
 export type { PaperTestTypeFilter };
@@ -42,6 +49,10 @@ interface PapersHubViewProps {
   onExtractAttachedPdf: () => void;
   onOpenAttempted?: () => void;
   onOpenRanks?: () => void;
+  warriorProfile?: WarriorProfile;
+  dailyMissions?: AstraMissionProgress[];
+  achievements?: AstraAchievementProgress[];
+  onOpenAstra?: (tab: AstraTab) => void;
 }
 
 const TEST_TYPE_ICONS: Record<ExamTestType, React.ComponentType<{ className?: string }>> = {
@@ -61,6 +72,10 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
   onExtractAttachedPdf,
   onOpenAttempted,
   onOpenRanks,
+  warriorProfile,
+  dailyMissions = [],
+  achievements = [],
+  onOpenAstra,
 }) => {
   const totalQuestions = useMemo(
     () => papers.reduce((sum, p) => sum + p.questions.length, 0),
@@ -166,7 +181,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
 
   return (
     <main className="mx-auto max-w-[1200px] px-4 sm:px-6 py-5 sm:py-8">
-      {/* Three-Slide Editorial Hero Carousel */}
+      {/* Four-Slide Editorial Hero Carousel */}
       <HeroCarousel
         totalPapers={papers.length}
         totalQuestions={totalQuestions}
@@ -179,6 +194,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
           onOpenAttempted ? onOpenAttempted() : onOpenExamPage('ap-constable', 'all')
         }
         onOpenRanks={() => (onOpenRanks ? onOpenRanks() : onOpenExamPage('ap-si', 'all'))}
+        onOpenAstra={onOpenAstra}
       />
 
       {/* Resume Active Session Banner */}
@@ -222,6 +238,17 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
             </button>
           </div>
         </div>
+      )}
+
+      {/* Rise of Astra Progression Strip */}
+      {warriorProfile && onOpenAstra && (
+        <AstraDashboardStrip
+          profile={warriorProfile}
+          completedTests={Math.max(attemptedCount, warriorProfile.completedTests)}
+          dailyMissions={dailyMissions}
+          achievements={achievements}
+          onOpenAstra={onOpenAstra}
+        />
       )}
 
       {/* Three Dedicated Exam Boxes */}

@@ -59,6 +59,32 @@ service cloud.firestore {
       return val is string && val.size() >= 2 && val.size() <= 60;
     }
 
+    function isValidAstraTitle(val) {
+      return val in [
+        'Shishya', 'Dhanurdhari', 'Archer', 'Veera', 'Maharathi',
+        'Astra Warrior', 'Astra Master', 'Divya Warrior', 'Mahayoddha', 'Legendary Warrior'
+      ];
+    }
+
+    function isValidAstraWeaponId(val) {
+      return val in [
+        'training-bow', 'warriors-quiver', 'vijaya-bow', 'divine-arrow', 'gandiva',
+        'agneyastra', 'varunastra', 'vayavyastra', 'brahmastra', 'pashupatastra'
+      ];
+    }
+
+    function isValidDayKey(val) {
+      return val is string && val.size() == 10 && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidOptionalDayKey(val) {
+      return val is string && (val.size() == 0 || isValidDayKey(val));
+    }
+
+    function isValidWeekKey(val) {
+      return val is string && val.size() == 8 && val.matches('^[0-9]{4}-W[0-9]{2}$');
+    }
+
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll(['uid', 'displayName', 'email', 'rollNumber', 'targetNote', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['uid', 'displayName', 'email', 'rollNumber', 'targetNote', 'createdAt', 'updatedAt'])
@@ -322,6 +348,93 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidWarriorProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'totalXp', 'level', 'title', 'equippedWeaponId',
+          'currentStreak', 'longestStreak', 'lastStudyDate', 'completedTests',
+          'dailyXp', 'weeklyXp', 'dayKey', 'weekKey', 'claimedMissionIds',
+          'unlockedAchievementIds', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'totalXp', 'level', 'title', 'equippedWeaponId',
+          'currentStreak', 'longestStreak', 'lastStudyDate', 'completedTests',
+          'dailyXp', 'weeklyXp', 'dayKey', 'weekKey', 'claimedMissionIds',
+          'unlockedAchievementIds', 'updatedAt'
+        ])
+        && data.uid is string && isValidId(data.uid) && data.uid == userId && data.uid == request.auth.uid
+        && isValidName(data.displayName)
+        && data.totalXp is number && data.totalXp >= 0 && data.totalXp <= 1000000
+        && data.level is int && data.level >= 1 && data.level <= 10
+        && isValidAstraTitle(data.title)
+        && isValidAstraWeaponId(data.equippedWeaponId)
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 3650
+        && data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 3650
+        && isValidOptionalDayKey(data.lastStudyDate)
+        && data.completedTests is int && data.completedTests >= 0 && data.completedTests <= 5000
+        && data.dailyXp is number && data.dailyXp >= 0 && data.dailyXp <= 200000
+        && data.weeklyXp is number && data.weeklyXp >= 0 && data.weeklyXp <= 200000
+        && isValidDayKey(data.dayKey)
+        && isValidWeekKey(data.weekKey)
+        && data.claimedMissionIds is list && data.claimedMissionIds.size() <= 500
+        && data.unlockedAchievementIds is list && data.unlockedAchievementIds.size() <= 100
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidXpTransaction(data, userId, txId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'sourceType', 'sourceId', 'label', 'xpDelta',
+          'correct', 'incorrect', 'unattempted', 'accuracy', 'bestStreak',
+          'completionBonus', 'accuracyBonus', 'consecutiveBonus', 'sevenDayStreakBonus', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'sourceType', 'sourceId', 'label', 'xpDelta',
+          'correct', 'incorrect', 'unattempted', 'accuracy', 'bestStreak',
+          'completionBonus', 'accuracyBonus', 'consecutiveBonus', 'sevenDayStreakBonus', 'createdAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == txId
+        && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
+        && data.sourceType in ['mock_test', 'drill', 'mission', 'achievement', 'streak']
+        && data.sourceId is string && isValidId(data.sourceId)
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 140
+        && data.xpDelta is number && data.xpDelta >= -1250 && data.xpDelta <= 4000
+        && data.correct is int && data.correct >= 0 && data.correct <= 250
+        && data.incorrect is int && data.incorrect >= 0 && data.incorrect <= 250
+        && data.unattempted is int && data.unattempted >= 0 && data.unattempted <= 250
+        && data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100
+        && data.bestStreak is int && data.bestStreak >= 0 && data.bestStreak <= 250
+        && data.completionBonus is number && data.completionBonus >= 0 && data.completionBonus <= 100
+        && data.accuracyBonus is number && data.accuracyBonus >= 0 && data.accuracyBonus <= 200
+        && data.consecutiveBonus is number && data.consecutiveBonus >= 0 && data.consecutiveBonus <= 1000
+        && data.sevenDayStreakBonus is number && data.sevenDayStreakBonus >= 0 && data.sevenDayStreakBonus <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAstraLeaderboardEntry(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'displayName', 'level', 'title', 'equippedWeaponId',
+          'totalXp', 'dailyXp', 'weeklyXp', 'dayKey', 'weekKey',
+          'currentStreak', 'completedTests', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'displayName', 'level', 'title', 'equippedWeaponId',
+          'totalXp', 'dailyXp', 'weeklyXp', 'dayKey', 'weekKey',
+          'currentStreak', 'completedTests', 'updatedAt'
+        ])
+        && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
+        && isValidName(data.displayName)
+        && data.level is int && data.level >= 1 && data.level <= 10
+        && isValidAstraTitle(data.title)
+        && isValidAstraWeaponId(data.equippedWeaponId)
+        && data.totalXp is number && data.totalXp >= 0 && data.totalXp <= 1000000
+        && data.dailyXp is number && data.dailyXp >= 0 && data.dailyXp <= 200000
+        && data.weeklyXp is number && data.weeklyXp >= 0 && data.weeklyXp <= 200000
+        && isValidDayKey(data.dayKey)
+        && isValidWeekKey(data.weekKey)
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 3650
+        && data.completedTests is int && data.completedTests >= 0 && data.completedTests <= 5000
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection: /users/{userId} (Private PII Isolated) ---
     match /users/{userId} {
       allow get: if isValidId(userId) && isOwner(userId);
@@ -397,6 +510,48 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if isValidId(userId) && isValidId(groupId) && isOwner(userId);
       }
+
+      // --- Subcollection: /users/{userId}/astraProfile/{profileId} ---
+      match /astraProfile/{profileId} {
+        allow get: if isValidId(userId) && profileId == 'current' && isOwner(userId);
+        allow list: if isOwner(userId) && existing().uid == request.auth.uid;
+        allow create: if isVerifiedEmail()
+          && isValidId(userId)
+          && profileId == 'current'
+          && isOwner(userId)
+          && isValidWarriorProfile(incoming(), userId)
+          && incoming().totalXp <= 4000
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedEmail()
+          && isValidId(userId)
+          && profileId == 'current'
+          && isOwner(userId)
+          && isValidWarriorProfile(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().totalXp <= existing().totalXp + 5000
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'totalXp', 'level', 'title', 'equippedWeaponId',
+            'currentStreak', 'longestStreak', 'lastStudyDate', 'completedTests',
+            'dailyXp', 'weeklyXp', 'dayKey', 'weekKey', 'claimedMissionIds',
+            'unlockedAchievementIds', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+
+      // --- Subcollection: /users/{userId}/xpTransactions/{txId} ---
+      match /xpTransactions/{txId} {
+        allow get: if isValidId(userId) && isValidId(txId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isVerifiedEmail()
+          && isValidId(userId)
+          && isValidId(txId)
+          && isOwner(userId)
+          && isValidXpTransaction(incoming(), userId, txId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if false;
+      }
     }
 
     // --- Collection: /leaderboard/{entryId} (Public non-PII Ranks & Scorecards) ---
@@ -410,6 +565,31 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/attempts/$(entryId));
       allow update: if false;
       allow delete: if isSignedIn() && isValidId(entryId) && existing().userId == request.auth.uid;
+    }
+
+    // --- Collection: /astraLeaderboard/{userId} (Public non-PII XP Standings) ---
+    match /astraLeaderboard/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if isSignedIn() && existing().totalXp >= 0;
+      allow create: if isVerifiedEmail()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidAstraLeaderboardEntry(incoming(), userId)
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users/$(userId)/astraProfile/current);
+      allow update: if isVerifiedEmail()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidAstraLeaderboardEntry(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'level', 'title', 'equippedWeaponId',
+          'totalXp', 'dailyXp', 'weeklyXp', 'dayKey', 'weekKey',
+          'currentStreak', 'completedTests', 'updatedAt'
+        ])
+        && existsAfter(/databases/$(database)/documents/users/$(userId)/astraProfile/current);
+      allow delete: if isSignedIn() && isValidId(userId) && isOwner(userId);
     }
 
     // --- Collection: /groupInvites/{inviteCode} (Direct O(1) Code Lookup Only) ---

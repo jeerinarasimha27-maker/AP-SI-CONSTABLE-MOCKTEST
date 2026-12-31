@@ -3,17 +3,21 @@ import {
   Award,
   BookOpen,
   ClipboardCheck,
+  Compass,
   FileUp,
   Home,
   Landmark,
   MessageSquare,
   PlaySquare,
   Shield,
+  Swords,
+  Target,
   Trophy,
   UserCircle2,
   X,
 } from 'lucide-react';
 import type { AppView, ExamCategory } from '../types/exam';
+import type { AstraTab } from '../types/astra';
 
 interface SidebarNavProps {
   view: AppView;
@@ -34,6 +38,9 @@ interface SidebarNavProps {
   onOpenVideos: () => void;
   onOpenImport: () => void;
   onOpenAuth: () => void;
+  activeAstraTab?: AstraTab;
+  warriorLevel?: number;
+  onOpenAstra?: (tab: AstraTab) => void;
 }
 
 interface NavItemProps {
@@ -92,6 +99,9 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   onOpenVideos,
   onOpenImport,
   onOpenAuth,
+  activeAstraTab = 'journey',
+  warriorLevel,
+  onOpenAstra,
 }) => {
   const wrap = (fn: () => void) => () => {
     fn();
@@ -194,6 +204,44 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             />
           </div>
         </div>
+
+        {onOpenAstra && (
+          <div>
+            <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
+              Rise of Astra
+            </p>
+            <div className="space-y-0.5">
+              <NavItem
+                label="Warrior Journey"
+                icon={Compass}
+                badge={warriorLevel}
+                active={view === 'astra' && activeAstraTab === 'journey'}
+                onClick={wrap(() => onOpenAstra('journey'))}
+              />
+              <NavItem
+                label="Weapon Vault"
+                icon={Swords}
+                active={view === 'astra' && activeAstraTab === 'vault'}
+                onClick={wrap(() => onOpenAstra('vault'))}
+              />
+              <NavItem
+                label="Missions & Badges"
+                icon={Target}
+                active={
+                  view === 'astra' &&
+                  (activeAstraTab === 'missions' || activeAstraTab === 'achievements')
+                }
+                onClick={wrap(() => onOpenAstra('missions'))}
+              />
+              <NavItem
+                label="XP Leaderboard"
+                icon={Trophy}
+                active={view === 'astra' && activeAstraTab === 'leaderboard'}
+                onClick={wrap(() => onOpenAstra('leaderboard'))}
+              />
+            </div>
+          </div>
+        )}
 
         <div>
           <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">

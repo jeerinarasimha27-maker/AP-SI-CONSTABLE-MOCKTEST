@@ -7,13 +7,16 @@ import {
   History,
   Pause,
   Play,
+  Swords,
   Trophy,
 } from 'lucide-react';
 import type { ExamCategory } from '../types/exam';
+import type { AstraTab } from '../types/astra';
 import type { PaperTestTypeFilter } from './ExamCategoryPageView';
 import heroExamPortal from '../assets/images/hero_exam_portal_1798008002289.jpg';
 import heroTgPolice from '../assets/images/hero_tg_police_seamless_1798008062214.jpg';
 import heroStudyAnalytics from '../assets/images/hero_study_analytics_1798007844485.jpg';
+import astraHeroBanner from '../assets/images/astra_hero_banner_1798727625300.jpg';
 
 const SLIDE_INTERVAL_MS = 6500;
 
@@ -27,12 +30,14 @@ interface HeroCarouselProps {
   onExtractAttachedPdf: () => void;
   onOpenAttempted: () => void;
   onOpenRanks: () => void;
+  onOpenAstra?: (tab: AstraTab) => void;
 }
 
 interface SlideConfig {
   id: string;
   indexLabel: string;
   shortLabel: string;
+  mobileLabel?: string;
   kicker: string;
   kickerColor: string;
   headline: string;
@@ -44,7 +49,7 @@ interface SlideConfig {
   objectPositionClass: string;
   primaryLabel: string;
   primaryClass: string;
-  primaryIcon: 'arrow' | 'trophy';
+  primaryIcon: 'arrow' | 'trophy' | 'swords';
   onPrimary: () => void;
   secondaryLabel: string;
   secondaryIcon: 'upload' | 'arrow' | 'history';
@@ -78,6 +83,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   onExtractAttachedPdf,
   onOpenAttempted,
   onOpenRanks,
+  onOpenAstra,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -159,6 +165,29 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         secondaryIcon: 'history',
         onSecondary: onOpenAttempted,
       },
+      {
+        id: 'rise-of-astra',
+        indexLabel: '04',
+        shortLabel: 'Rise of Astra',
+        mobileLabel: 'Astra',
+        kicker: 'Rise of Astra · 10 Levels · 100,000 XP Journey',
+        kickerColor: 'text-[#F5C451]',
+        headline: 'Master mock tests to unlock divine astras',
+        description:
+          'Every attempt earns XP toward 10 warrior ranks, tougher milestones up to 100,000 XP, and the newly forged Vijaya Bow unlocked at Level 6 right after Gandiva.',
+        imageSrc: astraHeroBanner,
+        imageAlt: 'Golden warrior chariot poised atop a misty mountain cliff beneath a midnight cosmic sky',
+        fallbackGradient: 'from-[#0B1026] via-[#1C1447] to-[#0B1026]',
+        scrimClass: 'bg-gradient-to-r from-[#080C1E]/92 via-[#12123B]/72 to-[#080C1E]/18',
+        objectPositionClass: 'object-right sm:object-center',
+        primaryLabel: 'Open Warrior Journey',
+        primaryClass: 'bg-[#F5C451] hover:bg-[#EAB308] text-[#0B1026] focus-visible:ring-[#F5C451]',
+        primaryIcon: 'swords',
+        onPrimary: () => (onOpenAstra ? onOpenAstra('journey') : onOpenRanks()),
+        secondaryLabel: 'Inspect Vijaya Bow',
+        secondaryIcon: 'arrow',
+        onSecondary: () => (onOpenAstra ? onOpenAstra('vault') : onOpenRanks()),
+      },
     ],
     [
       totalPapers,
@@ -170,6 +199,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       onExtractAttachedPdf,
       onOpenAttempted,
       onOpenRanks,
+      onOpenAstra,
     ],
   );
 
@@ -231,6 +261,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   const renderPrimaryIcon = (kind: SlideConfig['primaryIcon']) => {
     if (kind === 'trophy') {
       return <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />;
+    }
+    if (kind === 'swords') {
+      return <Swords className="w-4 h-4 shrink-0" aria-hidden="true" />;
     }
     return <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />;
   };
@@ -361,7 +394,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             <div
               role="tablist"
               aria-label="Choose slide"
-              className="flex flex-1 items-stretch gap-2 sm:gap-6 min-w-0"
+              className="flex flex-1 items-stretch gap-1.5 sm:gap-6 min-w-0"
             >
               {slides.map((slide, idx) => {
                 const isActive = idx === activeIndex;
@@ -391,7 +424,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                       )}
                     </span>
 
-                    <span className="flex items-baseline gap-2 whitespace-nowrap">
+                    <span className="flex items-baseline gap-1.5 sm:gap-2 whitespace-nowrap">
                       <span
                         className={`text-[11px] font-semibold font-mono tabular-nums ${
                           isActive ? 'text-white' : 'text-slate-500 group-hover:text-slate-300'
@@ -403,7 +436,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                         {slide.shortLabel}
                       </span>
                       <span className="sm:hidden text-[11px] font-medium truncate">
-                        {slide.shortLabel.split(' ')[0]}
+                        {slide.mobileLabel ?? slide.shortLabel.split(' ')[0]}
                       </span>
                     </span>
                   </button>

@@ -305,4 +305,5 @@ export type AppView =
   | 'import'
   | 'exam'
   | 'results'
-  | 'solutions';
+  | 'solutions'
+  | 'astra';

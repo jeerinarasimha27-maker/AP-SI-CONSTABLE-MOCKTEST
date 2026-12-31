@@ -541,6 +541,101 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "WarriorProfile": {
+      "title": "WarriorProfile",
+      "description": "Owner-scoped Rise of Astra warrior progression profile synced across sessions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "totalXp": { "type": "number" },
+        "level": { "type": "number" },
+        "title": {
+          "type": "string",
+          "enum": ["Shishya", "Dhanurdhari", "Archer", "Veera", "Maharathi", "Astra Warrior", "Astra Master", "Divya Warrior", "Mahayoddha", "Legendary Warrior"]
+        },
+        "equippedWeaponId": {
+          "type": "string",
+          "enum": ["training-bow", "warriors-quiver", "vijaya-bow", "divine-arrow", "gandiva", "agneyastra", "varunastra", "vayavyastra", "brahmastra", "pashupatastra"]
+        },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lastStudyDate": { "type": "string", "minLength": 0, "maxLength": 10, "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "completedTests": { "type": "number" },
+        "dailyXp": { "type": "number" },
+        "weeklyXp": { "type": "number" },
+        "dayKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weekKey": { "type": "string", "minLength": 8, "maxLength": 8, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "claimedMissionIds": { "type": "array", "items": { "type": "string" } },
+        "unlockedAchievementIds": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "displayName", "totalXp", "level", "title", "equippedWeaponId",
+        "currentStreak", "longestStreak", "lastStudyDate", "completedTests",
+        "dailyXp", "weeklyXp", "dayKey", "weekKey", "claimedMissionIds",
+        "unlockedAchievementIds", "updatedAt"
+      ]
+    },
+    "XpTransaction": {
+      "title": "XpTransaction",
+      "description": "Immutable duplicate-proof XP ledger entry created once per attempt, mission, achievement, or streak milestone.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceType": { "type": "string", "enum": ["mock_test", "drill", "mission", "achievement", "streak"] },
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "xpDelta": { "type": "number" },
+        "correct": { "type": "number" },
+        "incorrect": { "type": "number" },
+        "unattempted": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "bestStreak": { "type": "number" },
+        "completionBonus": { "type": "number" },
+        "accuracyBonus": { "type": "number" },
+        "consecutiveBonus": { "type": "number" },
+        "sevenDayStreakBonus": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "sourceType", "sourceId", "label", "xpDelta",
+        "correct", "incorrect", "unattempted", "accuracy", "bestStreak",
+        "completionBonus", "accuracyBonus", "consecutiveBonus", "sevenDayStreakBonus", "createdAt"
+      ]
+    },
+    "AstraLeaderboardEntry": {
+      "title": "AstraLeaderboardEntry",
+      "description": "Public non-PII Rise of Astra XP leaderboard card readable by authenticated users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "level": { "type": "number" },
+        "title": {
+          "type": "string",
+          "enum": ["Shishya", "Dhanurdhari", "Archer", "Veera", "Maharathi", "Astra Warrior", "Astra Master", "Divya Warrior", "Mahayoddha", "Legendary Warrior"]
+        },
+        "equippedWeaponId": {
+          "type": "string",
+          "enum": ["training-bow", "warriors-quiver", "vijaya-bow", "divine-arrow", "gandiva", "agneyastra", "varunastra", "vayavyastra", "brahmastra", "pashupatastra"]
+        },
+        "totalXp": { "type": "number" },
+        "dailyXp": { "type": "number" },
+        "weeklyXp": { "type": "number" },
+        "dayKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weekKey": { "type": "string", "minLength": 8, "maxLength": 8, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "currentStreak": { "type": "number" },
+        "completedTests": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "level", "title", "equippedWeaponId",
+        "totalXp", "dailyXp", "weeklyXp", "dayKey", "weekKey",
+        "currentStreak", "completedTests", "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -591,6 +686,18 @@
     "/videoLessons/{lessonId}": {
       "schema": { "$ref": "#/entities/VideoLesson" },
       "description": "Curated video lessons and vertical reels; published items are readable by learners, and only verified developers may create, update, or delete."
+    },
+    "/users/{userId}/astraProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/WarriorProfile" },
+      "description": "Owner-only Rise of Astra progression state stored at document ID 'current'."
+    },
+    "/users/{userId}/xpTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/XpTransaction" },
+      "description": "Immutable owner-only XP transaction ledger preventing duplicate rewards via deterministic document IDs."
+    },
+    "/astraLeaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/AstraLeaderboardEntry" },
+      "description": "Public non-PII Rise of Astra XP ranking cards readable by signed-in learners."
     }
   }
 }

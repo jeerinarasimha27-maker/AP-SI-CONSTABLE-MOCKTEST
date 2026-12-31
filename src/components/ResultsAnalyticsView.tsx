@@ -39,6 +39,9 @@ import { buildScorecardCsv, computeAttemptAnalytics, round2 } from '../lib/analy
 import { subscribeLeaderboard } from '../lib/db';
 import { formatCompactTime } from '../lib/storage';
 import { QuestionDiagram } from './QuestionDiagram';
+import type { AstraTab, XpBreakdown } from '../types/astra';
+import { calculateXpBreakdown, formatXp, summarizeAttemptForXp } from '../lib/astraEngine';
+import { Sparkles } from 'lucide-react';
 
 interface ResultsAnalyticsViewProps {
   attempt: CompletedAttempt;
@@ -51,6 +54,8 @@ interface ResultsAnalyticsViewProps {
   onRetakeMistakes: (att: CompletedAttempt) => void;
   onRetakeFullPaper: (paperId: string) => void;
   onBackToPapers: () => void;
+  xpBreakdown?: XpBreakdown | null;
+  onOpenAstra?: (tab: AstraTab) => void;
 }
 
 type ResultTab = 'scorecard' | 'strengths' | 'mistakes';
@@ -82,6 +87,8 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
   onRetakeMistakes,
   onRetakeFullPaper,
   onBackToPapers,
+  xpBreakdown,
+  onOpenAstra,
 }) => {
   const [activeTab, setActiveTab] = useState<ResultTab>('scorecard');
   const [mistakeFilter, setMistakeFilter] = useState<MistakeFilter>('incorrect');
@@ -93,6 +100,21 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
   const [leaderboardEntries, setLeaderboardEntries] = useState<LeaderboardEntry[]>([]);
 
   const analytics = useMemo(() => computeAttemptAnalytics(attempt), [attempt]);
+
+  const effectiveXp = useMemo<XpBreakdown>(() => {
+    if (xpBreakdown) return xpBreakdown;
+    const s = summarizeAttemptForXp(attempt);
+    return calculateXpBreakdown({
+      correct: s.correct,
+      incorrect: s.incorrect,
+      unattempted: s.unattempted,
+      accuracy: s.accuracy,
+      consecutiveBlocks: s.consecutiveBlocks,
+      bestConsecutiveCorrect: s.bestConsecutiveCorrect,
+      awardSevenDayStreak: false,
+      isMockCompletion: true,
+    });
+  }, [xpBreakdown, attempt]);
 
   useEffect(() => {
     if (!authReady || !currentUserId || attempt.isMistakeDrill) {
@@ -399,6 +421,55 @@ export const ResultsAnalyticsView: React.FC<ResultsAnalyticsViewProps> = ({
             {analytics.avgTimePerAttempted}s on attempted
           </span>
         </div>
+      </section>
+
+      {/* Rise of Astra XP Earned Strip */}
+      <section
+        aria-label="XP earned breakdown"
+        className="mt-5 rounded-xl border border-[#2D2A5E] bg-gradient-to-r from-[#0B1026] via-[#17163E] to-[#27154B] text-slate-100 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+      >
+        <div>
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5C451]">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            Rise of Astra XP Breakdown
+          </p>
+          <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-white">
+            {formatXp(effectiveXp.totalXpDelta)}
+          </p>
+          <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono tabular-nums text-slate-300">
+            <span className="text-emerald-400">
+              {effectiveXp.correct} right (+{effectiveXp.correctXp})
+            </span>
+            <span className="text-rose-400">
+              {effectiveXp.incorrect} wrong ({effectiveXp.wrongXp})
+            </span>
+            <span>Completion (+{effectiveXp.completionBonus})</span>
+            {effectiveXp.accuracyBonus > 0 && (
+              <span className="text-[#38BDF8]">
+                Accuracy bonus (+{effectiveXp.accuracyBonus})
+              </span>
+            )}
+            {effectiveXp.consecutiveBonus > 0 && (
+              <span className="text-[#C084FC]">
+                5-streak ×{effectiveXp.consecutiveBlocks} (+{effectiveXp.consecutiveBonus})
+              </span>
+            )}
+            {effectiveXp.sevenDayStreakBonus > 0 && (
+              <span className="text-[#F5C451]">
+                7-day streak (+{effectiveXp.sevenDayStreakBonus})
+              </span>
+            )}
+          </div>
+        </div>
+        {onOpenAstra && (
+          <button
+            type="button"
+            onClick={() => onOpenAstra('journey')}
+            className="no-print px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-[#F5C451] hover:bg-[#EAB308] text-[#0B1026] transition-colors shrink-0 w-fit"
+          >
+            View Warrior Journey
+          </button>
+        )}
       </section>
 
       {/* Tabs */}

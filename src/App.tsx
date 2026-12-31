@@ -57,6 +57,28 @@ import { StudyGroupsView } from './components/StudyGroupsView';
 import { VideoLessonsView } from './components/VideoLessonsView';
 import { SidebarNav } from './components/SidebarNav';
 import { checkIsDeveloper } from './lib/videosDb';
+import { RiseOfAstraView } from './components/RiseOfAstraView';
+import { LevelUpModal } from './components/LevelUpModal';
+import type {
+  AstraAchievementProgress,
+  AstraMissionProgress,
+  AstraTab,
+  AstraWeaponId,
+  LevelUpEvent,
+  WarriorProfile,
+  XpBreakdown,
+  XpTransaction,
+} from './types/astra';
+import { evaluateAchievements, evaluateMissions } from './lib/astraEngine';
+import {
+  awardAttemptXp,
+  claimBonusXp,
+  equipWeapon,
+  fetchWarriorProfileCloud,
+  fetchXpTransactionsCloud,
+  loadLocalAstraState,
+  saveLocalAstraState,
+} from './lib/astraDb';
 
 function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -162,8 +184,23 @@ export default function App() {
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
+  // Rise of Astra Gaming Progression state
+  const [activeAstraTab, setActiveAstraTab] = useState<AstraTab>('journey');
+  const [warriorProfile, setWarriorProfile] = useState<WarriorProfile>(
+    () => loadLocalAstraState().profile,
+  );
+  const [xpTransactions, setXpTransactions] = useState<XpTransaction[]>(
+    () => loadLocalAstraState().transactions,
+  );
+  const [lastAttemptXpMap, setLastAttemptXpMap] = useState<Record<string, XpBreakdown>>({});
+  const [levelUpEvent, setLevelUpEvent] = useState<LevelUpEvent | null>(null);
+
   const papersRef = useRef(papers);
   papersRef.current = papers;
+  const warriorProfileRef = useRef(warriorProfile);
+  warriorProfileRef.current = warriorProfile;
+  const xpTransactionsRef = useRef(xpTransactions);
+  xpTransactionsRef.current = xpTransactions;
 
   const sessionSyncTimerRef = useRef<number | null>(null);
   const lastSyncedSignatureRef = useRef<string>('');
@@ -215,10 +252,15 @@ export default function App() {
       }
 
       try {
-        const [profileDoc, cloudAttempts, cloudSession] = await Promise.all([
+        const [profileDoc, cloudAttempts, cloudSession, cloudWarrior, cloudTx] = await Promise.all([
           getUserProfile(nextUser.uid),
           loadUserAttemptsCloud(nextUser.uid, papersRef.current),
           loadActiveSessionCloud(nextUser.uid, papersRef.current),
+          fetchWarriorProfileCloud(
+            nextUser.uid,
+            nextUser.displayName || nextUser.email?.split('@')[0] || 'Warrior',
+          ),
+          fetchXpTransactionsCloud(nextUser.uid),
         ]);
         setUserProfile(profileDoc);
         if (cloudAttempts.length > 0) {
@@ -228,6 +270,15 @@ export default function App() {
         if (cloudSession) {
           setActiveSession((prev) => prev ?? cloudSession);
         }
+        if (profileDoc?.displayName && cloudWarrior.displayName !== profileDoc.displayName) {
+          const syncedProfile = { ...cloudWarrior, displayName: profileDoc.displayName };
+          setWarriorProfile(syncedProfile);
+          saveLocalAstraState(syncedProfile, cloudTx);
+        } else {
+          setWarriorProfile(cloudWarrior);
+          saveLocalAstraState(cloudWarrior, cloudTx);
+        }
+        setXpTransactions(cloudTx);
       } catch (err) {
         console.error('Cloud hydration error:', err);
       } finally {
@@ -465,6 +516,29 @@ export default function App() {
           window.setTimeout(() => setSyncNotice(null), 5000);
         }
       }
+
+      // Award Rise of Astra XP (duplicate-safe, server-calculated when signed in)
+      try {
+        const reward = await awardAttemptXp({
+          uid: authUser?.uid ?? null,
+          displayName: candidateName,
+          attempt: completed,
+          currentProfile: warriorProfileRef.current,
+          existingTransactions: xpTransactionsRef.current,
+        });
+        setLastAttemptXpMap((prev) => ({ ...prev, [completed.id]: reward.breakdown }));
+        if (!reward.alreadyAwarded) {
+          setWarriorProfile(reward.profile);
+          if (reward.transaction) {
+            setXpTransactions((prev) => [reward.transaction!, ...prev]);
+          }
+          if (reward.levelUpEvent) {
+            setLevelUpEvent(reward.levelUpEvent);
+          }
+        }
+      } catch (err) {
+        console.error('Failed to award Rise of Astra XP:', err);
+      }
     },
     [drillPaper, papers, userProfile, authUser],
   );
@@ -669,6 +743,11 @@ export default function App() {
   const handleProfileSaved = useCallback(
     (saved: UserProfile) => {
       setUserProfile(saved);
+      setWarriorProfile((prev) => ({
+        ...prev,
+        uid: saved.uid,
+        displayName: saved.displayName || prev.displayName,
+      }));
       if (pendingPaper) {
         setView(returnViewAfterAuth);
         setShowNameModal(true);
@@ -677,6 +756,88 @@ export default function App() {
       }
     },
     [pendingPaper, returnViewAfterAuth],
+  );
+
+  const handleOpenAstra = useCallback((tab: AstraTab = 'journey') => {
+    setActiveAstraTab(tab);
+    setView('astra');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const astraMissions = useMemo(
+    () => evaluateMissions(warriorProfile, attempts, xpTransactions),
+    [warriorProfile, attempts, xpTransactions],
+  );
+  const dailyMissions = useMemo(
+    () => astraMissions.filter((m) => m.cadence === 'daily'),
+    [astraMissions],
+  );
+  const astraAchievements = useMemo(
+    () => evaluateAchievements(warriorProfile, attempts),
+    [warriorProfile, attempts],
+  );
+
+  const handleEquipAstraWeapon = useCallback(
+    async (weaponId: AstraWeaponId) => {
+      const updated = await equipWeapon({
+        uid: authUser?.uid ?? null,
+        currentProfile: warriorProfileRef.current,
+        existingTransactions: xpTransactionsRef.current,
+        weaponId,
+      });
+      setWarriorProfile(updated);
+      setSyncNotice('Equipped weapon updated.');
+      window.setTimeout(() => setSyncNotice(null), 2500);
+    },
+    [authUser],
+  );
+
+  const handleClaimMission = useCallback(
+    async (mission: AstraMissionProgress) => {
+      if (!mission.completed || mission.claimed) return;
+      const txId = `mission-${mission.claimKey}`.replace(/[^a-zA-Z0-9_\-]/g, '-');
+      const result = await claimBonusXp({
+        uid: authUser?.uid ?? null,
+        currentProfile: warriorProfileRef.current,
+        existingTransactions: xpTransactionsRef.current,
+        txId,
+        sourceType: 'mission',
+        sourceId: mission.id,
+        label: `Mission: ${mission.title}`,
+        xpReward: mission.xpReward,
+        claimMissionKey: mission.claimKey,
+      });
+      setWarriorProfile(result.profile);
+      setXpTransactions((prev) => [result.transaction, ...prev]);
+      if (result.levelUpEvent) setLevelUpEvent(result.levelUpEvent);
+      setSyncNotice(`Claimed +${mission.xpReward} XP for ${mission.title}.`);
+      window.setTimeout(() => setSyncNotice(null), 3500);
+    },
+    [authUser],
+  );
+
+  const handleClaimAchievement = useCallback(
+    async (achievement: AstraAchievementProgress) => {
+      if (!achievement.unlocked || achievement.claimed) return;
+      const txId = `ach-${achievement.id}`.replace(/[^a-zA-Z0-9_\-]/g, '-');
+      const result = await claimBonusXp({
+        uid: authUser?.uid ?? null,
+        currentProfile: warriorProfileRef.current,
+        existingTransactions: xpTransactionsRef.current,
+        txId,
+        sourceType: 'achievement',
+        sourceId: achievement.id,
+        label: `Achievement: ${achievement.title}`,
+        xpReward: achievement.xpReward,
+        unlockAchievementId: achievement.id,
+      });
+      setWarriorProfile(result.profile);
+      setXpTransactions((prev) => [result.transaction, ...prev]);
+      if (result.levelUpEvent) setLevelUpEvent(result.levelUpEvent);
+      setSyncNotice(`Unlocked "${achievement.title}" (+${achievement.xpReward} XP).`);
+      window.setTimeout(() => setSyncNotice(null), 3500);
+    },
+    [authUser],
   );
 
   // Distraction-free CBT Exam Simulator mode
@@ -737,6 +898,9 @@ export default function App() {
         }}
         onOpenImport={() => handleOpenImport(false, selectedPaperCategory, 'full-mock')}
         onOpenAuth={handleOpenAuth}
+        activeAstraTab={activeAstraTab}
+        warriorLevel={warriorProfile.level}
+        onOpenAstra={handleOpenAstra}
       />
 
       <div className="flex-1 min-w-0 flex flex-col overflow-x-clip">
@@ -806,6 +970,32 @@ export default function App() {
               setView('ranks');
               window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
             }}
+            warriorProfile={warriorProfile}
+            dailyMissions={dailyMissions}
+            achievements={astraAchievements}
+            onOpenAstra={handleOpenAstra}
+          />
+        )}
+
+        {view === 'astra' && (
+          <RiseOfAstraView
+            activeTab={activeAstraTab}
+            onSelectTab={setActiveAstraTab}
+            profile={warriorProfile}
+            transactions={xpTransactions}
+            missions={astraMissions}
+            achievements={astraAchievements}
+            currentUserId={authUser?.uid ?? null}
+            authReady={authReady}
+            onBackHome={() => {
+              setView('papers');
+              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            }}
+            onOpenAuth={handleOpenAuth}
+            onEquipWeapon={handleEquipAstraWeapon}
+            onClaimMission={handleClaimMission}
+            onClaimAchievement={handleClaimAchievement}
+            onStartPractice={() => handleOpenExamPage(selectedPaperCategory, 'full-mock')}
           />
         )}
 
@@ -968,6 +1158,8 @@ export default function App() {
               onRetakeMistakes={handleRetakeMistakes}
               onRetakeFullPaper={handleRetakeFullPaper}
               onBackToPapers={() => handleOpenAttemptedExams('all')}
+              xpBreakdown={lastAttemptXpMap[selectedAttempt.id] ?? null}
+              onOpenAstra={handleOpenAstra}
             />
           ) : (
             <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-16 sm:py-20 text-center">
@@ -999,6 +1191,18 @@ export default function App() {
             setShowNameModal(false);
             setPendingPaper(null);
             setPendingDrill(false);
+          }}
+        />
+      )}
+
+      {/* Rise of Astra Level-Up Celebration Modal */}
+      {levelUpEvent && (
+        <LevelUpModal
+          event={levelUpEvent}
+          onClose={() => setLevelUpEvent(null)}
+          onOpenVault={() => {
+            setLevelUpEvent(null);
+            handleOpenAstra('vault');
           }}
         />
       )}
