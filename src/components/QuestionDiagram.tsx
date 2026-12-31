@@ -24,7 +24,16 @@ interface OptionsDiagram {
   options: Array<{ label: string; src: string; alt: string }>;
 }
 
-type DiagramAsset = SingleDiagram | OptionsDiagram;
+interface PairDiagram {
+  kind: 'pair';
+  stemSrc: string;
+  stemAlt: string;
+  optsSrc: string;
+  optsAlt: string;
+  caption: string;
+}
+
+type DiagramAsset = SingleDiagram | OptionsDiagram | PairDiagram;
 
 const SI_DIAGRAMS: Record<number, SingleDiagram> = {
   60: {
@@ -147,6 +156,67 @@ const SI_MT8_DIAGRAMS: Record<number, DiagramAsset> = {
   },
 };
 
+const SI_MT9_DIAGRAMS: Record<number, DiagramAsset> = {
+  7: {
+    kind: 'single',
+    src: '/assets/diagrams/si9_q7.png',
+    alt: 'Triangle ABC with angle bisector AD where AB = 6 cm, AC = 2x - 3, BD = x - 2, and DC = x',
+    caption: 'AD bisects angle BAC — find the length of BD',
+    maxWidth: 'max-w-[340px]',
+  },
+  64: {
+    kind: 'single',
+    src: '/assets/diagrams/si9_q64.png',
+    alt: '3 by 3 number grid with rows 11, 64, 3; 17, 103, 6; 13, question mark, 10',
+    caption: 'Find the missing value (?) in the pattern',
+    maxWidth: 'max-w-[240px]',
+  },
+  80: {
+    kind: 'single',
+    src: '/assets/diagrams/si9_q80.png',
+    alt: 'Mirror image question showing KLfG9HvNE7 with mirror on the right and option figures 1 to 4',
+    caption: 'Select the correct mirror image (1 to 4) when the mirror is placed to the right',
+    maxWidth: 'max-w-[540px]',
+  },
+  90: {
+    kind: 'pair',
+    stemSrc: '/assets/diagrams/si9_q90_stem.png',
+    stemAlt: 'Figure series with three frames followed by a question mark',
+    optsSrc: '/assets/diagrams/si9_q90_opts.png',
+    optsAlt: 'Four candidate continuation figures labeled 1 to 4',
+    caption: 'Question series (above) and option figures 1 to 4 (below)',
+  },
+  91: {
+    kind: 'single',
+    src: '/assets/diagrams/si9_q91.png',
+    alt: '3 by 3 number grid with rows 8, 11, 5; 4, 3, question mark; 160, 260, 292',
+    caption: 'Find the missing value (?) in the pattern',
+    maxWidth: 'max-w-[260px]',
+  },
+  92: {
+    kind: 'single',
+    src: '/assets/diagrams/si9_q92.png',
+    alt: 'Figure analogy question A to B, C to D with answer figures a through e',
+    caption: 'Question figures (A)–(D) and answer figures (a)–(e)',
+    maxWidth: 'max-w-[580px]',
+  },
+  93: {
+    kind: 'pair',
+    stemSrc: '/assets/diagrams/si9_q93_stem.png',
+    stemAlt: 'Five stem figures containing shaded and unshaded geometric shapes inside squares',
+    optsSrc: '/assets/diagrams/si9_q93_opts.png',
+    optsAlt: 'Four option figures labeled 1 to 4',
+    caption: 'Find the odd figure out from options 1 to 4',
+  },
+  96: {
+    kind: 'single',
+    src: '/assets/diagrams/si9_q96.png',
+    alt: 'Venn diagram for Girls (triangle), Coach (circle), and Players (rectangle) with labeled regions P, Q, R, S, T, U',
+    caption: 'Girls (triangle) · Coach (circle) · Players (rectangle)',
+    maxWidth: 'max-w-[380px]',
+  },
+};
+
 export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
   questionNumber,
   questionId = '',
@@ -161,13 +231,16 @@ export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
   const isConstableMt11 = questionId.startsWith('ap-constable-11-');
   const isConstable = !isConstableMt11 && questionId.startsWith('ap-constable-');
   const isSiMt8 = questionId.startsWith('ap-si-8-');
+  const isSiMt9 = questionId.startsWith('ap-si-9-');
   const asset: DiagramAsset | undefined = isConstableMt11
     ? CONSTABLE_MT11_DIAGRAMS[questionNumber]
     : isConstable
       ? CONSTABLE_DIAGRAMS[questionNumber]
       : isSiMt8
         ? SI_MT8_DIAGRAMS[questionNumber]
-        : SI_DIAGRAMS[questionNumber];
+        : isSiMt9
+          ? SI_MT9_DIAGRAMS[questionNumber]
+          : SI_DIAGRAMS[questionNumber];
 
   if (!asset) return null;
 
@@ -182,6 +255,32 @@ export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
           className={`${asset.maxWidth} w-full h-auto object-contain`}
         />
         <figcaption className="mt-2 text-[11px] text-slate-500 text-center">
+          {asset.caption}
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (asset.kind === 'pair') {
+    return (
+      <figure
+        className={`my-4 max-w-full overflow-x-auto rounded-lg border border-slate-200 bg-white p-3 sm:p-4 space-y-3 ${className}`}
+      >
+        <div className="flex justify-center border-b border-slate-100 pb-3">
+          <img
+            src={asset.stemSrc}
+            alt={asset.stemAlt}
+            className="max-w-[520px] w-full h-auto object-contain"
+          />
+        </div>
+        <div className="flex justify-center">
+          <img
+            src={asset.optsSrc}
+            alt={asset.optsAlt}
+            className="max-w-[580px] w-full h-auto object-contain"
+          />
+        </div>
+        <figcaption className="text-[11px] text-slate-500 text-center">
           {asset.caption}
         </figcaption>
       </figure>
