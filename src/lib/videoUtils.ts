@@ -35,11 +35,13 @@ export function isUploadedThumbPath(val: string): boolean {
 }
 
 export function isBundledVideoPath(val: string): boolean {
-  return BUNDLED_VIDEO_PATH_REGEX.test(val.trim());
+  const trimmed = val.trim();
+  return !trimmed.includes('..') && BUNDLED_VIDEO_PATH_REGEX.test(trimmed);
 }
 
 export function isBundledImagePath(val: string): boolean {
-  return BUNDLED_IMAGE_PATH_REGEX.test(val.trim());
+  const trimmed = val.trim();
+  return !trimmed.includes('..') && BUNDLED_IMAGE_PATH_REGEX.test(trimmed);
 }
 
 export function isSafeMediaImageUrl(val: string): boolean {
@@ -241,7 +243,7 @@ export function parseVideoUrl(rawUrl: string): { media: ParsedVideoMedia | null;
 export function validateOptionalThumbnailUrl(rawUrl: string): string | null {
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
-  if (isUploadedThumbPath(trimmed)) return null;
+  if (isUploadedThumbPath(trimmed) || isBundledImagePath(trimmed)) return null;
   if (trimmed.length > VIDEO_URL_MAX || !VIDEO_HTTPS_REGEX.test(trimmed)) {
     return 'Thumbnail must be an uploaded image or valid HTTPS URL (or leave blank).';
   }

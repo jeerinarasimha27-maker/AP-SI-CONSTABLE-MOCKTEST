@@ -93,6 +93,8 @@ export const DeveloperUploadModal: React.FC<DeveloperUploadModalProps> = ({
   const localVideoUrlRef = useRef<string | null>(null);
   const localThumbUrlRef = useRef<string | null>(null);
   const inspectTokenRef = useRef(0);
+  const customThumbFileRef = useRef<File | null>(null);
+  customThumbFileRef.current = customThumbFile;
 
   const revokeVideoPreview = () => {
     if (localVideoUrlRef.current) {
@@ -223,13 +225,13 @@ export const DeveloperUploadModal: React.FC<DeveloperUploadModalProps> = ({
           setKind(meta.isPortrait ? 'reel' : 'video');
         }
       }
-      if (meta.durationLabel && (!durationLabel.trim() || !editingLesson)) {
-        setDurationLabel(meta.durationLabel);
+      if (meta.durationLabel) {
+        setDurationLabel((prev) => (!editingLesson || !prev.trim() ? meta.durationLabel : prev));
       }
 
       if (meta.posterFile && meta.posterPreviewUrl) {
         setAutoPosterFile(meta.posterFile);
-        if (!customThumbFile) {
+        if (!customThumbFileRef.current) {
           revokeThumbPreview();
           localThumbUrlRef.current = meta.posterPreviewUrl;
           setLocalThumbPreviewUrl(meta.posterPreviewUrl);
@@ -392,7 +394,6 @@ export const DeveloperUploadModal: React.FC<DeveloperUploadModalProps> = ({
         editingLesson ? editingLesson.id : null,
         editingLesson,
       );
-      onClose();
     } catch (err) {
       // Roll back newly uploaded files if saving metadata failed or was cancelled.
       if (newlyUploadedVideoUrl) {

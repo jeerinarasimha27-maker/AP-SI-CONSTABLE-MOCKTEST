@@ -139,7 +139,7 @@ export const PapersHubView: React.FC<PapersHubViewProps> = ({
       title: EXAM_CATEGORY_LABELS['ap-constable'],
       subtitle: '9 Sections · 200 Qs · 180 min · +1 / 0',
       description:
-        'Open the dedicated AP Police Constable page with MT-10 full mock (200 Qs), 9 subject sectional tests, chapter drills, and PYQs.',
+        'Open the dedicated AP Police Constable page with MT-10 & MT-11 full mocks (200 Qs each), 9 subject sectional tests, chapter drills, and PYQs.',
       ctaLabel: 'Open AP Constable Tests',
       icon: Shield,
       accentBg: 'bg-slate-100',

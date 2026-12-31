@@ -6,6 +6,10 @@ import {
   AP_CONSTABLE_FULL_PAPER_ID,
 } from '../data/buildApConstablePaper';
 import {
+  AP_CONSTABLE_MT11_FULL_PAPER,
+  AP_CONSTABLE_MT11_PAPER_ID,
+} from '../data/buildApConstableMt11Paper';
+import {
   TG_SI_2026_FULL_PAPER,
   TG_SI_2026_PAPER_ID,
 } from '../data/buildTgSi2026Paper';
@@ -34,6 +38,7 @@ export function loadPapers(): ExamPaper[] {
       AP_SI_FULL_PAPER,
       AP_SI_MT8_FULL_PAPER,
       AP_CONSTABLE_FULL_PAPER,
+      AP_CONSTABLE_MT11_FULL_PAPER,
       TG_SI_2026_FULL_PAPER,
       TG_CONSTABLE_2026_FULL_PAPER,
     ];
@@ -71,9 +76,25 @@ export function loadPapers(): ExamPaper[] {
     );
   }
 
+  const hasConstableMt11 = list.some((p) => p.id === AP_CONSTABLE_MT11_PAPER_ID);
+  if (!hasConstableMt11) {
+    const constableIdx = list.findIndex((p) => p.id === AP_CONSTABLE_FULL_PAPER_ID);
+    const insertAt = constableIdx >= 0 ? constableIdx + 1 : Math.min(2, list.length);
+    list = [
+      ...list.slice(0, insertAt),
+      AP_CONSTABLE_MT11_FULL_PAPER,
+      ...list.slice(insertAt),
+    ];
+    changed = true;
+  } else {
+    list = list.map((p) =>
+      p.id === AP_CONSTABLE_MT11_PAPER_ID ? AP_CONSTABLE_MT11_FULL_PAPER : p,
+    );
+  }
+
   const hasTgSi2026 = list.some((p) => p.id === TG_SI_2026_PAPER_ID);
   if (!hasTgSi2026) {
-    const constableIdx = list.findIndex((p) => p.id === AP_CONSTABLE_FULL_PAPER_ID);
+    const constableIdx = list.findIndex((p) => p.id === AP_CONSTABLE_MT11_PAPER_ID);
     const insertAt = constableIdx >= 0 ? constableIdx + 1 : list.length;
     list = [...list.slice(0, insertAt), TG_SI_2026_FULL_PAPER, ...list.slice(insertAt)];
     changed = true;

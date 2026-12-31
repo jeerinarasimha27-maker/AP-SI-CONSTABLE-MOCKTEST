@@ -89,6 +89,16 @@ const CONSTABLE_DIAGRAMS: Record<number, DiagramAsset> = {
   },
 };
 
+const CONSTABLE_MT11_DIAGRAMS: Record<number, DiagramAsset> = {
+  64: {
+    kind: 'single',
+    src: '/assets/diagrams/constable11_q64.png',
+    alt: 'Two rotated positions of a die: left die shows 3 on top, 1 on front-left, 4 on front-right; right die shows 2 on top, 3 on front-left, 6 on front-right',
+    caption: 'Two rotated positions of the die — find the number on top when 4 is on the bottom',
+    maxWidth: 'max-w-[260px]',
+  },
+};
+
 const SI_MT8_DIAGRAMS: Record<number, DiagramAsset> = {
   64: {
     kind: 'single',
@@ -148,13 +158,16 @@ export const QuestionDiagram: React.FC<QuestionDiagramProps> = ({
   if (questionId.startsWith('tg-constable-2026-')) {
     return <TgConstableDiagram questionNumber={questionNumber} className={className} />;
   }
-  const isConstable = questionId.startsWith('ap-constable-');
+  const isConstableMt11 = questionId.startsWith('ap-constable-11-');
+  const isConstable = !isConstableMt11 && questionId.startsWith('ap-constable-');
   const isSiMt8 = questionId.startsWith('ap-si-8-');
-  const asset: DiagramAsset | undefined = isConstable
-    ? CONSTABLE_DIAGRAMS[questionNumber]
-    : isSiMt8
-      ? SI_MT8_DIAGRAMS[questionNumber]
-      : SI_DIAGRAMS[questionNumber];
+  const asset: DiagramAsset | undefined = isConstableMt11
+    ? CONSTABLE_MT11_DIAGRAMS[questionNumber]
+    : isConstable
+      ? CONSTABLE_DIAGRAMS[questionNumber]
+      : isSiMt8
+        ? SI_MT8_DIAGRAMS[questionNumber]
+        : SI_DIAGRAMS[questionNumber];
 
   if (!asset) return null;
 
