@@ -85,6 +85,13 @@ export function loadPapers(): ExamPaper[] {
     list = [...list.slice(0, insertAt), AP_SI_MT10_FULL_PAPER, ...list.slice(insertAt)];
     changed = true;
   } else {
+    const existingMt10 = list.find((p) => p.id === AP_SI_MT10_PAPER_ID);
+    if (
+      existingMt10 &&
+      (existingMt10.updatedAt !== AP_SI_MT10_FULL_PAPER.updatedAt || existingMt10.isPdfBacked)
+    ) {
+      changed = true;
+    }
     list = list.map((p) => (p.id === AP_SI_MT10_PAPER_ID ? AP_SI_MT10_FULL_PAPER : p));
   }
 

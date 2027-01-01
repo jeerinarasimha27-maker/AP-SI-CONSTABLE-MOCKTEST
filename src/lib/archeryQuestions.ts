@@ -47,11 +47,15 @@ export function extractArcheryQuestionBank(papers: ExamPaper[]): ArcheryQuestion
     for (const q of paper.questions || []) {
       if (!q || !q.text || !Array.isArray(q.options) || q.options.length !== 4) continue;
       if (q.correctOptionIndex < 0 || q.correctOptionIndex > 3) continue;
-      // Skip questions that strictly rely on an external unrendered diagram image
+      // Skip questions that strictly rely on an external unrendered diagram image or booklet stub text
       const textClean = q.text.trim();
       if (textClean.length < 8) continue;
+      if (/attached booklet pdf|see attached|read question \d+ in/i.test(textClean)) continue;
       const optClean = q.options.map((o) => String(o ?? '').trim());
       if (optClean.some((o) => o.length === 0)) continue;
+      if (optClean.every((o) => /^option\s*[1-4]\s*\([a-d]\)$/i.test(o))) continue;
+      if (optClean.every((o) => /^figure\s*[1-4]$/i.test(o))) continue;
+      if (q.hasDiagram && /figure\s*[1-4]|shown in the figure/i.test(textClean + ' ' + optClean.join(' '))) continue;
 
       const normKey = `${textClean.toLowerCase().replace(/\s+/g, ' ').slice(0, 140)}|${optClean[0].toLowerCase()}`;
       if (seenText.has(normKey)) continue;

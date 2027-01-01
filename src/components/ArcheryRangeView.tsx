@@ -10,6 +10,8 @@ import {
   Flame,
   Home,
   Lock,
+  Maximize2,
+  Minimize2,
   Play,
   RotateCcw,
   Swords,
@@ -187,6 +189,11 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
   const [drawPower, setDrawPower] = useState(0);
   const [aimPoint, setAimPoint] = useState<{ x: number; y: number }>({ x: 400, y: 340 });
   const [aimLockedIdx, setAimLockedIdx] = useState<number | null>(null);
+  const [questionExpanded, setQuestionExpanded] = useState(false);
+  const [isQuestionOverflowing, setIsQuestionOverflowing] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(112);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const questionScrollRef = useRef<HTMLDivElement | null>(null);
 
   const equippedWeapon =
     ASTRA_WEAPONS_BY_ID[profile.equippedWeaponId] ?? ASTRA_WEAPONS_BY_ID['training-bow'];
@@ -225,6 +232,28 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
     };
   }, []);
 
+  // Dynamically measure top HUD height so targets never overlap big questions
+  useEffect(() => {
+    if (phase !== 'playing') return;
+    const headerEl = headerRef.current;
+    if (!headerEl) return;
+    const updateSize = () => {
+      setHeaderHeight(Math.ceil(headerEl.getBoundingClientRect().height));
+      const qEl = questionScrollRef.current;
+      if (qEl) {
+        setIsQuestionOverflowing(qEl.scrollHeight > qEl.clientHeight + 4);
+      }
+    };
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(headerEl);
+    window.addEventListener('resize', updateSize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
+  }, [phase, currentQ?.id, questionExpanded]);
+
   const setupQuestion = useCallback(
     (idx: number, modeDist: ArcheryDistanceMode, modeWind: ArcheryWindMode, tSec: number) => {
       setCurrentIndex(idx);
@@ -240,6 +269,10 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
       setFlyingArrow(null);
       setShowSpeedStreaks(false);
       setAimLockedIdx(null);
+      setQuestionExpanded(false);
+      if (questionScrollRef.current) {
+        questionScrollRef.current.scrollTop = 0;
+      }
       if (arenaRef.current) {
         const rect = arenaRef.current.getBoundingClientRect();
         pointerPosRef.current = { x: rect.width * 0.5, y: rect.height * 0.5 };
@@ -507,7 +540,14 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
 
   // Pointer handlers on arena for direct straight-shot aiming
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (phase !== 'playing' || questionLocked || flyingArrow || armoryDrawerOpen || !currentQ) {
+    if (
+      phase !== 'playing' ||
+      questionLocked ||
+      flyingArrow ||
+      armoryDrawerOpen ||
+      questionExpanded ||
+      !currentQ
+    ) {
       return;
     }
     const target = e.target as HTMLElement;
@@ -1175,6 +1215,7 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
             TOP HUD: Left Controls | Center Question Plaque | Right Score/Streak
             ================================================================= */}
         <header
+          ref={headerRef}
           data-hud="true"
           className="relative z-30 px-3 sm:px-5 pt-2.5 sm:pt-3 flex items-start justify-between gap-2 sm:gap-4"
         >
@@ -1212,33 +1253,70 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
             </div>
           </div>
 
-          {/* Center: Bronze-Trimmed Dark Slate Question Plaque */}
-          <div className="flex-1 max-w-[660px] rounded-xl border-2 border-[#C99B3F]/85 bg-[#101322]/92 shadow-2xl backdrop-blur-md overflow-hidden">
-            <div className="px-3 py-2 sm:px-4 sm:py-2.5">
-              <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-xs font-semibold mb-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[#38BDF8] uppercase tracking-wider">{currentQ.section}</span>
+          {/* Center: Bronze-Trimmed Dark Slate Question Plaque (Full Question Visible + Expandable) */}
+          <div className="flex-1 min-w-0 max-w-[780px] rounded-xl border-2 border-[#C99B3F]/85 bg-[#101322]/94 shadow-2xl backdrop-blur-md overflow-hidden">
+            <div className="px-3 pt-2 pb-1.5 sm:px-4 sm:pt-2.5 sm:pb-2">
+              <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-xs font-semibold mb-1.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[#38BDF8] uppercase tracking-wider truncate">
+                    {currentQ.section}
+                  </span>
                   <span className="text-slate-500">·</span>
-                  <span className="text-[#F5C451] font-mono tabular-nums">
+                  <span className="text-[#F5C451] font-mono tabular-nums shrink-0">
                     Q {currentIndex + 1}/{queue.length}
                   </span>
                 </div>
-                {timerSeconds > 0 ? (
-                  <span
-                    className={`inline-flex items-center gap-1 font-mono tabular-nums font-bold ${
-                      isUrgent ? 'text-rose-400' : 'text-slate-200'
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setQuestionExpanded(true)}
+                    title="Expand full question"
+                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold transition-colors ${
+                      isQuestionOverflowing || currentQ.text.length > 160
+                        ? 'border-[#F5C451]/75 bg-[#F5C451]/15 text-[#F5C451] hover:bg-[#F5C451]/25'
+                        : 'border-white/15 bg-white/5 text-slate-300 hover:border-[#F5C451]/60 hover:text-amber-200'
                     }`}
                   >
-                    <Clock className="w-3 h-3" aria-hidden="true" />
-                    {remainingTime}s
-                  </span>
-                ) : (
-                  <span className="text-slate-400 font-mono">Untimed</span>
-                )}
+                    <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                    <span className="hidden sm:inline">Full Question</span>
+                    <span className="sm:hidden">Full</span>
+                  </button>
+                  {timerSeconds > 0 ? (
+                    <span
+                      className={`inline-flex items-center gap-1 font-mono tabular-nums font-bold ${
+                        isUrgent ? 'text-rose-400' : 'text-slate-200'
+                      }`}
+                    >
+                      <Clock className="w-3 h-3" aria-hidden="true" />
+                      {remainingTime}s
+                    </span>
+                  ) : (
+                    <span className="text-slate-400 font-mono">Untimed</span>
+                  )}
+                </div>
               </div>
-              <p className="text-xs sm:text-sm font-semibold leading-snug text-white line-clamp-3">
-                {currentQ.text}
-              </p>
+              <div
+                ref={questionScrollRef}
+                onPointerDown={(e) => e.stopPropagation()}
+                onWheel={(e) => e.stopPropagation()}
+                className="max-h-[24vh] sm:max-h-[26vh] overflow-y-auto overscroll-contain touch-pan-y pr-1 select-text cursor-auto"
+              >
+                <p className="text-xs sm:text-[13.5px] font-semibold leading-relaxed text-white whitespace-pre-line break-words">
+                  {currentQ.text}
+                </p>
+              </div>
+              {isQuestionOverflowing && (
+                <div className="mt-1 pt-1 border-t border-white/10 flex items-center justify-between gap-2 text-[10.5px]">
+                  <span className="text-slate-400">Scroll inside box or expand to read full question</span>
+                  <button
+                    type="button"
+                    onClick={() => setQuestionExpanded(true)}
+                    className="font-semibold text-[#F5C451] hover:text-amber-200 shrink-0"
+                  >
+                    Read All
+                  </button>
+                </div>
+              )}
             </div>
             {/* Animated Countdown Bar */}
             {timerSeconds > 0 && (
@@ -1276,13 +1354,85 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
           </div>
         </header>
 
+        {/* Expanded Full Question Reader Overlay */}
+        {questionExpanded && (
+          <div
+            data-hud="true"
+            onPointerDown={(e) => e.stopPropagation()}
+            onWheel={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-xs px-3 sm:px-6 pt-6 sm:pt-12 pb-6"
+          >
+            <div
+              className="fixed inset-0"
+              onClick={() => setQuestionExpanded(false)}
+              aria-hidden="true"
+            />
+            <div className="relative z-10 w-full max-w-[820px] max-h-[82dvh] rounded-2xl border-2 border-[#C99B3F] bg-[#101322] shadow-2xl flex flex-col overflow-hidden select-text cursor-auto">
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-[#151A30]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold min-w-0">
+                  <span className="text-[#38BDF8] uppercase tracking-wider truncate">
+                    {currentQ.section}
+                  </span>
+                  <span className="text-slate-500">·</span>
+                  <span className="text-[#F5C451] font-mono tabular-nums shrink-0">
+                    Q {currentIndex + 1}/{queue.length}
+                  </span>
+                  {timerSeconds > 0 && (
+                    <>
+                      <span className="text-slate-500">·</span>
+                      <span
+                        className={`inline-flex items-center gap-1 font-mono tabular-nums font-bold ${
+                          isUrgent ? 'text-rose-400' : 'text-slate-200'
+                        }`}
+                      >
+                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                        {remainingTime}s
+                      </span>
+                    </>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setQuestionExpanded(false)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5C451]/70 bg-[#F5C451]/15 hover:bg-[#F5C451]/25 px-3 py-1.5 text-xs font-semibold text-[#F5C451] shrink-0"
+                >
+                  <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  Back to Targets
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto overscroll-contain touch-pan-y px-4 sm:px-6 py-4 sm:py-5">
+                <p className="text-sm sm:text-base font-semibold leading-relaxed text-white whitespace-pre-line break-words">
+                  {currentQ.text}
+                </p>
+                <div className="mt-5 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {currentQ.options.map((opt, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 flex items-start gap-2.5"
+                    >
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#F5C451]/20 border border-[#F5C451]/60 text-xs font-mono font-bold text-[#F5C451] shrink-0">
+                        {TARGET_LETTERS[idx]}
+                      </span>
+                      <span className="text-xs sm:text-sm text-slate-100 leading-snug break-words">
+                        {opt}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* =================================================================
             CENTER DOWNRANGE: 4 Stationary Mythic Bullseye Targets (A–D)
             Desktop: 4-across row | Mobile: 2x2 grid
             ================================================================= */}
         <div
           className="pointer-events-none absolute inset-x-0 z-10 flex items-start justify-center px-3 sm:px-6 transition-all duration-300"
-          style={{ top: `clamp(124px, ${distProfile.targetTopPct - 18}%, 300px)` }}
+          style={{
+            top: `max(${headerHeight + 18}px, clamp(124px, ${distProfile.targetTopPct - 18}%, 300px))`,
+          }}
         >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:gap-x-7 max-w-[960px] w-full place-items-center">
             {currentQ.options.map((opt, idx) => (
@@ -1708,7 +1858,9 @@ export const ArcheryRangeView: React.FC<ArcheryRangeViewProps> = ({
                               : 'Timed Out 0 XP'}
                       </span>
                     </div>
-                    <p className="text-sm font-semibold text-white">{shot.questionText}</p>
+                    <p className="text-sm font-semibold text-white whitespace-pre-line break-words">
+                      {shot.questionText}
+                    </p>
                     <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       <p className="text-slate-300">
                         <span className="text-slate-400">Your shot: </span>

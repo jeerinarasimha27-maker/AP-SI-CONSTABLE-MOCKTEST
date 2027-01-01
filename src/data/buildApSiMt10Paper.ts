@@ -1,4 +1,6 @@
 import type { Difficulty, ExamPaper, Question } from '../types/exam';
+import { AP_SI_MT10_CONTENT_PART1 } from './apSiMt10Part1';
+import { AP_SI_MT10_CONTENT_PART2 } from './apSiMt10Part2';
 
 export const ATTACHED_SI_MT10_PDF_PATH = '/assets/aistudio/SI_MOCKTEST_4_2ff51e8e.pdf';
 
@@ -243,36 +245,49 @@ const MT10_ROWS: Row[] = [
   [200, 62, 'International Politics', 'Easy', 3, 'To Lam was elected President of Vietnam.'],
 ];
 
+const MT10_CONTENT = {
+  ...AP_SI_MT10_CONTENT_PART1,
+  ...AP_SI_MT10_CONTENT_PART2,
+};
+
 const ALL_MT10_QUESTIONS: Question[] = MT10_ROWS.map(
-  ([qNo, pdfPage, topic, difficulty, correctOptionIndex, explanation, hasDiagram]) => ({
-    id: `ap-si-10-q${qNo}`,
-    questionNumber: qNo,
-    section: getSection(qNo),
-    topic,
-    difficulty,
-    text: `Read Question ${qNo} in the attached booklet PDF (Page ${pdfPage}) and mark your answer below.`,
-    options: ['Option 1 (A)', 'Option 2 (B)', 'Option 3 (C)', 'Option 4 (D)'],
-    correctOptionIndex,
-    answerSource: 'solved',
-    explanation,
-    pdfPage,
-    ...(hasDiagram ? { hasDiagram: true } : {}),
-  }),
+  ([qNo, pdfPage, topic, difficulty, correctOptionIndex, explanation, hasDiagram]) => {
+    const content = MT10_CONTENT[qNo];
+    if (!content) {
+      throw new Error(`Missing transcribed content for AP SI Mock Test 10 Q${qNo}`);
+    }
+    const [text, options, diagramNote] = content;
+    return {
+      id: `ap-si-10-q${qNo}`,
+      questionNumber: qNo,
+      section: getSection(qNo),
+      topic,
+      difficulty,
+      text,
+      options: [...options],
+      correctOptionIndex,
+      answerSource: 'solved',
+      explanation,
+      pdfPage,
+      ...(hasDiagram ? { hasDiagram: true } : {}),
+      ...(diagramNote ? { diagramNote } : {}),
+    };
+  },
 );
 
 export const AP_SI_MT10_FULL_PAPER: ExamPaper = {
   id: AP_SI_MT10_PAPER_ID,
-  title: 'AP SI Prelims Mock Test - 10 (Full 200 Qs · PDF Booklet)',
+  title: 'AP SI Prelims Mock Test - 10 (Full 200 Qs)',
   description:
-    'Complete 200-question AP SI Prelims Mock Test - 10 (Set B-1, Booklet B) backed by the original bilingual PDF booklet with an interactive 8-section OMR answer sheet, 180-minute timer, verified answer key, analytics, and embedded reasoning diagrams.',
+    'Complete 200-question AP SI Prelims Mock Test - 10 (Set B-1, Booklet B): Arithmetic (50), Reasoning (50), General Science (20), Geography (15), Indian Polity (15), History (20), Indian Economy (10), and Current Affairs (20) — with verified step-by-step solutions and embedded reasoning diagrams.',
   examCategory: 'ap-si',
   testType: 'full-mock',
   setCode: 'B-1',
   bookletCode: 'B',
   pdfAssetUrl: ATTACHED_SI_MT10_PDF_PATH,
-  isPdfBacked: true,
+  isPdfBacked: false,
   createdAt: '2026-12-30T20:50:00.000Z',
-  updatedAt: '2026-12-30T20:50:00.000Z',
+  updatedAt: '2027-01-01T01:10:00.000Z',
   pattern: {
     durationMinutes: 180,
     marksPerCorrect: 1,
@@ -280,7 +295,7 @@ export const AP_SI_MT10_FULL_PAPER: ExamPaper = {
     shuffleQuestions: false,
     shuffleOptions: false,
     instructions:
-      'AP SI Prelims Mock Test - 10 (Set B-1, Booklet B): 200 questions in 180 minutes (+1 mark per correct answer, NO negative marks). Read each question directly from the embedded bilingual booklet PDF alongside the interactive OMR options.',
+      'This booklet contains 200 questions to be answered in 180 minutes. Each correct answer awards 1 mark. There are NO negative marks.',
   },
   questions: ALL_MT10_QUESTIONS,
 };
