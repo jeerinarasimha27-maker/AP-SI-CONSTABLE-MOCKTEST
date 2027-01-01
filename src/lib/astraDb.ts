@@ -123,7 +123,7 @@ export async function fetchWarriorProfileCloud(
       uid: String(d.uid ?? safeUid),
       displayName: String(d.displayName ?? safeDisplayName(displayName)),
       totalXp: Math.max(0, Number(d.totalXp ?? 0)),
-      level: Math.max(1, Math.min(10, Math.floor(Number(d.level ?? 1)))),
+      level: Math.max(1, Math.min(12, Math.floor(Number(d.level ?? 1)))),
       title: String(d.title ?? ASTRA_LEVELS[0].title),
       equippedWeaponId: (d.equippedWeaponId as AstraWeaponId) ?? ASTRA_LEVELS[0].weaponId,
       currentStreak: Math.max(0, Math.floor(Number(d.currentStreak ?? 0))),
@@ -237,7 +237,7 @@ function buildProfilePayload(profile: WarriorProfile, includeServerTimestamp: bo
     uid: sanitizeId(profile.uid),
     displayName: safeDisplayName(profile.displayName),
     totalXp: Math.max(0, Math.min(1000000, Math.round(profile.totalXp))),
-    level: Math.max(1, Math.min(10, Math.floor(profile.level))),
+    level: Math.max(1, Math.min(12, Math.floor(profile.level))),
     title: profile.title,
     equippedWeaponId: profile.equippedWeaponId,
     currentStreak: Math.max(0, Math.min(3650, Math.floor(profile.currentStreak))),
@@ -258,7 +258,7 @@ function buildLeaderboardPayload(profile: WarriorProfile) {
   return {
     userId: sanitizeId(profile.uid),
     displayName: safeDisplayName(profile.displayName),
-    level: Math.max(1, Math.min(10, Math.floor(profile.level))),
+    level: Math.max(1, Math.min(12, Math.floor(profile.level))),
     title: profile.title,
     equippedWeaponId: profile.equippedWeaponId,
     totalXp: Math.max(0, Math.min(1000000, Math.round(profile.totalXp))),
@@ -644,6 +644,178 @@ export async function equipWeapon(params: {
   return updatedProfile;
 }
 
+export async function awardArcheryXp(params: {
+  uid: string | null;
+  displayName: string;
+  sessionId: string;
+  label: string;
+  correct: number;
+  incorrect: number;
+  unattempted: number;
+  accuracy: number;
+  bestStreak: number;
+  netXpDelta: number;
+  currentProfile: WarriorProfile;
+  existingTransactions: XpTransaction[];
+}): Promise<{
+  alreadyAwarded: boolean;
+  profile: WarriorProfile;
+  transaction: XpTransaction | null;
+  levelUpEvent: LevelUpEvent | null;
+}> {
+  const txId = sanitizeId(`archery-${params.sessionId}`);
+  const now = new Date();
+  const todayKey = getLocalDayKey(now);
+  const weekKey = getIsoWeekKey(now);
+
+  // Duplicate guard (local)
+  if (params.existingTransactions.some((t) => t.id === txId)) {
+    return {
+      alreadyAwarded: true,
+      profile: params.currentProfile,
+      transaction: null,
+      levelUpEvent: null,
+    };
+  }
+
+  // Duplicate guard (cloud immutable ledger ID)
+  if (params.uid && auth.currentUser) {
+    const safeUid = sanitizeId(params.uid);
+    const txPath = `users/${safeUid}/xpTransactions/${txId}`;
+    try {
+      const existingTxSnap = await getDoc(doc(db, 'users', safeUid, 'xpTransactions', txId));
+      if (existingTxSnap.exists()) {
+        return {
+          alreadyAwarded: true,
+          profile: params.currentProfile,
+          transaction: null,
+          levelUpEvent: null,
+        };
+      }
+    } catch (error) {
+      handleFirestoreError(error, OperationType.GET, txPath);
+    }
+  }
+
+  const safeCorrect = Math.max(0, Math.min(50, Math.floor(params.correct)));
+  const safeIncorrect = Math.max(0, Math.min(50, Math.floor(params.incorrect)));
+  const safeUnattempted = Math.max(0, Math.min(50, Math.floor(params.unattempted)));
+  const safeAccuracy = Math.max(0, Math.min(100, Number(params.accuracy) || 0));
+  const safeBestStreak = Math.max(0, Math.min(50, Math.floor(params.bestStreak)));
+  const expectedDelta = safeCorrect * 10 - safeIncorrect * 5;
+  const clampedDelta = Math.max(-1250, Math.min(4000, Math.round(params.netXpDelta === expectedDelta ? params.netXpDelta : expectedDelta)));
+
+  const streak = computeNextStreak(
+    params.currentProfile.lastStudyDate,
+    params.currentProfile.currentStreak,
+    params.currentProfile.longestStreak,
+    todayKey,
+  );
+
+  const prevLevel = getLevelForXp(params.currentProfile.totalXp);
+  const nextTotalXp = Math.max(0, Math.min(1000000, params.currentProfile.totalXp + clampedDelta));
+  const nextLevel = getLevelForXp(nextTotalXp);
+  const positiveGain = Math.max(0, clampedDelta);
+
+  const baseDailyXp = params.currentProfile.dayKey === todayKey ? params.currentProfile.dailyXp : 0;
+  const baseWeeklyXp = params.currentProfile.weekKey === weekKey ? params.currentProfile.weeklyXp : 0;
+
+  // IMPORTANT: Do NOT increment completedTests for Archer's Range sessions
+  const updatedProfile: WarriorProfile = {
+    ...params.currentProfile,
+    uid: params.uid ? sanitizeId(params.uid) : params.currentProfile.uid,
+    displayName: safeDisplayName(params.displayName || params.currentProfile.displayName),
+    totalXp: nextTotalXp,
+    level: nextLevel.level,
+    title: nextLevel.title,
+    equippedWeaponId:
+      nextLevel.level > prevLevel.level
+        ? nextLevel.weaponId
+        : params.currentProfile.equippedWeaponId,
+    currentStreak: streak.currentStreak,
+    longestStreak: streak.longestStreak,
+    lastStudyDate: streak.lastStudyDate,
+    dailyXp: Math.min(200000, baseDailyXp + positiveGain),
+    weeklyXp: Math.min(200000, baseWeeklyXp + positiveGain),
+    dayKey: todayKey,
+    weekKey,
+    updatedAt: now.toISOString(),
+  };
+
+  const tx: XpTransaction = {
+    id: txId,
+    userId: updatedProfile.uid,
+    sourceType: 'archery',
+    sourceId: txId,
+    label: params.label.slice(0, 140),
+    xpDelta: clampedDelta,
+    correct: safeCorrect,
+    incorrect: safeIncorrect,
+    unattempted: safeUnattempted,
+    accuracy: safeAccuracy,
+    bestStreak: safeBestStreak,
+    completionBonus: 0,
+    accuracyBonus: 0,
+    consecutiveBonus: 0,
+    sevenDayStreakBonus: 0,
+    createdAt: now.toISOString(),
+  };
+
+  if (params.uid && auth.currentUser) {
+    const safeUid = sanitizeId(params.uid);
+    const path = `users/${safeUid}/astraProfile/current`;
+    try {
+      const batch = writeBatch(db);
+      const profileRef = doc(db, 'users', safeUid, 'astraProfile', 'current');
+      const txRef = doc(db, 'users', safeUid, 'xpTransactions', txId);
+      const rankRef = doc(db, 'astraLeaderboard', safeUid);
+
+      batch.set(profileRef, buildProfilePayload(updatedProfile, true));
+      batch.set(txRef, {
+        id: tx.id,
+        userId: safeUid,
+        sourceType: tx.sourceType,
+        sourceId: tx.sourceId,
+        label: tx.label,
+        xpDelta: tx.xpDelta,
+        correct: tx.correct,
+        incorrect: tx.incorrect,
+        unattempted: tx.unattempted,
+        accuracy: tx.accuracy,
+        bestStreak: tx.bestStreak,
+        completionBonus: 0,
+        accuracyBonus: 0,
+        consecutiveBonus: 0,
+        sevenDayStreakBonus: 0,
+        createdAt: serverTimestamp(),
+      });
+      batch.set(rankRef, buildLeaderboardPayload(updatedProfile));
+      await batch.commit();
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, path);
+    }
+  }
+
+  saveLocalAstraState(updatedProfile, [tx, ...params.existingTransactions]);
+
+  const levelUpEvent: LevelUpEvent | null =
+    nextLevel.level > prevLevel.level
+      ? {
+          previousLevel: prevLevel,
+          newLevel: nextLevel,
+          unlockedWeapon: ASTRA_WEAPONS_BY_ID[nextLevel.weaponId],
+          xpEarned: clampedDelta,
+        }
+      : null;
+
+  return {
+    alreadyAwarded: false,
+    profile: updatedProfile,
+    transaction: tx,
+    levelUpEvent,
+  };
+}
+
 export function subscribeAstraLeaderboard(
   onData: (entries: AstraLeaderboardEntry[]) => void,
   onError?: (err: unknown) => void,
@@ -658,7 +830,7 @@ export function subscribeAstraLeaderboard(
         return {
           userId: String(d.userId ?? dSnap.id),
           displayName: String(d.displayName ?? 'Warrior'),
-          level: Math.max(1, Math.min(10, Math.floor(Number(d.level ?? 1)))),
+          level: Math.max(1, Math.min(12, Math.floor(Number(d.level ?? 1)))),
           title: String(d.title ?? ASTRA_LEVELS[0].title),
           equippedWeaponId: (d.equippedWeaponId as AstraWeaponId) ?? ASTRA_LEVELS[0].weaponId,
           totalXp: Math.max(0, Number(d.totalXp ?? 0)),

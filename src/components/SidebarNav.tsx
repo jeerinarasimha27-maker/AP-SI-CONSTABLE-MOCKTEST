@@ -4,6 +4,7 @@ import {
   BookOpen,
   ClipboardCheck,
   Compass,
+  Crosshair,
   FileUp,
   Home,
   Landmark,
@@ -41,6 +42,7 @@ interface SidebarNavProps {
   activeAstraTab?: AstraTab;
   warriorLevel?: number;
   onOpenAstra?: (tab: AstraTab) => void;
+  onOpenArchery?: () => void;
 }
 
 interface NavItemProps {
@@ -102,6 +104,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   activeAstraTab = 'journey',
   warriorLevel,
   onOpenAstra,
+  onOpenArchery,
 }) => {
   const wrap = (fn: () => void) => () => {
     fn();
@@ -238,6 +241,22 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                 icon={Trophy}
                 active={view === 'astra' && activeAstraTab === 'leaderboard'}
                 onClick={wrap(() => onOpenAstra('leaderboard'))}
+              />
+            </div>
+          </div>
+        )}
+
+        {onOpenArchery && (
+          <div>
+            <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-amber-600">
+              Quiz Games
+            </p>
+            <div className="space-y-0.5">
+              <NavItem
+                label="Archer's Range"
+                icon={Crosshair}
+                active={view === 'archery'}
+                onClick={wrap(onOpenArchery)}
               />
             </div>
           </div>

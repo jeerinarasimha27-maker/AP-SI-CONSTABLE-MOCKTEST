@@ -10,7 +10,9 @@ export type AstraWeaponId =
   | 'varunastra'
   | 'vayavyastra'
   | 'brahmastra'
-  | 'pashupatastra';
+  | 'pashupatastra'
+  | 'kodanda'
+  | 'pinaka';
 
 export type AstraRarity = 'Novice' | 'Warrior' | 'Heroic' | 'Divine' | 'Celestial' | 'Mythic';
 
@@ -53,7 +55,7 @@ export interface XpBreakdown {
   isSevenDayMilestone: boolean;
 }
 
-export type XpSourceType = 'mock_test' | 'drill' | 'mission' | 'achievement' | 'streak';
+export type XpSourceType = 'mock_test' | 'drill' | 'mission' | 'achievement' | 'streak' | 'archery';
 
 export interface XpTransaction {
   id: string;

@@ -59,6 +59,8 @@ import { SidebarNav } from './components/SidebarNav';
 import { checkIsDeveloper } from './lib/videosDb';
 import { RiseOfAstraView } from './components/RiseOfAstraView';
 import { LevelUpModal } from './components/LevelUpModal';
+import { ArcheryRangeView } from './components/ArcheryRangeView';
+import type { ArcherySessionResult } from './types/archery';
 import type {
   AstraAchievementProgress,
   AstraMissionProgress,
@@ -71,6 +73,7 @@ import type {
 } from './types/astra';
 import { evaluateAchievements, evaluateMissions } from './lib/astraEngine';
 import {
+  awardArcheryXp,
   awardAttemptXp,
   claimBonusXp,
   equipWeapon,
@@ -840,6 +843,73 @@ export default function App() {
     [authUser],
   );
 
+  const handleOpenArchery = useCallback(() => {
+    setView('archery');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleCompleteArcheryRound = useCallback(
+    async (result: ArcherySessionResult) => {
+      const displayName =
+        userProfile?.displayName ||
+        authUser?.displayName ||
+        (authUser?.email ? authUser.email.split('@')[0] : 'Warrior');
+      const syncResult = await awardArcheryXp({
+        uid: authUser?.uid ?? null,
+        displayName,
+        sessionId: result.sessionId,
+        label: `Archer's Range · ${result.config.section} (${result.shots.length} arrows)`,
+        correct: result.correctCount,
+        incorrect: result.wrongCount,
+        unattempted: result.timeoutCount,
+        accuracy: result.accuracy,
+        bestStreak: result.bestStreak,
+        netXpDelta: result.netXpDelta,
+        currentProfile: warriorProfileRef.current,
+        existingTransactions: xpTransactionsRef.current,
+      });
+      if (!syncResult.alreadyAwarded) {
+        setWarriorProfile(syncResult.profile);
+        if (syncResult.transaction) {
+          setXpTransactions((prev) => [syncResult.transaction!, ...prev]);
+        }
+        if (syncResult.levelUpEvent) {
+          setLevelUpEvent(syncResult.levelUpEvent);
+        }
+      }
+    },
+    [authUser, userProfile],
+  );
+
+  // Full-screen sunlit temple Archer's Range quiz game (hides main sidebar)
+  if (view === 'archery') {
+    return (
+      <>
+        <ArcheryRangeView
+          papers={papers}
+          profile={warriorProfile}
+          onEquipWeapon={handleEquipAstraWeapon}
+          onCompleteRound={handleCompleteArcheryRound}
+          onOpenAstra={handleOpenAstra}
+          onExitToHome={() => {
+            setView('papers');
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          }}
+        />
+        {levelUpEvent && (
+          <LevelUpModal
+            event={levelUpEvent}
+            onClose={() => setLevelUpEvent(null)}
+            onOpenVault={() => {
+              setLevelUpEvent(null);
+              handleOpenAstra('vault');
+            }}
+          />
+        )}
+      </>
+    );
+  }
+
   // Distraction-free CBT Exam Simulator mode
   if (view === 'exam' && activeSession && currentExamPaper) {
     return (
@@ -901,6 +971,7 @@ export default function App() {
         activeAstraTab={activeAstraTab}
         warriorLevel={warriorProfile.level}
         onOpenAstra={handleOpenAstra}
+        onOpenArchery={handleOpenArchery}
       />
 
       <div className="flex-1 min-w-0 flex flex-col overflow-x-clip">

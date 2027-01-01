@@ -7,6 +7,8 @@ import agneyastraImg from '../assets/images/weapon_agneyastra_1798727628085.jpg'
 import varunastraImg from '../assets/images/weapon_varunastra_1798727627200.jpg';
 import brahmastraImg from '../assets/images/weapon_brahmastra_1798727628019.jpg';
 import pashupatastraImg from '../assets/images/weapon_pashupatastra_1798727630122.jpg';
+import kodandaImg from '../assets/images/weapon_kodanda_1798791759378.jpg';
+import pinakaImg from '../assets/images/weapon_pinaka_1798791750314.jpg';
 
 export const ASTRA_HERO_BANNER_SRC = heroBannerImg;
 
@@ -17,6 +19,8 @@ const GENERATED_WEAPON_IMAGES: Partial<Record<AstraWeaponId, string>> = {
   varunastra: varunastraImg,
   brahmastra: brahmastraImg,
   pashupatastra: pashupatastraImg,
+  kodanda: kodandaImg,
+  pinaka: pinakaImg,
 };
 
 interface AstraWeaponEmblemProps {
@@ -144,6 +148,42 @@ const WeaponFallbackSvg: React.FC<{ weaponId: AstraWeaponId; className?: string 
           <polygon points="104,60 84,48 89,60 84,72" fill="#38BDF8" stroke="#F5C451" strokeWidth="1.5" />
           <path d="M24 60 L14 48 L34 56 Z" fill="#C084FC" />
           <path d="M24 60 L14 72 L34 64 Z" fill="#38BDF8" />
+        </svg>
+      );
+    case 'kodanda':
+      return (
+        <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
+          <defs>
+            <radialGradient id="kdGlow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stopColor="#34D399" stopOpacity="0.4" />
+              <stop offset="55%" stopColor="#F5C451" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#0B1026" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="120" height="120" fill="#0B1026" />
+          <circle cx="60" cy="60" r="54" fill="url(#kdGlow)" />
+          <circle cx="60" cy="60" r="30" stroke="#F5C451" strokeOpacity="0.45" strokeWidth="1.5" />
+          <line x1="28" y1="92" x2="92" y2="28" stroke="#FDE68A" strokeWidth="2.4" />
+          <path d="M28 92 C58 88, 60 66, 68 58 C76 50, 96 48, 92 28" stroke="#34D399" strokeWidth="5.5" strokeLinecap="round" fill="none" />
+          <path d="M28 92 C58 88, 60 66, 68 58 C76 50, 96 48, 92 28" stroke="#FDE68A" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        </svg>
+      );
+    case 'pinaka':
+      return (
+        <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
+          <defs>
+            <radialGradient id="pkGlow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.48" />
+              <stop offset="55%" stopColor="#A855F7" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#0B1026" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="120" height="120" fill="#0B1026" />
+          <circle cx="60" cy="60" r="54" fill="url(#pkGlow)" />
+          <line x1="24" y1="92" x2="94" y2="24" stroke="#38BDF8" strokeWidth="2.5" />
+          <path d="M24 92 C54 96, 62 70, 68 62 C76 54, 98 48, 94 24" stroke="#F5C451" strokeWidth="6" strokeLinecap="round" fill="none" />
+          <path d="M88 18 L94 24 L100 18 M94 14 L94 24" stroke="#E0F2FE" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M18 98 L24 92 L18 86 M14 92 L24 92" stroke="#E0F2FE" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
       );
     default:

@@ -62,14 +62,16 @@ service cloud.firestore {
     function isValidAstraTitle(val) {
       return val in [
         'Shishya', 'Dhanurdhari', 'Archer', 'Veera', 'Maharathi',
-        'Astra Warrior', 'Astra Master', 'Divya Warrior', 'Mahayoddha', 'Legendary Warrior'
+        'Astra Warrior', 'Astra Master', 'Divya Warrior', 'Mahayoddha', 'Legendary Warrior',
+        'Dharmaveera', 'Pinakapani'
       ];
     }
 
     function isValidAstraWeaponId(val) {
       return val in [
         'training-bow', 'warriors-quiver', 'vijaya-bow', 'divine-arrow', 'gandiva',
-        'agneyastra', 'varunastra', 'vayavyastra', 'brahmastra', 'pashupatastra'
+        'agneyastra', 'varunastra', 'vayavyastra', 'brahmastra', 'pashupatastra',
+        'kodanda', 'pinaka'
       ];
     }
 
@@ -364,7 +366,7 @@ service cloud.firestore {
         && data.uid is string && isValidId(data.uid) && data.uid == userId && data.uid == request.auth.uid
         && isValidName(data.displayName)
         && data.totalXp is number && data.totalXp >= 0 && data.totalXp <= 1000000
-        && data.level is int && data.level >= 1 && data.level <= 10
+        && data.level is int && data.level >= 1 && data.level <= 12
         && isValidAstraTitle(data.title)
         && isValidAstraWeaponId(data.equippedWeaponId)
         && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 3650
@@ -393,7 +395,7 @@ service cloud.firestore {
         ])
         && data.id is string && isValidId(data.id) && data.id == txId
         && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
-        && data.sourceType in ['mock_test', 'drill', 'mission', 'achievement', 'streak']
+        && data.sourceType in ['mock_test', 'drill', 'mission', 'achievement', 'streak', 'archery']
         && data.sourceId is string && isValidId(data.sourceId)
         && data.label is string && data.label.size() >= 1 && data.label.size() <= 140
         && data.xpDelta is number && data.xpDelta >= -1250 && data.xpDelta <= 4000
@@ -422,7 +424,7 @@ service cloud.firestore {
         ])
         && data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid
         && isValidName(data.displayName)
-        && data.level is int && data.level >= 1 && data.level <= 10
+        && data.level is int && data.level >= 1 && data.level <= 12
         && isValidAstraTitle(data.title)
         && isValidAstraWeaponId(data.equippedWeaponId)
         && data.totalXp is number && data.totalXp >= 0 && data.totalXp <= 1000000

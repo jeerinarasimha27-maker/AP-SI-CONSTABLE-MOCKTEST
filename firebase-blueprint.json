@@ -553,11 +553,11 @@
         "level": { "type": "number" },
         "title": {
           "type": "string",
-          "enum": ["Shishya", "Dhanurdhari", "Archer", "Veera", "Maharathi", "Astra Warrior", "Astra Master", "Divya Warrior", "Mahayoddha", "Legendary Warrior"]
+          "enum": ["Shishya", "Dhanurdhari", "Archer", "Veera", "Maharathi", "Astra Warrior", "Astra Master", "Divya Warrior", "Mahayoddha", "Legendary Warrior", "Dharmaveera", "Pinakapani"]
         },
         "equippedWeaponId": {
           "type": "string",
-          "enum": ["training-bow", "warriors-quiver", "vijaya-bow", "divine-arrow", "gandiva", "agneyastra", "varunastra", "vayavyastra", "brahmastra", "pashupatastra"]
+          "enum": ["training-bow", "warriors-quiver", "vijaya-bow", "divine-arrow", "gandiva", "agneyastra", "varunastra", "vayavyastra", "brahmastra", "pashupatastra", "kodanda", "pinaka"]
         },
         "currentStreak": { "type": "number" },
         "longestStreak": { "type": "number" },
@@ -585,7 +585,7 @@
       "properties": {
         "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "sourceType": { "type": "string", "enum": ["mock_test", "drill", "mission", "achievement", "streak"] },
+        "sourceType": { "type": "string", "enum": ["mock_test", "drill", "mission", "achievement", "streak", "archery"] },
         "sourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "label": { "type": "string", "minLength": 1, "maxLength": 140 },
         "xpDelta": { "type": "number" },
@@ -616,11 +616,11 @@
         "level": { "type": "number" },
         "title": {
           "type": "string",
-          "enum": ["Shishya", "Dhanurdhari", "Archer", "Veera", "Maharathi", "Astra Warrior", "Astra Master", "Divya Warrior", "Mahayoddha", "Legendary Warrior"]
+          "enum": ["Shishya", "Dhanurdhari", "Archer", "Veera", "Maharathi", "Astra Warrior", "Astra Master", "Divya Warrior", "Mahayoddha", "Legendary Warrior", "Dharmaveera", "Pinakapani"]
         },
         "equippedWeaponId": {
           "type": "string",
-          "enum": ["training-bow", "warriors-quiver", "vijaya-bow", "divine-arrow", "gandiva", "agneyastra", "varunastra", "vayavyastra", "brahmastra", "pashupatastra"]
+          "enum": ["training-bow", "warriors-quiver", "vijaya-bow", "divine-arrow", "gandiva", "agneyastra", "varunastra", "vayavyastra", "brahmastra", "pashupatastra", "kodanda", "pinaka"]
         },
         "totalXp": { "type": "number" },
         "dailyXp": { "type": "number" },

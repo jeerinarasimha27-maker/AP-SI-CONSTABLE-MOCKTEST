@@ -240,7 +240,7 @@ export const RiseOfAstraView: React.FC<RiseOfAstraViewProps> = ({
             <div className="rounded-xl bg-[#0B1026]/80 border border-white/15 px-3.5 py-3 text-center">
               <p className="text-[11px] text-slate-300">Level</p>
               <p className="mt-0.5 text-xl sm:text-2xl font-bold text-[#F5C451] font-mono tabular-nums">
-                {progress.currentLevel.level}/10
+                {progress.currentLevel.level}/12
               </p>
             </div>
             <div className="rounded-xl bg-[#0B1026]/80 border border-white/15 px-3.5 py-3 text-center">
@@ -295,9 +295,9 @@ export const RiseOfAstraView: React.FC<RiseOfAstraViewProps> = ({
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-4 border-b border-white/10">
               <div>
-                <h2 className="text-xl font-bold text-white">Ten-Level Warrior Journey</h2>
+                <h2 className="text-xl font-bold text-white">Twelve-Level Warrior Journey</h2>
                 <p className="text-sm text-slate-300 mt-1">
-                  Advance from Shishya to Legendary Warrior by completing mock tests with sharp accuracy and steady daily streaks.
+                  Advance from Shishya to Pinakapani by completing mock tests and Archer&apos;s Range trials with sharp accuracy and steady daily streaks.
                 </p>
               </div>
               <button
@@ -328,7 +328,7 @@ export const RiseOfAstraView: React.FC<RiseOfAstraViewProps> = ({
               </div>
             </div>
 
-            {/* 10-Stage Progression Grid */}
+            {/* 12-Stage Progression Grid */}
             <ol className="relative space-y-3 sm:space-y-4">
               {ASTRA_LEVELS.map((lvl) => {
                 const weapon = ASTRA_WEAPONS_BY_ID[lvl.weaponId];
@@ -455,7 +455,7 @@ export const RiseOfAstraView: React.FC<RiseOfAstraViewProps> = ({
             <div className="pb-4 border-b border-white/10">
               <h2 className="text-xl font-bold text-white">Divine Weapon Vault</h2>
               <p className="text-sm text-slate-300 mt-1">
-                Inspect all ten Mahabharata-inspired bows and divine astras. Equip any unlocked weapon to showcase it on your dashboard and leaderboard card.
+                Inspect all twelve Mahabharata-inspired bows and divine astras. Equip any unlocked weapon to showcase it on your dashboard, leaderboard, and Archer&apos;s Range bow glow.
               </p>
             </div>
 
@@ -508,8 +508,8 @@ export const RiseOfAstraView: React.FC<RiseOfAstraViewProps> = ({
               </div>
             </div>
 
-            {/* All 10 Weapons Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            {/* All 12 Weapons Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
               {ASTRA_WEAPONS.map((w) => {
                 const locked = w.levelRequired > profile.level;
                 const isEquipped = profile.equippedWeaponId === w.id;
